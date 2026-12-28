@@ -93,4 +93,4 @@ function revisa(C){const e=[],G=C.gente,T=C.hora,sin=[];
   if(new Set(G.map(x=>x.corto[0])).size<6)e.push('nombres');
   if(G.some(x=>x.ruta[T]===C.lugar&&x.i!==C.culpable)||G.some(x=>x.ruta.slice(T+1).includes(C.lugar)))e.push('escena');
   return e}
-if(typeof module!=='undefined')module.exports={vinculos,chisme,ponTema,creaCaso,revisa,contradice,SITIOS,HORAS};
+if(typeof module!=='undefined')module.exports={vinculos,chisme,ponTema,creaCaso,revisa,contradice,SITIOS,HORAS,rng,PIES,OLORES};

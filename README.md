@@ -5,8 +5,8 @@ Juego de detectives en pixel art para Windows y para el navegador, en español. 
 - Cinco temáticas: pueblo clásico, anime, cine, Marvel y un multiverso que las mezcla.
 - 160 personajes conocidos, cada uno con su historia, su motivo y su secreto, y 134 vínculos entre ellos que cambian los casos, más 42 entre universos.
 - Sucesos inesperados durante la noche, tres dificultades y una carrera de detective con rangos y logros.
-- En la versión web, un caso diario del multiverso, con calendario para jugar los de otros días desde el 1 de enero de 2027.
 - Un caso diario del Multiverso, el mismo para todo el mundo, con calendario de días anteriores desde el 1 de enero de 2027.
+- En la versión web, un modo historia de cinco casos conectados y una confrontación final en la que la persona acusada se defiende.
 - Un álbum guarda a quién has conocido y qué vínculos has descubierto.
 - El mismo número y la misma temática dan siempre el mismo caso.
 - Las pruebas físicas no mienten. La gente miente sobre dónde estuvo, nunca sobre a quién vio.
@@ -25,9 +25,11 @@ También se puede jugar en el navegador: descarga el repositorio (botón verde �
 - `temas.js`: personajes, edificios y armas de cada temática.
 - `lore.js`: historia, motivos, secretos y vínculos de los personajes.
 - `multi.js`: el multiverso y los vínculos entre universos.
+- `historia.js`: el modo historia.
 - `arte.js`: todo el pixel art, dibujado por código.
 - `juego.js`: el juego y la interfaz.
 - `prueba.js`: genera 13.000 casos y comprueba que todos son válidos. Se lanza con `node prueba.js`.
+- `prueba-historia.js`: comprueba que las historias se pueden jugar enteras.
 
 La versión de Windows está en `escritorio/`, hecha con Godot. Cómo ampliarla y volver a crear el .exe: `escritorio/LEEME.md`.
 
