@@ -51,5 +51,5 @@ for(const k of['anime','cine','marvel']){for(const p of TEMAS[k].gente){p.org=k;
  cam=(t,k,r)=>[r.a,r.b].reduce((t,x)=>{const c=cor[k+x];return c===x?t:t.replaceAll(new RegExp('(?<![\\p{L}])'+x+'(?![\\p{L}])','gu'),c)},t),
  rel=ks.flatMap(k=>TEMAS[k].rel.map(r=>({...r,a:cor[k+r.a],b:cor[k+r.b],txt:cam(r.txt,k,r)}))),
  cru=CRUCES.trim().split('\n').map(l=>{const[x,y,tipo,txt]=l.split('|'),[i,a]=x.split(':'),[j,b]=y.split(':'),ca=cor[L[i]+a],cb=cor[L[j]+b];let t=txt;if(ca!==a)t=t.replaceAll(new RegExp('(?<![\\p{L}])'+a+'(?![\\p{L}])','gu'),ca);if(cb!==b)t=t.replaceAll(new RegExp('(?<![\\p{L}])'+b+'(?![\\p{L}])','gu'),cb);return{a:ca,b:cb,tipo,txt:t,org:'multi',id:x+'|'+y}});
- TEMAS.multi={n:'Multiverso',pueblos:['El Cruce','Villa Infinita','Puerto Paradoja'],gente:g,viejos:g,rel:[...cru,...rel],cruces:cru}}
+ TEMAS.multi={n:'Multiverso',mezcla:ks,pueblos:['El Cruce','Villa Infinita','Puerto Paradoja'],gente:g,viejos:g,rel:[...cru,...rel],cruces:cru}}
 if(typeof module!=='undefined')module.exports={};

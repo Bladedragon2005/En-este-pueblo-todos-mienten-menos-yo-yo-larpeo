@@ -92,10 +92,10 @@ Yuzuki|Botan|celos|Yuzuki adora los fideos de Botan, pero se le congelan al prim
 Zenpachi|Daigo|venganza|Daigo forjó los grilletes que llevó Zenpachi en la cárcel
 Pao|Ryota|deuda|Pao estrelló una cometa en el jardín de Ryota y plantó los restos
 Nao|Quan|obra|Nao le robó una ficha a Quan, y la partida lleva años parada por eso`};
-{const p=s=>s.trim().split('\n').map(l=>l.split('|')),F=Object.fromEntries(p(CEREZO.lore).map(([c,tipo,txt,lore,sec])=>[c,{tipo,txt,lore,sec}])),
- g=p(CEREZO.gente).map(([corto,nombre,g,of,piel,pelo,est,a,b,traje,toc,mar,ex,sal])=>({corto,nombre,g:+g,of,sal,look:{piel:'#'+piel,pelo:'#'+pelo,est:+est,ropa:['#'+a,'#'+b],traje,toc,mar,ex:'nada',barba:+(ex.match(/\bb(\d)/)?.[1]||0),gaf:/gafas/.test(ex),arr:/\barr\b/.test(ex),ojo:'#'+ex.match(/\bo([0-9a-f]{6})/)[1],ancho:0,ceja:1},...F[corto]}));
- TEMAS.cerezo={...TEMAS.anime,n:'Cerezos',pueblos:['Flor de Invierno','Kazemori','Puerto Farol'],rot:['ESTACIÓN','FIDEOS','ELIXIRES','SANTUARIO','ESCUELA','ARCHIVO','ESPADAS','PUERTO'],
-  sitios:[['la estación','el martillo de hierro'],['el puesto de fideos','el cuchillo de pescado',['Barra','Mesa baja','Barriles de licor']],['la tienda de elixires','el elixir violeta'],['el santuario','el bastón sagrado',['Altar','Armario sagrado','Velas']],['la escuela de espada','la katana de entrenamiento',['Escritorio','Archivador','Retrato del maestro']],['el archivo de pergaminos','la cinta de seda'],['el cementerio de espadas','el té de flores',['Caseta','Mausoleo','Tumba reciente']],['el puerto de los faroles','la cuerda de amarre']],
-  gente:g,viejos:g,rel:p(CEREZO.rel).map(([a,b,tipo,txt])=>({a,b,tipo,txt,org:'cerezo',id:a+'|'+b}))};
- for(const x of g){x.org='cerezo';x.cor0=x.corto}}
-if(typeof module!=='undefined')module.exports={CEREZO};
+/* Convierte un reparto en una temática. La usan todos los pueblos con reparto propio */
+function montaReparto(k,D,base){const p=s=>s.trim().split('\n').map(l=>l.split('|')),F=Object.fromEntries(p(D.lore).map(([c,tipo,txt,lore,sec])=>[c,{tipo,txt,lore,sec}])),
+ g=p(D.gente).map(([corto,nombre,g,of,piel,pelo,est,a,b,traje,toc,mar,ex,sal])=>({corto,nombre:nombre||corto,g:+g,of,sal,org:k,cor0:corto,look:{piel:'#'+piel,pelo:'#'+pelo,est:+est,ropa:['#'+a,'#'+b],traje:traje.split(':')[0],emb:traje.split(':')[1],toc,mar,ex:'nada',barba:+(ex.match(/\bb(\d)/)?.[1]||0),gaf:/gafas/.test(ex),arr:/\barr\b/.test(ex),ojo:'#'+ex.match(/\bo([0-9a-f]{6})/)[1],ancho:0,ceja:1},...F[corto]}));
+ TEMAS[k]={...base,gente:g,viejos:g,rel:p(D.rel).map(([a,b,tipo,txt])=>({a,b,tipo,txt,org:k,id:a+'|'+b}))}}
+montaReparto('cerezo',CEREZO,{...TEMAS.anime,n:'Cerezos',es:'Anime',pueblos:['Flor de Invierno','Kazemori','Puerto Farol'],rot:['ESTACIÓN','FIDEOS','ELIXIRES','SANTUARIO','ESCUELA','ARCHIVO','ESPADAS','PUERTO'],
+  sitios:[['la estación','el martillo de hierro'],['el puesto de fideos','el cuchillo de pescado',['Barra','Mesa baja','Barriles de licor']],['la tienda de elixires','el elixir violeta'],['el santuario','el bastón sagrado',['Altar','Armario sagrado','Velas']],['la escuela de espada','la katana de entrenamiento',['Escritorio','Archivador','Retrato del maestro']],['el archivo de pergaminos','la cinta de seda'],['el cementerio de espadas','el té de flores',['Caseta','Mausoleo','Tumba reciente']],['el puerto de los faroles','la cuerda de amarre']]});
+if(typeof module!=='undefined')module.exports={CEREZO,montaReparto};

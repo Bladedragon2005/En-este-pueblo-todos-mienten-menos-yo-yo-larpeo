@@ -3,7 +3,7 @@
    1) las pruebas físicas no mienten; 2) cada cual solo miente sobre dónde estuvo, nunca sobre a quién vio;
    3) hay una sola persona culpable y todo inocente tiene coartada comprobable a la hora del crimen. */
 const HORAS=['20:00','21:00','22:00','23:00','00:00'];
-if(typeof require==='function'&&typeof TEMAS==='undefined'){Object.assign(globalThis,require('./temas.js'));Object.assign(globalThis,require('./lore.js'));require('./cerezo.js');require('./multi.js')}
+if(typeof require==='function'&&typeof TEMAS==='undefined'){Object.assign(globalThis,require('./temas.js'));Object.assign(globalThis,require('./lore.js'));Object.assign(globalThis,require('./cerezo.js'));require('./rodaje.js');require('./capas.js');require('./multi.js');require('./cruce.js')}
 let TEMA=null,VIEJO=false;const BASE=[
  {id:'estacion',n:'la estación',oficio:['jefe de estación','jefa de estación'],arma:{n:'la llave inglesa',t:'golpe'},m:['Taquilla','Banco de espera','Caja de herramientas'],reg:'El libro de la cantina apunta un café a las {h}, firmado por {p}.'},
  {id:'taberna',n:'la taberna',oficio:['tabernero','tabernera'],arma:{n:'el cuchillo de trinchar',t:'corte'},m:['Barra','Mesa del rincón','Barriles'],reg:'La pizarra de deudas dice: «{p}, dos vinos, {h}».'},
@@ -15,7 +15,7 @@ let TEMA=null,VIEJO=false;const BASE=[
  {id:'muelle',n:'el muelle',oficio:['farero','farera'],arma:{n:'la cuerda de amarre',t:'asfixia'},m:['Barca','Redes','Puerta del faro'],reg:'El cuaderno de mareas anota: «{h}, {p} pregunta por el tiempo».'}];
 let SITIOS=BASE;
 /* Cambia los nombres, no la estructura: las parejas de armas del mismo tipo se conservan */
-function ponTema(k,viejo=false,sem=0){VIEJO=viejo;/* viejo: partidas guardadas antes de que hubiera historias */TEMA=TEMAS[k]||null;/* el multiverso toma prestado el pueblo de otra temática */if(k==='multi'){const o=TEMAS[['anime','cine','marvel'][sem%3]];TEMA={...o,...TEMA,es:o.n}}SITIOS=TEMA?BASE.map((b,i)=>{const[n,a,m]=TEMA.sitios[i];return{...b,n,arma:{n:a,t:b.arma.t},m:m||b.m}}):BASE}
+function ponTema(k,viejo=false,sem=0){VIEJO=viejo;/* viejo: partidas guardadas antes de que hubiera historias */TEMA=TEMAS[k]||null;/* el multiverso toma prestado el pueblo de otra temática */if(TEMA?.mezcla){const o=TEMAS[TEMA.mezcla[sem%3]];TEMA={...o,...TEMA,es:o.es||o.n}}SITIOS=TEMA?BASE.map((b,i)=>{const[n,a,m]=TEMA.sitios[i];return{...b,n,arma:{n:a,t:b.arma.t},m:m||b.m}}):BASE}
 const en=i=>'en '+SITIOS[i].n,a_=i=>('a '+SITIOS[i].n).replace('a el ','al '),de=i=>('de '+SITIOS[i].n).replace('de el ','del ');
 const HERIDA={golpe:'Un solo golpe en la nuca, con algo pesado y de metal.',corte:'Una herida limpia y estrecha: una hoja afilada.',veneno:'Ni una marca. Los labios azulados y olor amargo en la copa: veneno.',asfixia:'Marcas finas alrededor del cuello: algo largo y trenzado.'};
 const MOTIVOS={

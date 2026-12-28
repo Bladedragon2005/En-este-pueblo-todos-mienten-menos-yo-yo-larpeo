@@ -2,9 +2,10 @@
 
 Juego de detectives en pixel art para Windows y para el navegador, en español. Cada caso se genera a partir de un número: exploras el pueblo de noche, registras lugares, interrogas a seis sospechosos, cazas sus mentiras y acusas a una persona.
 
-- Seis temáticas: pueblo clásico, Cerezos, anime, cine, Marvel y un multiverso que mezcla las tres últimas.
+- Nueve temáticas en dos grupos:
+  - Vecinos inventados para este juego: Clásico, Cerezos (24 vecinos), Rodaje (25), Capas (25) y Encrucijada, que junta a los 74 con 42 vínculos entre pueblos. Rodaje, Capas y Encrucijada están por ahora solo en la versión web.
+  - Personajes conocidos: Anime, Cine, Marvel y Multiverso, que los mezcla.
 - 160 personajes conocidos, cada uno con su historia, su motivo y su secreto, y 134 vínculos entre ellos que cambian los casos, más 42 entre universos.
-- En la versión web, Cerezos: 24 vecinos inventados para este juego, con 36 vínculos entre ellos.
 - Sucesos inesperados durante la noche, tres dificultades y una carrera de detective con rangos y logros.
 - Un caso diario del Multiverso, el mismo para todo el mundo, con calendario de días anteriores desde el 1 de enero de 2027.
 - Un modo historia de cinco casos conectados y una confrontación final en la que la persona acusada se defiende.
@@ -27,13 +28,14 @@ También se puede jugar en el navegador: descarga el repositorio (botón verde �
 - `caso.js`: generador de casos y comprobación de que tienen solución.
 - `temas.js`: personajes, edificios y armas de cada temática.
 - `lore.js`: historia, motivos, secretos y vínculos de los personajes.
-- `cerezo.js`: los personajes y vínculos de Cerezos.
+- `cerezo.js`, `rodaje.js` y `capas.js`: los vecinos y vínculos de cada pueblo propio.
+- `cruce.js`: Encrucijada y los vínculos entre pueblos.
 - `multi.js`: el multiverso y los vínculos entre universos.
 - `historia.js`: el modo historia.
 - `lupa.js`: las pruebas vistas de cerca.
 - `arte.js`: todo el pixel art, dibujado por código.
 - `juego.js`: el juego y la interfaz.
-- `prueba.js`: genera 15.000 casos y comprueba que todos son válidos. Se lanza con `node prueba.js`.
+- `prueba.js`: genera 21.000 casos y comprueba que todos son válidos. Se lanza con `node prueba.js`.
 - `prueba-historia.js`: comprueba que las historias se pueden jugar enteras.
 
 La versión de Windows está en `escritorio/`, hecha con Godot. Cómo ampliarla y volver a crear el .exe: `escritorio/LEEME.md`.
