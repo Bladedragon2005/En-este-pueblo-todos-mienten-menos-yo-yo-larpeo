@@ -133,7 +133,7 @@ func _vuelca() -> void:
 	var txt := FileAccess.open(carpeta + "/lupa.txt", FileAccess.WRITE)
 	var vistas := {}
 	var peor := 0
-	for z in [["", 1], ["", 7], ["", 57], ["cerezo", 9], ["anime", 12], ["cine", 5], ["marvel", 9], ["multi", 9], ["multi", 20270101]]:
+	for z in [["", 1], ["", 7], ["", 57], ["cerezo", 9], ["rodaje", 9], ["capas", 9], ["cruce", 9], ["anime", 12], ["cine", 5], ["marvel", 9], ["multi", 9], ["multi", 20270101]]:
 		Partida.ajustes.tema = z[0]
 		Partida.empieza(z[1])
 		for p in Partida.C.pruebas:

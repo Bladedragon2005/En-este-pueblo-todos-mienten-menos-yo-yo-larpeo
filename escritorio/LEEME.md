@@ -12,9 +12,9 @@ Hecho con Godot 4.8 (GDScript). Abrir `juego/project.godot` con Godot para tocar
 - `historia.gd` (modo historia: elige los cinco casos y los rastros) y `duelo.gd` (confrontación final: preguntas, respuestas y desenlace). Los textos de la historia están en `juego/datos/historia.json`.
 - `vida.gd` (vecinos que pasean por la calle, lo que comentan, sus nervios y el corrillo que se puede escuchar).
 - `lupa.gd` (la lente: mover, aguantar y abrirse) y `detalle.gd` (el dibujo de cada prueba vista de cerca).
-- Personajes: el detective y los vecinos del pueblo clásico y de Cerezos tienen dibujo detallado (16 posturas: 6 pasos, los mismos con los ojos cerrados y 4 de reposo); los de las demás temáticas, el sencillo (4 pasos y 2 de reposo). `mundo.gd` lo distingue por el ancho de la imagen. Cada oficio tiene 12 caras por sexo, así que una misma persona del pueblo clásico puede no tener la misma cara que en la web.
+- Personajes: el detective y los vecinos del pueblo clásico y de las temáticas propias tienen dibujo detallado (16 posturas: 6 pasos, los mismos con los ojos cerrados y 4 de reposo); los de las demás temáticas, el sencillo (4 pasos y 2 de reposo). `mundo.gd` lo distingue por el ancho de la imagen. Cada oficio tiene 12 caras por sexo, así que una misma persona del pueblo clásico puede no tener la misma cara que en la web.
 - Calle: `barrio` y `tras` son las dos filas de casas del fondo; `PASO` (`mundo.gd`) es la distancia entre edificios y tiene que coincidir con la de `arte.js`.
-- Cerezos (`datos/temas/cerezo.json`): reparto inventado para este juego. Va por su cuenta: no entra en el Multiverso, el caso diario, la historia ni el logro «Turista» (`UNIVERSOS` en `datos.gd`).
+- Temáticas propias (Cerezos, Rodaje, Capas y Encrucijada, que las junta): repartos inventados para este juego. No entran en el Multiverso, el caso diario, la historia ni el logro «Turista» (`PROPIAS`, `CONOCIDAS` y `MEZCLAS` en `datos.gd`). Los trajes de héroe y el pelo de llamas llevan 2 o 4 filas de posturas porque se mueven.
 - Reglas que no se rompen: las pruebas no mienten; la gente miente sobre dónde estuvo, nunca sobre a quién vio; una sola persona culpable.
 - `herramientas/exporta.js` vuelve a sacar dibujos, datos y sonido del juego web (la carpeta principal del repositorio). Ojo: sobrescribe los .json y los .png.
 

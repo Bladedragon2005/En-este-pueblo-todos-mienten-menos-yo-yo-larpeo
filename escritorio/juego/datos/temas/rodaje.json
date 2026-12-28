@@ -1,0 +1,578 @@
+{
+ "nombre": "Rodaje",
+ "pueblos": [
+  "Villa Claqueta",
+  "Puerto Bobina",
+  "Última Toma"
+ ],
+ "clima": "polvo",
+ "suelo": "#1c1624",
+ "focos": true,
+ "faro": [
+  34,
+  -138
+ ],
+ "sitios": [
+  {
+   "n": "la estación de cartón piedra",
+   "arma": "la claqueta de hierro",
+   "rincones": [
+    "Taquilla",
+    "Banco de espera",
+    "Caja de herramientas"
+   ]
+  },
+  {
+   "n": "la cafetería del rodaje",
+   "arma": "el cuchillo del pan",
+   "rincones": [
+    "Barra",
+    "Mesa del reparto",
+    "Barriles"
+   ]
+  },
+  {
+   "n": "el taller de efectos",
+   "arma": "el frasco de humo verde",
+   "rincones": [
+    "Mostrador",
+    "Estantería de frascos",
+    "Mesa de inventos"
+   ]
+  },
+  {
+   "n": "la capilla del terror",
+   "arma": "el candelabro de atrezo",
+   "rincones": [
+    "Altar",
+    "Confesionario",
+    "Cepillo de las velas"
+   ]
+  },
+  {
+   "n": "el despacho de producción",
+   "arma": "el abrecartas dorado",
+   "rincones": [
+    "Escritorio",
+    "Archivador",
+    "Retrato de la diva"
+   ]
+  },
+  {
+   "n": "la filmoteca",
+   "arma": "la cinta de celuloide",
+   "rincones": [
+    "Mesa de lectura",
+    "Fichero",
+    "Estantería alta"
+   ]
+  },
+  {
+   "n": "el cementerio de decorado",
+   "arma": "el maquillaje envenenado",
+   "rincones": [
+    "Caseta",
+    "Panteón",
+    "Tumba reciente"
+   ]
+  },
+  {
+   "n": "el muelle de rodaje",
+   "arma": "el cable del foco",
+   "rincones": [
+    "Barca",
+    "Redes",
+    "Puerta del faro"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "corto": "Aurora",
+   "nombre": "Aurora Vidal",
+   "mujer": true,
+   "oficio": "diva del cine mudo",
+   "saludo": "(Se lleva la mano a la frente.) Perdone. Aún me cuesta usar la voz.",
+   "motivo": "celos",
+   "motivo_texto": "dejó de recibir cartas de admiradores el día que llegó {v}",
+   "historia": "Fue la mujer más famosa del mundo hasta que las películas hablaron",
+   "secreto": "Ensayaba decir «hola». Llevo treinta años con esa frase"
+  },
+  {
+   "corto": "Basilio",
+   "nombre": "Basilio Cripta",
+   "mujer": false,
+   "oficio": "vampiro jubilado",
+   "saludo": "Yo ya no muerdo. Tengo una dentadura postiza y una reputación.",
+   "motivo": "chantaje",
+   "motivo_texto": "dormía de noche como cualquiera, y {v} tenía fotos",
+   "historia": "Asustó a tres generaciones y ahora toma sopa de ajo por salud",
+   "secreto": "Tomaba el sol. Con sombrilla. No se lo diga a mi agente"
+  },
+  {
+   "corto": "Candela",
+   "nombre": "Candela Rivas",
+   "mujer": true,
+   "oficio": "vaquera de alquiler",
+   "saludo": "El caballo es de cartón. La puntería, no.",
+   "motivo": "herencia",
+   "motivo_texto": "iba a heredar el rancho de decorado, y {v} cambió los papeles",
+   "historia": "Doma caballos que no existen y gana a gente que sí",
+   "secreto": "Me caí de un caballo de cartón. Del balancín, vamos"
+  },
+  {
+   "corto": "Dorian",
+   "nombre": "Dorian Faro",
+   "mujer": false,
+   "oficio": "galán de escenas de lluvia",
+   "saludo": "¿Mi lado bueno? Los dos. Pero empiece por el izquierdo.",
+   "motivo": "celos",
+   "motivo_texto": "no soportó que el último beso de la película fuera para {v}",
+   "historia": "Ha besado a cuarenta personas bajo la lluvia y siempre se resfría",
+   "secreto": "Me hice una foto con mi propio cartel. Bueno, once"
+  },
+  {
+   "corto": "Edna",
+   "nombre": "Edna Robles",
+   "mujer": true,
+   "oficio": "guionista",
+   "saludo": "Esta escena la escribí yo. Y no moría nadie hasta el tercer acto.",
+   "motivo": "obra",
+   "motivo_texto": "leyó su guion con el nombre de {v} en la portada",
+   "historia": "Mata a alguien en cada página y llora si pisa un caracol",
+   "secreto": "Buscaba un final. Llevo nueve años buscándolo"
+  },
+  {
+   "corto": "Fabián",
+   "nombre": "Fabián Truco",
+   "mujer": false,
+   "oficio": "maestro de efectos especiales",
+   "saludo": "Si algo explota mientras hablamos, siga hablando. Es normal.",
+   "motivo": "obra",
+   "motivo_texto": "inventó un monstruo que {v} presentó como suyo",
+   "historia": "Fabrica tormentas en una caja y se asusta con los globos",
+   "secreto": "Probaba sangre falsa. Sabe a fresa. Me bebí un litro"
+  },
+  {
+   "corto": "Gala",
+   "nombre": "Gala Montes",
+   "mujer": true,
+   "oficio": "directora",
+   "saludo": "Repita la pregunta, pero con más miedo. Eso es. Acción.",
+   "motivo": "puesto",
+   "motivo_texto": "supo que {v} iba a terminar la película en su lugar",
+   "historia": "Lleva seis años rodando la misma escena, y ya casi está",
+   "secreto": "Grité «corten» en sueños y paré el tráfico"
+  },
+  {
+   "corto": "Hugo",
+   "nombre": "Hugo Lomas",
+   "mujer": false,
+   "oficio": "sheriff de mentira",
+   "saludo": "La estrella es de hojalata, pero el que la lleva también cansa.",
+   "motivo": "venganza",
+   "motivo_texto": "pasó una noche en su propia celda por una broma de {v}",
+   "historia": "Detiene a los malos a las doce y ficha a las seis",
+   "secreto": "Practicaba girar la pistola. Se me cayó en el pie"
+  },
+  {
+   "corto": "Iris",
+   "nombre": "Iris Bruma",
+   "mujer": true,
+   "oficio": "vidente del plató",
+   "saludo": "Sabía que vendría. Lo pone en el plan de rodaje.",
+   "motivo": "herencia",
+   "motivo_texto": "vio en las cartas que la casa sería suya, y {v} la vendió antes",
+   "historia": "Acierta siempre el pasado y casi nunca el futuro",
+   "secreto": "Miraba la predicción del tiempo. En el periódico"
+  },
+  {
+   "corto": "Jacobo",
+   "nombre": "Jacobo Nieto",
+   "mujer": false,
+   "oficio": "proyeccionista",
+   "saludo": "Veo cada película doscientas veces. A la gente, solo una.",
+   "motivo": "puesto",
+   "motivo_texto": "iba a ser sustituido por una máquina que compró {v}",
+   "historia": "Ha visto todos los finales y no cuenta ninguno",
+   "secreto": "Me dormí y proyecté el rollo al revés. Aplaudieron"
+  },
+  {
+   "corto": "Kiko",
+   "nombre": "Kiko Ventura",
+   "mujer": false,
+   "oficio": "doble de acción",
+   "saludo": "¿Caerme yo por esa ventana? ¿Con red o sin red?",
+   "motivo": "celos",
+   "motivo_texto": "se rompe los huesos, y los aplausos son para {v}",
+   "historia": "Se ha caído de todos los tejados del pueblo, y a propósito",
+   "secreto": "Bajaba las escaleras. Agarrado a la barandilla. Qué vergüenza"
+  },
+  {
+   "corto": "Lola",
+   "nombre": "Lola Relámpago",
+   "mujer": true,
+   "oficio": "piloto de persecuciones",
+   "saludo": "Hable rápido, que he dejado el motor en marcha.",
+   "motivo": "deuda",
+   "motivo_texto": "estrelló el coche de {v}, que no estaba asegurado",
+   "historia": "No ha usado un freno en su vida, y se nota",
+   "secreto": "Me sacaba el carné de conducir. Suspendí por lenta"
+  },
+  {
+   "corto": "Menkaura",
+   "nombre": "Menkaura",
+   "mujer": false,
+   "oficio": "momia de reparto",
+   "saludo": "Cuatro mil años esperando mi papel. Un interrogatorio no me asusta.",
+   "motivo": "herencia",
+   "motivo_texto": "reclamaba una tumba con vistas que {v} convirtió en almacén",
+   "historia": "Fue príncipe, momia y ahora figurante con frase",
+   "secreto": "Me enganché en una puerta y me deshice hasta la rodilla"
+  },
+  {
+   "corto": "Nuria",
+   "nombre": "Nuria Sombra",
+   "mujer": true,
+   "oficio": "cantante de cabaret",
+   "saludo": "Fuera llueve, dentro hay humo y yo no sé nada. ¿Le vale?",
+   "motivo": "chantaje",
+   "motivo_texto": "cantaba con la voz de otra persona, y {v} guardaba el disco",
+   "historia": "Todas sus canciones hablan de alguien que se fue sin pagar",
+   "secreto": "Tarareaba una canción alegre. Me hundiría la carrera"
+  },
+  {
+   "corto": "Octavio",
+   "nombre": "Octavio Peral",
+   "mujer": false,
+   "oficio": "productor",
+   "saludo": "Sea breve: cada minuto suyo me cuesta doce extras.",
+   "motivo": "deuda",
+   "motivo_texto": "pidió a {v} el dinero de cinco películas y rodó media",
+   "historia": "Ha perdido tres fortunas, y ninguna era suya",
+   "secreto": "Contaba monedas del teléfono público. Es para la próxima"
+  },
+  {
+   "corto": "Paca",
+   "nombre": "Paca Tijeras",
+   "mujer": true,
+   "oficio": "montadora",
+   "saludo": "Yo corto lo que sobra. Lo digo por si se alarga.",
+   "motivo": "obra",
+   "motivo_texto": "montó una obra maestra que {v} firmó sin verla",
+   "historia": "Con unas tijeras puede salvar una película o hundir a un actor",
+   "secreto": "Cortaba mis escenas favoritas para llevármelas a casa"
+  },
+  {
+   "corto": "Quino",
+   "nombre": "Quino Platas",
+   "mujer": false,
+   "oficio": "acomodador",
+   "saludo": "Fila siete, asiento cuatro. Desde ahí se ve muy bien quién miente.",
+   "motivo": "deuda",
+   "motivo_texto": "coló gratis a medio pueblo, y {v} quería cobrárselo",
+   "historia": "Conoce a la gente por cómo mastica las palomitas",
+   "secreto": "Me comí las palomitas del suelo. Eran de la primera fila"
+  },
+  {
+   "corto": "Rufo",
+   "nombre": "Rufo Colmillo",
+   "mujer": false,
+   "oficio": "hombre lobo y peluquero",
+   "saludo": "Con luna llena no doy citas. El resto del mes, corte y barba.",
+   "motivo": "chantaje",
+   "motivo_texto": "perdía pelo a puñados, y {v} amenazaba con contarlo",
+   "historia": "Aúlla los martes y hace unas permanentes estupendas",
+   "secreto": "Me depilaba. ¿Usted sabe lo que cuesta eso?"
+  },
+  {
+   "corto": "Stella",
+   "nombre": "Stella Cosmos",
+   "mujer": true,
+   "oficio": "astronauta de estudio",
+   "saludo": "He pisado la luna tres veces. Está detrás del comedor.",
+   "motivo": "venganza",
+   "motivo_texto": "se quedó dos días encerrada en un cohete por culpa de {v}",
+   "historia": "Sabe pilotar cualquier nave que cuelgue de un cable",
+   "secreto": "Miraba las estrellas de verdad. Son más pequeñas"
+  },
+  {
+   "corto": "Telmo",
+   "nombre": "Telmo Ancla",
+   "mujer": false,
+   "oficio": "capitán pirata sin mar",
+   "saludo": "¡Alto ahí! Perdón, es la costumbre. Pase, pase.",
+   "motivo": "tierras",
+   "motivo_texto": "ancló su barco en un estanque que {v} pensaba vaciar",
+   "historia": "Capitán de medio barco, porque la otra mitad no salía en plano",
+   "secreto": "Me mareé. En el estanque. Con el barco atornillado"
+  },
+  {
+   "corto": "Uli",
+   "nombre": "Uli Siete",
+   "mujer": false,
+   "oficio": "robot camarero",
+   "saludo": "Bienvenido. Su café tiene cero gramos de veneno. Lo he medido.",
+   "motivo": "puesto",
+   "motivo_texto": "iba a ser desmontado, porque {v} prefería una cafetera",
+   "historia": "Sirve café a noventa grados y consejos a cuarenta",
+   "secreto": "Aprendía a reírme. Asusté a dos clientes"
+  },
+  {
+   "corto": "Vera",
+   "nombre": "Vera Carmín",
+   "mujer": true,
+   "oficio": "maquilladora",
+   "saludo": "Tiene ojeras. Se las quito mientras me interroga.",
+   "motivo": "venganza",
+   "motivo_texto": "perdió su salón por una crema caducada de {v}",
+   "historia": "Quita veinte años en una hora y los devuelve si no pagan",
+   "secreto": "Me maquillé de otra persona y nadie me echó de menos"
+  },
+  {
+   "corto": "Wenceslao",
+   "nombre": "Wenceslao Mudo",
+   "mujer": false,
+   "oficio": "mimo charlatán",
+   "saludo": "¡Por fin alguien que pregunta! Llevo toda la semana encerrado en una caja que no existe.",
+   "motivo": "venganza",
+   "motivo_texto": "lleva años sin que {v} le devuelva una pared invisible",
+   "historia": "De día no dice nada y de noche no hay quien le calle",
+   "secreto": "Discutí con una pared. No estaba ahí, pero tenía razón"
+  },
+  {
+   "corto": "Yago",
+   "nombre": "Yago Cartón",
+   "mujer": false,
+   "oficio": "extra profesional",
+   "saludo": "No me suena mi cara, ¿verdad? Salgo en todas. Al fondo.",
+   "motivo": "tierras",
+   "motivo_texto": "vivía en un decorado que {v} mandó desmontar",
+   "historia": "Ha salido en trescientas películas y su madre no le encuentra en ninguna",
+   "secreto": "Ensayaba cruzar una calle. Es más difícil de lo que parece"
+  },
+  {
+   "corto": "Zoe",
+   "nombre": "Zoe Tintero",
+   "mujer": true,
+   "oficio": "pintora de decorados",
+   "saludo": "Cuidado con esa puerta: la pinté yo. Ya van tres narices rotas.",
+   "motivo": "tierras",
+   "motivo_texto": "tenía el taller en una nave que {v} quería para aparcar",
+   "historia": "Pinta horizontes tan buenos que la gente se da contra ellos",
+   "secreto": "Entré por una puerta pintada por mí. Me dolió el orgullo"
+  }
+ ],
+ "vinculos": [
+  {
+   "a": "Aurora",
+   "b": "Nuria",
+   "tipo": "celos",
+   "texto": "Aurora perdió su público el año en que Nuria empezó a cantar"
+  },
+  {
+   "a": "Aurora",
+   "b": "Dorian",
+   "tipo": "venganza",
+   "texto": "Dorian pisó el vestido de Aurora en un estreno, y se oyó hasta en el cine mudo"
+  },
+  {
+   "a": "Basilio",
+   "b": "Rufo",
+   "tipo": "deuda",
+   "texto": "Basilio debe a Rufo treinta cortes de pelo, y no puede comprobar en el espejo si valían la pena"
+  },
+  {
+   "a": "Basilio",
+   "b": "Fabián",
+   "tipo": "venganza",
+   "texto": "Fabián le puso a Basilio un ataúd con muelles, y salió por el techo"
+  },
+  {
+   "a": "Candela",
+   "b": "Hugo",
+   "tipo": "celos",
+   "texto": "Candela dispara mejor que Hugo, y él dice que es por el viento del ventilador"
+  },
+  {
+   "a": "Candela",
+   "b": "Lola",
+   "tipo": "puesto",
+   "texto": "Lola y Candela compiten por la misma persecución, una a caballo y otra en coche"
+  },
+  {
+   "a": "Dorian",
+   "b": "Kiko",
+   "tipo": "chantaje",
+   "texto": "Kiko hace todas las escenas peligrosas de Dorian, incluida la de subir escaleras"
+  },
+  {
+   "a": "Edna",
+   "b": "Gala",
+   "tipo": "obra",
+   "texto": "Gala cambió el final de Edna, y ahora se casa el asesino"
+  },
+  {
+   "a": "Edna",
+   "b": "Paca",
+   "tipo": "venganza",
+   "texto": "Paca cortó la mejor frase de Edna porque «se hacía larga»"
+  },
+  {
+   "a": "Fabián",
+   "b": "Vera",
+   "tipo": "celos",
+   "texto": "Vera y Fabián llevan años discutiendo quién hace mejores cicatrices"
+  },
+  {
+   "a": "Gala",
+   "b": "Octavio",
+   "tipo": "deuda",
+   "texto": "Octavio le prometió a Gala un ejército y le mandó cuatro señores y un espejo"
+  },
+  {
+   "a": "Gala",
+   "b": "Yago",
+   "tipo": "puesto",
+   "texto": "Yago lleva saliendo mal colocado en las tomas de Gala desde el primer día"
+  },
+  {
+   "a": "Hugo",
+   "b": "Telmo",
+   "tipo": "tierras",
+   "texto": "Hugo quiere poner un desierto justo donde Telmo tiene su mar"
+  },
+  {
+   "a": "Hugo",
+   "b": "Quino",
+   "tipo": "venganza",
+   "texto": "Quino echó a Hugo de la sala por hacer ruido con las espuelas"
+  },
+  {
+   "a": "Iris",
+   "b": "Menkaura",
+   "tipo": "chantaje",
+   "texto": "Iris invocó a un espíritu y apareció Menkaura en pijama"
+  },
+  {
+   "a": "Iris",
+   "b": "Basilio",
+   "tipo": "celos",
+   "texto": "Iris le predijo a Basilio una larga vida, y él lo tomó como un insulto"
+  },
+  {
+   "a": "Jacobo",
+   "b": "Paca",
+   "tipo": "celos",
+   "texto": "Jacobo guarda los trozos que Paca corta, y dice que ahí está lo bueno"
+  },
+  {
+   "a": "Jacobo",
+   "b": "Quino",
+   "tipo": "puesto",
+   "texto": "Quino y Jacobo no se hablan desde que se fundió la bombilla del estreno"
+  },
+  {
+   "a": "Kiko",
+   "b": "Lola",
+   "tipo": "deuda",
+   "texto": "Lola atropelló a Kiko once veces, y solo tres estaban en el guion"
+  },
+  {
+   "a": "Lola",
+   "b": "Uli",
+   "tipo": "venganza",
+   "texto": "Uli multó a Lola por aparcar dentro de la cafetería"
+  },
+  {
+   "a": "Menkaura",
+   "b": "Vera",
+   "tipo": "deuda",
+   "texto": "Vera gasta en Menkaura cuarenta rollos de vendas al mes, y nadie los paga"
+  },
+  {
+   "a": "Menkaura",
+   "b": "Rufo",
+   "tipo": "obra",
+   "texto": "Rufo usó las vendas de Menkaura para secar toallas"
+  },
+  {
+   "a": "Nuria",
+   "b": "Dorian",
+   "tipo": "celos",
+   "texto": "Dorian besó a Nuria en una película y se equivocó de nombre en la entrevista"
+  },
+  {
+   "a": "Nuria",
+   "b": "Octavio",
+   "tipo": "chantaje",
+   "texto": "Octavio tiene un contrato de Nuria que dura hasta que ella cumpla cien años"
+  },
+  {
+   "a": "Octavio",
+   "b": "Fabián",
+   "tipo": "deuda",
+   "texto": "Fabián hundió un barco de verdad de Octavio porque «quedaba más real»"
+  },
+  {
+   "a": "Quino",
+   "b": "Wenceslao",
+   "tipo": "venganza",
+   "texto": "Wenceslao ocupa dos asientos en la sala de Quino, uno para él y otro para su pared"
+  },
+  {
+   "a": "Stella",
+   "b": "Zoe",
+   "tipo": "obra",
+   "texto": "Zoe pintó la luna de Stella con una errata, y nadie la ha borrado"
+  },
+  {
+   "a": "Stella",
+   "b": "Uli",
+   "tipo": "celos",
+   "texto": "Uli echa de menos a Stella cuando rueda en el espacio, que está a diez metros"
+  },
+  {
+   "a": "Telmo",
+   "b": "Zoe",
+   "tipo": "venganza",
+   "texto": "Zoe pintó un horizonte tan bueno que Telmo chocó contra él"
+  },
+  {
+   "a": "Telmo",
+   "b": "Candela",
+   "tipo": "celos",
+   "texto": "Telmo y Candela se batieron en duelo, con espada contra lazo, y ganó el lazo"
+  },
+  {
+   "a": "Uli",
+   "b": "Octavio",
+   "tipo": "puesto",
+   "texto": "Octavio quiso cambiar a Uli por una máquina de chicles"
+  },
+  {
+   "a": "Vera",
+   "b": "Aurora",
+   "tipo": "chantaje",
+   "texto": "Vera sabe la edad de Aurora, y es la única que la ha escrito"
+  },
+  {
+   "a": "Wenceslao",
+   "b": "Aurora",
+   "tipo": "celos",
+   "texto": "Wenceslao y Aurora se quieren desde hace años, pero ninguno lo ha dicho en voz alta"
+  },
+  {
+   "a": "Yago",
+   "b": "Dorian",
+   "tipo": "celos",
+   "texto": "Yago tapó a Dorian en el plano más caro de su carrera"
+  },
+  {
+   "a": "Zoe",
+   "b": "Yago",
+   "tipo": "obra",
+   "texto": "Zoe pintó a Yago en una pared y a la pared le dieron más papeles"
+  }
+ ]
+}

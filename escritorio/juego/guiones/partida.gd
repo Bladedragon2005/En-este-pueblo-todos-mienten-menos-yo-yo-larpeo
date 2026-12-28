@@ -247,7 +247,7 @@ func _logro(n: String, f: Dictionary) -> bool:
 		"Vendido": return E.trato == 1
 		"Corazonada": return f.ok and testigos().size() < 6
 		"Racha": return carrera.racha >= 3
-		"Turista": return ([""] + Datos.UNIVERSOS + ["multi"]).all(func(t): return carrera.temas.has(t)) # Cerezos no hace falta
+		"Turista": return ([""] + Datos.CONOCIDAS).all(func(t): return carrera.temas.has(t)) # las otras propias no hacen falta
 		"Salto de universo": return f.ok and E.tema == "multi"
 		"Vida social": return conocidos() >= 50
 		"Veterano": return carrera.casos >= 20

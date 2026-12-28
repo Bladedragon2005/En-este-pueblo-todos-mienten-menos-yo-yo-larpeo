@@ -1,0 +1,346 @@
+{
+ "nombre": "Encrucijada",
+ "pueblos": [
+  "Tres Caminos",
+  "Villa Revuelta",
+  "Puerto de Todos"
+ ],
+ "cruces": [
+  {
+   "de": "cerezo",
+   "a": "Yuzuki",
+   "con": "capas",
+   "b": "Yeray",
+   "tipo": "venganza",
+   "texto": "Yeray quiso darle la mano a Yuzuki, y la calle se quedó sin visibilidad una semana"
+  },
+  {
+   "de": "cerezo",
+   "a": "Isamu",
+   "con": "rodaje",
+   "b": "Basilio",
+   "tipo": "celos",
+   "texto": "Isamu se desmaya al ver sangre, y Basilio también, pero ninguno lo admite delante del otro"
+  },
+  {
+   "de": "cerezo",
+   "a": "Pao",
+   "con": "capas",
+   "b": "Karim",
+   "tipo": "puesto",
+   "texto": "Pao y Karim se chocaron en el aire, y los dos dicen que tenían preferencia"
+  },
+  {
+   "de": "cerezo",
+   "a": "Nao",
+   "con": "capas",
+   "b": "Quique",
+   "tipo": "puesto",
+   "texto": "Quique y Nao llevan la misma carta desde hace un mes para ver quién llega antes"
+  },
+  {
+   "de": "cerezo",
+   "a": "Botan",
+   "con": "rodaje",
+   "b": "Uli",
+   "tipo": "celos",
+   "texto": "Uli midió el caldo de Botan y le sobraba un gramo de sal, y Botan no lo ha superado"
+  },
+  {
+   "de": "cerezo",
+   "a": "Jun",
+   "con": "rodaje",
+   "b": "Wenceslao",
+   "tipo": "obra",
+   "texto": "Wenceslao le robó a Jun un muñeco, aunque era invisible y no hay forma de probarlo"
+  },
+  {
+   "de": "cerezo",
+   "a": "Fumio",
+   "con": "capas",
+   "b": "Nieves",
+   "tipo": "celos",
+   "texto": "Fumio y Nieves discuten en susurros desde hace años, y nadie sabe por qué"
+  },
+  {
+   "de": "cerezo",
+   "a": "Mitsuki",
+   "con": "rodaje",
+   "b": "Aurora",
+   "tipo": "puesto",
+   "texto": "Aurora y Mitsuki querían el mismo papel, el de alguien que no dice nada"
+  },
+  {
+   "de": "cerezo",
+   "a": "Ryota",
+   "con": "capas",
+   "b": "Mateo",
+   "tipo": "tierras",
+   "texto": "Ryota podó un seto precioso, y era Mateo echando la siesta"
+  },
+  {
+   "de": "cerezo",
+   "a": "Umeko",
+   "con": "rodaje",
+   "b": "Nuria",
+   "tipo": "deuda",
+   "texto": "Nuria debe a Umeko treinta botellas de licor de ciruela y una canción"
+  },
+  {
+   "de": "cerezo",
+   "a": "Zenpachi",
+   "con": "rodaje",
+   "b": "Octavio",
+   "tipo": "deuda",
+   "texto": "Zenpachi persigue a Octavio por tres pueblos, y Octavio ya le ha ofrecido un papel"
+  },
+  {
+   "de": "cerezo",
+   "a": "Genta",
+   "con": "rodaje",
+   "b": "Telmo",
+   "tipo": "tierras",
+   "texto": "Genta y Telmo se disputan el mismo río, y Telmo quiere atornillarlo"
+  },
+  {
+   "de": "cerezo",
+   "a": "Hotaru",
+   "con": "rodaje",
+   "b": "Iris",
+   "tipo": "puesto",
+   "texto": "Hotaru dice que Iris hace trampas, porque Iris le adivinó hasta el desayuno"
+  },
+  {
+   "de": "cerezo",
+   "a": "Akemi",
+   "con": "capas",
+   "b": "Lucía",
+   "tipo": "celos",
+   "texto": "Akemi enciende los faroles uno a uno, y Lucía pasa y los deja en ridículo"
+  },
+  {
+   "de": "cerezo",
+   "a": "Tetsu",
+   "con": "rodaje",
+   "b": "Quino",
+   "tipo": "deuda",
+   "texto": "Tetsu se comió las palomitas de la sala entera, y Quino le guarda la factura"
+  },
+  {
+   "de": "cerezo",
+   "a": "Kaoru",
+   "con": "rodaje",
+   "b": "Candela",
+   "tipo": "celos",
+   "texto": "Kaoru retó a Candela a un duelo, y todavía discuten si era a espada o a caballo"
+  },
+  {
+   "de": "cerezo",
+   "a": "Lian",
+   "con": "capas",
+   "b": "Greta",
+   "tipo": "obra",
+   "texto": "Lian vendió una capa de Greta como cortina antigua"
+  },
+  {
+   "de": "cerezo",
+   "a": "Daigo",
+   "con": "capas",
+   "b": "Elvira",
+   "tipo": "venganza",
+   "texto": "Elvira pasó por la fragua de Daigo, y las espadas se fueron con ella"
+  },
+  {
+   "de": "cerezo",
+   "a": "Quan",
+   "con": "capas",
+   "b": "Julián",
+   "tipo": "chantaje",
+   "texto": "Julián gana a Quan cada partida, y Quan sospecha que ve cinco segundos de más"
+  },
+  {
+   "de": "cerezo",
+   "a": "Emi",
+   "con": "rodaje",
+   "b": "Zoe",
+   "tipo": "obra",
+   "texto": "Zoe pintó una nube tan buena que Emi la puso en su mapa"
+  },
+  {
+   "de": "cerezo",
+   "a": "Otsuru",
+   "con": "capas",
+   "b": "Casilda",
+   "tipo": "chantaje",
+   "texto": "Otsuru tejió un traje para Casilda y ya nadie lo encuentra"
+  },
+  {
+   "de": "cerezo",
+   "a": "Chiyo",
+   "con": "capas",
+   "b": "Próspero",
+   "tipo": "obra",
+   "texto": "Próspero mejoró un elixir de Chiyo, y ahora hay una gallina de tres metros"
+  },
+  {
+   "de": "cerezo",
+   "a": "Sayuri",
+   "con": "rodaje",
+   "b": "Gala",
+   "tipo": "tierras",
+   "texto": "Gala rodó en el castillo de Sayuri y se dejó dentro un dragón de cartón"
+  },
+  {
+   "de": "cerezo",
+   "a": "Wataru",
+   "con": "capas",
+   "b": "Horacio",
+   "tipo": "venganza",
+   "texto": "Wataru dedicó una canción a Horacio, y del sonrojo se quedó sin escenario"
+  },
+  {
+   "de": "rodaje",
+   "a": "Kiko",
+   "con": "capas",
+   "b": "Bruno",
+   "tipo": "deuda",
+   "texto": "Bruno lanzó a Kiko por una ventana para una escena, pero la ventana era de verdad"
+  },
+  {
+   "de": "rodaje",
+   "a": "Stella",
+   "con": "capas",
+   "b": "Samuel",
+   "tipo": "chantaje",
+   "texto": "Stella vio desde su cohete que Samuel patrulla con una lamparita"
+  },
+  {
+   "de": "rodaje",
+   "a": "Fabián",
+   "con": "capas",
+   "b": "Tadeo",
+   "tipo": "obra",
+   "texto": "Tadeo reparó un monstruo de Fabián, y el monstruo pidió vacaciones"
+  },
+  {
+   "de": "rodaje",
+   "a": "Edna",
+   "con": "capas",
+   "b": "Rita",
+   "tipo": "chantaje",
+   "texto": "Rita publicó el final de la película de Edna en primera página"
+  },
+  {
+   "de": "rodaje",
+   "a": "Lola",
+   "con": "capas",
+   "b": "Félix",
+   "tipo": "venganza",
+   "texto": "Félix paró el tiempo en plena carrera de Lola, y ganó una señora con un carrito"
+  },
+  {
+   "de": "rodaje",
+   "a": "Menkaura",
+   "con": "capas",
+   "b": "Damián",
+   "tipo": "obra",
+   "texto": "Damián robó hace años el tesoro de Menkaura y ahora guarda ahí los pinceles"
+  },
+  {
+   "de": "rodaje",
+   "a": "Yago",
+   "con": "capas",
+   "b": "Wilma",
+   "tipo": "puesto",
+   "texto": "Wilma hace de dos extras a la vez, y Yago se ha quedado sin sitio al fondo"
+  },
+  {
+   "de": "rodaje",
+   "a": "Vera",
+   "con": "capas",
+   "b": "Olga",
+   "tipo": "chantaje",
+   "texto": "Vera sabe quién es Olga sin antifaz, porque le quita las ojeras cada lunes"
+  },
+  {
+   "de": "rodaje",
+   "a": "Rufo",
+   "con": "capas",
+   "b": "Irene",
+   "tipo": "celos",
+   "texto": "Irene le tatuó a Rufo una luna llena, y ahora aúlla todo el mes"
+  },
+  {
+   "de": "rodaje",
+   "a": "Hugo",
+   "con": "capas",
+   "b": "Zacarías",
+   "tipo": "puesto",
+   "texto": "Zacarías le pidió a Hugo la licencia de sheriff, y era un vale de comida"
+  },
+  {
+   "de": "rodaje",
+   "a": "Paca",
+   "con": "capas",
+   "b": "Valentina",
+   "tipo": "venganza",
+   "texto": "Valentina apuntó a un foco y cortó en dos la película de Paca"
+  },
+  {
+   "de": "rodaje",
+   "a": "Dorian",
+   "con": "capas",
+   "b": "Amparo",
+   "tipo": "venganza",
+   "texto": "Dorian besó a Amparo en una escena de lluvia y estuvo dos días con el pelo de punta"
+  },
+  {
+   "de": "rodaje",
+   "a": "Jacobo",
+   "con": "capas",
+   "b": "Lucía",
+   "tipo": "deuda",
+   "texto": "Jacobo contrató a Lucía como bombilla del proyector y nunca le pagó"
+  },
+  {
+   "de": "rodaje",
+   "a": "Telmo",
+   "con": "capas",
+   "b": "Úrsula",
+   "tipo": "tierras",
+   "texto": "Úrsula le reclama a Telmo el alquiler del fondo de su estanque"
+  },
+  {
+   "de": "rodaje",
+   "a": "Basilio",
+   "con": "capas",
+   "b": "Lucía",
+   "tipo": "venganza",
+   "texto": "Basilio saludó a Lucía de cerca y le salieron pecas"
+  },
+  {
+   "de": "cerezo",
+   "a": "Yuzuki",
+   "con": "rodaje",
+   "b": "Uli",
+   "tipo": "celos",
+   "texto": "Uli le sirvió un café caliente a Yuzuki, y ella lo tomó como una declaración de guerra"
+  },
+  {
+   "de": "cerezo",
+   "a": "Zenpachi",
+   "con": "capas",
+   "b": "Zacarías",
+   "tipo": "celos",
+   "texto": "Zenpachi y Zacarías comparan recibos los domingos, y siempre acaban mal"
+  },
+  {
+   "de": "cerezo",
+   "a": "Nao",
+   "con": "rodaje",
+   "b": "Rufo",
+   "tipo": "celos",
+   "texto": "Nao y Rufo se cruzaron una noche, y cada uno dice que el otro ladró primero"
+  }
+ ]
+}

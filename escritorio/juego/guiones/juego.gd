@@ -315,8 +315,7 @@ func _opciones() -> Array:
 		Partida.guarda_ajustes()
 		if k == "tema": mundo.fundido = 1
 		_pinta_titulo()
-	var tem := []
-	for k in Datos.TEMAS: tem.append(Estilo.opcion(Datos.nombre_tema(k), k == Partida.ajustes.tema, func(): pon.call("tema", k)))
+	var temas := func(claves: Array) -> Control: return Estilo.fila(claves.map(func(k): return Estilo.opcion(Datos.nombre_tema(k), k == Partida.ajustes.tema, func(): pon.call("tema", k))))
 	var dif := []
 	for k in Partida.DIFICULTAD: dif.append(Estilo.tarjeta(Partida.DIFICULTAD[k].n, Partida.DIFICULTAD[k].cambia, k == Partida.ajustes.dificultad, func(): pon.call("dificultad", k)))
 	var dice := func(s: String, alto: int) -> Control:
@@ -338,7 +337,8 @@ func _opciones() -> Array:
 		else: num.grab_focus()
 	num.text_submitted.connect(abre_num)
 	var aire := Control.new()
-	return [Estilo.titulo("Temática", 40, Estilo.PAPEL), Estilo.fila(tem), dice.call(Datos.LEMAS[Partida.ajustes.tema], 34),
+	return [Estilo.titulo("Temática", 40, Estilo.PAPEL), Estilo.titulo("Vecinos de Liar's Town", 20, Estilo.BOTON), temas.call(Datos.PROPIAS),
+		Estilo.titulo("Personajes conocidos", 20, Estilo.BOTON), temas.call(Datos.CONOCIDAS), dice.call(Datos.LEMAS[Partida.ajustes.tema], 34),
 		Estilo.titulo("Dificultad", 40, Estilo.PAPEL), Estilo.rejilla(3, dif, 8), dice.call("El crimen y las pistas no cambian.\nEl caso diario siempre es del Multiverso y en Normal.", 58),
 		Estilo.fila([rotulo, num, Estilo.boton("Abrir", abre_num)]), aire, Estilo.fila([Estilo.boton("Listo", func(): _pon_opciones(false), true)])]
 

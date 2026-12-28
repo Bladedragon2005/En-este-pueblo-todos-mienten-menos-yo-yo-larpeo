@@ -1,0 +1,584 @@
+{
+ "nombre": "Capas",
+ "pueblos": [
+  "Ciudad Antifaz",
+  "Puerto Capa",
+  "Villa Relámpago"
+ ],
+ "clima": "lluvia",
+ "suelo": "#101a30",
+ "focos": false,
+ "faro": [
+  47,
+  -131
+ ],
+ "sitios": [
+  {
+   "n": "la estación de metro",
+   "arma": "la tapa de alcantarilla",
+   "rincones": [
+    "Taquilla",
+    "Banco de espera",
+    "Caja de herramientas"
+   ]
+  },
+  {
+   "n": "la churrería",
+   "arma": "el cuchillo de los churros",
+   "rincones": [
+    "Barra",
+    "Mesa del rincón",
+    "Barriles de aceite"
+   ]
+  },
+  {
+   "n": "el taller de inventos",
+   "arma": "el suero fluorescente",
+   "rincones": [
+    "Mostrador",
+    "Estantería de frascos",
+    "Mesa de inventos"
+   ]
+  },
+  {
+   "n": "el museo del primer héroe",
+   "arma": "la estatuilla de bronce",
+   "rincones": [
+    "Vitrina central",
+    "Traje original",
+    "Urna de donativos"
+   ]
+  },
+  {
+   "n": "la sede de la Liga",
+   "arma": "el abrecartas con forma de rayo",
+   "rincones": [
+    "Escritorio",
+    "Archivador",
+    "Retrato del equipo"
+   ]
+  },
+  {
+   "n": "la hemeroteca del diario",
+   "arma": "la cinta de teletipo",
+   "rincones": [
+    "Mesa de lectura",
+    "Fichero",
+    "Estantería alta"
+   ]
+  },
+  {
+   "n": "el panteón de los héroes",
+   "arma": "el refresco radiactivo",
+   "rincones": [
+    "Caseta",
+    "Panteón",
+    "Tumba reciente"
+   ]
+  },
+  {
+   "n": "el puerto",
+   "arma": "el cable de la grúa",
+   "rincones": [
+    "Barca",
+    "Redes",
+    "Puerta del faro"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "corto": "Amparo",
+   "nombre": "Amparo Voltio",
+   "mujer": true,
+   "oficio": "heroína eléctrica",
+   "saludo": "No me dé la mano. Lo digo por usted.",
+   "motivo": "deuda",
+   "motivo_texto": "debía a {v} la factura de luz de un barrio entero",
+   "historia": "Lanza rayos y no se fía de los enchufes",
+   "secreto": "Cargaba los móviles de los vecinos a escondidas. Por propina"
+  },
+  {
+   "corto": "Bruno",
+   "nombre": "Bruno Baldosa",
+   "mujer": false,
+   "oficio": "portero superfuerte",
+   "saludo": "Pase, pase. La puerta la arranqué ayer sin querer.",
+   "motivo": "venganza",
+   "motivo_texto": "cargó con la culpa de un puente que rompió {v}",
+   "historia": "Levanta camiones y no consigue abrir un bote de pepinillos",
+   "secreto": "Pedí ayuda para abrir un bote. A una niña de siete años"
+  },
+  {
+   "corto": "Casilda",
+   "nombre": "Casilda Bruma",
+   "mujer": true,
+   "oficio": "mujer invisible a ratos",
+   "saludo": "¿Me ve? ¡Me ve! Perdone, es que casi nunca pasa.",
+   "motivo": "celos",
+   "motivo_texto": "salvó un tren entero, y en la foto solo salía {v}",
+   "historia": "Desaparece cuando se pone triste, y nadie se da cuenta",
+   "secreto": "Me colé en mi propia fiesta sorpresa. No había nadie"
+  },
+  {
+   "corto": "Damián",
+   "nombre": "Damián Eco",
+   "mujer": false,
+   "oficio": "villano retirado",
+   "saludo": "Hace años le habría soltado un discurso. Ahora doy clases de cerámica.",
+   "motivo": "chantaje",
+   "motivo_texto": "guardaba un rayo destructor en el trastero, y {v} lo encontró",
+   "historia": "Amenazó al mundo doce veces y ahora riega geranios",
+   "secreto": "Practicaba mi risa malvada. Se echa de menos"
+  },
+  {
+   "corto": "Elvira",
+   "nombre": "Elvira Imán",
+   "mujer": true,
+   "oficio": "heroína magnética",
+   "saludo": "Guarde el reloj. Y las llaves. Y el empaste, si puede.",
+   "motivo": "obra",
+   "motivo_texto": "inventó la moneda voladora que {v} patentó",
+   "historia": "Atrae todo el metal y a casi nadie más",
+   "secreto": "Se me pegó un coche. Lo devolví al amanecer"
+  },
+  {
+   "corto": "Félix",
+   "nombre": "Félix Minuto",
+   "mujer": false,
+   "oficio": "relojero del tiempo",
+   "saludo": "Puedo parar el tiempo un minuto. Lo uso para aparcar.",
+   "motivo": "herencia",
+   "motivo_texto": "esperaba el reloj de su abuelo, que {v} se llevó a una subasta",
+   "historia": "Ha vivido tres años más que los demás, de minuto en minuto",
+   "secreto": "Paré el tiempo para comerme un pastel ajeno. Dos veces"
+  },
+  {
+   "corto": "Greta",
+   "nombre": "Greta Plomo",
+   "mujer": true,
+   "oficio": "modista de capas",
+   "saludo": "Esa gabardina suya pide a gritos una capa. Corta, eso sí.",
+   "motivo": "obra",
+   "motivo_texto": "vio en un escaparate su mejor capa con la firma de {v}",
+   "historia": "Viste a héroes y a villanos, y a todos les cobra igual",
+   "secreto": "Me probé todas las capas y corrí por el taller haciendo «fiu»"
+  },
+  {
+   "corto": "Horacio",
+   "nombre": "Horacio Grande",
+   "mujer": false,
+   "oficio": "gigante vergonzoso",
+   "saludo": "Si me pongo colorado, crezco. Pregunte cosas fáciles, que el techo es bajo.",
+   "motivo": "tierras",
+   "motivo_texto": "no cabía en su casa, y {v} le negó el permiso para el piso de arriba",
+   "historia": "Mide uno setenta, salvo cuando alguien le echa un piropo",
+   "secreto": "Me tropecé y aplasté una fuente. He puesto una más pequeña"
+  },
+  {
+   "corto": "Irene",
+   "nombre": "Irene Tinta",
+   "mujer": true,
+   "oficio": "tatuadora de criaturas",
+   "saludo": "No toque el dragón del brazo. Está dormido.",
+   "motivo": "venganza",
+   "motivo_texto": "perdió su mejor tatuaje: {v} abrió la ventana y salió volando",
+   "historia": "Dibuja criaturas en la piel, y algunas piden cenar",
+   "secreto": "Buscaba a un gato tatuado. Se había ido con otra persona"
+  },
+  {
+   "corto": "Julián",
+   "nombre": "Julián Mañana",
+   "mujer": false,
+   "oficio": "adivino de cinco segundos",
+   "saludo": "De nada. Ah, perdón: ahora iba usted a darme las gracias.",
+   "motivo": "puesto",
+   "motivo_texto": "vio venir que {v} iba a despedirle, con cinco segundos de ventaja",
+   "historia": "Sabe lo que va a pasar, pero nunca le da tiempo a explicarlo",
+   "secreto": "Jugaba a piedra, papel o tijera por dinero"
+  },
+  {
+   "corto": "Karim",
+   "nombre": "Karim Cometa",
+   "mujer": false,
+   "oficio": "volador con vértigo",
+   "saludo": "Vuelo a un palmo del suelo. Es más seguro y se saluda mejor.",
+   "motivo": "celos",
+   "motivo_texto": "quedó por detrás de {v} en la carrera anual, que era volando",
+   "historia": "Cruza la ciudad por el aire, muy abajo y muy despacio",
+   "secreto": "Me quedé enganchado en un tendedero. Con calcetines de otro"
+  },
+  {
+   "corto": "Lucía",
+   "nombre": "Lucía Faro",
+   "mujer": true,
+   "oficio": "heroína luminosa",
+   "saludo": "Cierre un poco los ojos. Cuando me pongo nerviosa, brillo.",
+   "motivo": "deuda",
+   "motivo_texto": "fundió el alumbrado del puerto, y {v} le mandó la cuenta",
+   "historia": "Ilumina una calle entera y duerme con antifaz",
+   "secreto": "Leía bajo las sábanas. Con mi propia luz. Se nota desde fuera"
+  },
+  {
+   "corto": "Mateo",
+   "nombre": "Mateo Raíz",
+   "mujer": false,
+   "oficio": "jardinero vegetal",
+   "saludo": "Hablo con las plantas. El problema es que ellas también contestan.",
+   "motivo": "tierras",
+   "motivo_texto": "cuidaba un solar lleno de flores que {v} iba a asfaltar",
+   "historia": "Es mitad helecho por parte de madre",
+   "secreto": "Me regaba. Es íntimo. Cambie de pregunta"
+  },
+  {
+   "corto": "Nieves",
+   "nombre": "Nieves Trueno",
+   "mujer": true,
+   "oficio": "bibliotecaria de voz sísmica",
+   "saludo": "(En un susurro.) Si levanto la voz, se caen tres edificios.",
+   "motivo": "venganza",
+   "motivo_texto": "se quedó sin biblioteca el día en que {v} la hizo gritar",
+   "historia": "Lleva veinte años sin levantar la voz, por el bien de todos",
+   "secreto": "Cantaba bajo el agua. Los peces aún me saludan mareados"
+  },
+  {
+   "corto": "Olga",
+   "nombre": "Olga Rescate",
+   "mujer": true,
+   "oficio": "capitana de la Liga de Barrio",
+   "saludo": "Salvé la ciudad el lunes. El martes me pusieron una multa.",
+   "motivo": "puesto",
+   "motivo_texto": "iba a perder el mando de la Liga en favor de {v}",
+   "historia": "Dirige a siete héroes y a ninguno le funciona el despertador",
+   "secreto": "Lavaba la capa. Se me quedó rosa. Tengo otra de repuesto"
+  },
+  {
+   "corto": "Próspero",
+   "nombre": "Próspero Caos",
+   "mujer": false,
+   "oficio": "científico casi loco",
+   "saludo": "¡Todo salió según mis cálculos! Mis cálculos estaban mal.",
+   "motivo": "deuda",
+   "motivo_texto": "gastó el dinero de {v} en una máquina que hace tostadas cuadradas",
+   "historia": "Ha destruido su laboratorio once veces, nueve por la merienda",
+   "secreto": "Me transformé en monstruo. Un ratito. Fregué y me fui"
+  },
+  {
+   "corto": "Quique",
+   "nombre": "Quique Rebote",
+   "mujer": false,
+   "oficio": "repartidor saltarín",
+   "saludo": "Entrego en diez minutos. Aterrizo en once.",
+   "motivo": "celos",
+   "motivo_texto": "entrega el doble, y la propina es siempre para {v}",
+   "historia": "Rebota por los tejados y nunca derrama la sopa",
+   "secreto": "Derramé la sopa. No me mire así"
+  },
+  {
+   "corto": "Rita",
+   "nombre": "Rita Portada",
+   "mujer": true,
+   "oficio": "reportera de sucesos",
+   "saludo": "Aquí las preguntas las hago yo. Pero venga, le presto una.",
+   "motivo": "chantaje",
+   "motivo_texto": "sabía quién se esconde bajo cada antifaz, y {v} la tenía grabada",
+   "historia": "Ha descubierto noventa identidades secretas y ha perdido noventa bolígrafos",
+   "secreto": "Rebuscaba en la basura de un héroe. Recicla fatal"
+  },
+  {
+   "corto": "Samuel",
+   "nombre": "Samuel Sombra",
+   "mujer": false,
+   "oficio": "vigilante nocturno",
+   "saludo": "Soy la noche. ¿Le importa dejar la luz encendida?",
+   "motivo": "chantaje",
+   "motivo_texto": "dormía con una lamparita, y {v} amenazó con publicarlo",
+   "historia": "Vigila la ciudad desde las azoteas, siempre cerca de una farola",
+   "secreto": "Se fundió la farola y llamé a mi madre"
+  },
+  {
+   "corto": "Tadeo",
+   "nombre": "Tadeo Tuerca",
+   "mujer": false,
+   "oficio": "inventor de ayudantes",
+   "saludo": "Hice un robot para que me ayudara. Ahora me ha contratado él.",
+   "motivo": "obra",
+   "motivo_texto": "construyó el robot con el que {v} ganó una medalla",
+   "historia": "Tiene doce ayudantes mecánicos y ninguno le hace caso",
+   "secreto": "Perdí al ajedrez contra la tostadora. Otra vez"
+  },
+  {
+   "corto": "Úrsula",
+   "nombre": "Úrsula Abismo",
+   "mujer": true,
+   "oficio": "reina de las profundidades",
+   "saludo": "En mi reino nadie me hace esperar. Tampoco hay sillas, es verdad.",
+   "motivo": "herencia",
+   "motivo_texto": "iba a recuperar un tesoro hundido que {v} ya había vendido",
+   "historia": "Gobierna el fondo del mar y se marea en los barcos",
+   "secreto": "Comía palitos de merluza. Si se entera mi pueblo, me destrona"
+  },
+  {
+   "corto": "Valentina",
+   "nombre": "Valentina Dardo",
+   "mujer": true,
+   "oficio": "arquera sin puntería",
+   "saludo": "Yo le doy a todo. Lo que pasa es que apunto a otra cosa.",
+   "motivo": "puesto",
+   "motivo_texto": "supo que {v} quería cambiarla por un arquero con gafas",
+   "historia": "Nunca acierta en la diana, pero siempre salva a alguien",
+   "secreto": "Le di a una veleta. Apuntaba a la luna"
+  },
+  {
+   "corto": "Wilma",
+   "nombre": "Wilma Doble",
+   "mujer": true,
+   "oficio": "mujer que se duplica",
+   "saludo": "Yo estaba en casa. Y la otra también, si le ha dicho lo mismo.",
+   "motivo": "herencia",
+   "motivo_texto": "no cobró su parte, porque {v} dijo que ya se la había dado a la otra",
+   "historia": "Son dos y discuten sobre quién es la copia",
+   "secreto": "Jugaba al dominó conmigo. Las dos hacíamos trampa"
+  },
+  {
+   "corto": "Yeray",
+   "nombre": "Yeray Volcán",
+   "mujer": false,
+   "oficio": "bombero ardiente",
+   "saludo": "Apago fuegos. La mitad los empiezo yo, pero sin mala intención.",
+   "motivo": "venganza",
+   "motivo_texto": "perdió la medalla de bombero por un fuego que provocó {v}",
+   "historia": "Apaga incendios con las manos y luego hay que apagarle a él",
+   "secreto": "Hacía palomitas en la mano. Me pasé de punto"
+  },
+  {
+   "corto": "Zacarías",
+   "nombre": "Zacarías Cero",
+   "mujer": false,
+   "oficio": "inspector de poderes",
+   "saludo": "Yo no tengo poderes. Tengo formularios, que dan más miedo.",
+   "motivo": "tierras",
+   "motivo_texto": "quería cerrar la azotea donde {v} aterrizaba sin permiso",
+   "historia": "Ha puesto más multas que nadie y sueña con volar",
+   "secreto": "Me puse una capa. Cinco minutos. Que no conste en acta"
+  }
+ ],
+ "vinculos": [
+  {
+   "a": "Amparo",
+   "b": "Lucía",
+   "tipo": "celos",
+   "texto": "Lucía y Amparo compiten por alumbrar la verbena, y siempre saltan los plomos"
+  },
+  {
+   "a": "Amparo",
+   "b": "Elvira",
+   "tipo": "venganza",
+   "texto": "Elvira se quedó pegada a Amparo durante un apagón, y fueron tres días"
+  },
+  {
+   "a": "Bruno",
+   "b": "Horacio",
+   "tipo": "tierras",
+   "texto": "Horacio rompió con la cabeza el portal que cuida Bruno"
+  },
+  {
+   "a": "Bruno",
+   "b": "Quique",
+   "tipo": "deuda",
+   "texto": "Quique le debe a Bruno nueve ventanas y un felpudo"
+  },
+  {
+   "a": "Casilda",
+   "b": "Samuel",
+   "tipo": "celos",
+   "texto": "Casilda acompaña a Samuel todas las noches, y él cree que patrulla solo"
+  },
+  {
+   "a": "Damián",
+   "b": "Olga",
+   "tipo": "venganza",
+   "texto": "Olga metió a Damián en la cárcel seis veces, y él le manda jarrones"
+  },
+  {
+   "a": "Damián",
+   "b": "Próspero",
+   "tipo": "obra",
+   "texto": "Próspero le copió a Damián el rayo destructor y lo usa para fundir queso"
+  },
+  {
+   "a": "Elvira",
+   "b": "Tadeo",
+   "tipo": "deuda",
+   "texto": "Elvira pasó por el taller de Tadeo y se llevó pegados cuatro robots"
+  },
+  {
+   "a": "Félix",
+   "b": "Julián",
+   "tipo": "chantaje",
+   "texto": "Félix y Julián hicieron trampas en la lotería, y ganaron un jamón"
+  },
+  {
+   "a": "Félix",
+   "b": "Zacarías",
+   "tipo": "venganza",
+   "texto": "Zacarías multó a Félix por parar el tiempo en zona azul"
+  },
+  {
+   "a": "Greta",
+   "b": "Karim",
+   "tipo": "deuda",
+   "texto": "Karim ha roto diecisiete capas de Greta contra la misma antena"
+  },
+  {
+   "a": "Greta",
+   "b": "Úrsula",
+   "tipo": "celos",
+   "texto": "Úrsula dijo que la capa de Greta le hacía aletas"
+  },
+  {
+   "a": "Horacio",
+   "b": "Wilma",
+   "tipo": "celos",
+   "texto": "Wilma le dio dos besos a Horacio, y hubo que evacuar la plaza"
+  },
+  {
+   "a": "Irene",
+   "b": "Mateo",
+   "tipo": "obra",
+   "texto": "Irene tatuó una rosa a Mateo, y a él le brotó de verdad"
+  },
+  {
+   "a": "Irene",
+   "b": "Samuel",
+   "tipo": "chantaje",
+   "texto": "Samuel lleva un tatuaje de Irene que ronronea en mitad de las persecuciones"
+  },
+  {
+   "a": "Julián",
+   "b": "Valentina",
+   "tipo": "celos",
+   "texto": "Julián se agacha cinco segundos antes de que Valentina dispare"
+  },
+  {
+   "a": "Karim",
+   "b": "Quique",
+   "tipo": "puesto",
+   "texto": "Quique y Karim se disputan el reparto aéreo de churros"
+  },
+  {
+   "a": "Lucía",
+   "b": "Samuel",
+   "tipo": "venganza",
+   "texto": "Lucía saludó a Samuel en plena vigilancia y le vio toda la ciudad"
+  },
+  {
+   "a": "Mateo",
+   "b": "Yeray",
+   "tipo": "venganza",
+   "texto": "Yeray estornudó en el jardín de Mateo, y hubo que plantarlo otra vez"
+  },
+  {
+   "a": "Mateo",
+   "b": "Greta",
+   "tipo": "obra",
+   "texto": "Greta hizo una capa con hojas de Mateo sin decirle que eran suyas"
+  },
+  {
+   "a": "Nieves",
+   "b": "Rita",
+   "tipo": "chantaje",
+   "texto": "Rita grabó a Nieves roncando, y la cinta agrietó la redacción"
+  },
+  {
+   "a": "Nieves",
+   "b": "Irene",
+   "tipo": "celos",
+   "texto": "Nieves guarda el libro que Irene dibujó, y los personajes se escapan de noche"
+  },
+  {
+   "a": "Olga",
+   "b": "Valentina",
+   "tipo": "puesto",
+   "texto": "Valentina quiere mandar en la Liga de Olga, y vota tres veces en cada elección"
+  },
+  {
+   "a": "Olga",
+   "b": "Zacarías",
+   "tipo": "deuda",
+   "texto": "Zacarías le reclama a Olga once años de tasas por salvar el mundo"
+  },
+  {
+   "a": "Próspero",
+   "b": "Tadeo",
+   "tipo": "celos",
+   "texto": "Próspero y Tadeo se pelean por el premio al inventor del año, que está vacante"
+  },
+  {
+   "a": "Próspero",
+   "b": "Yeray",
+   "tipo": "deuda",
+   "texto": "Yeray cobra a Próspero por incendio, y ya le hace descuento"
+  },
+  {
+   "a": "Quique",
+   "b": "Úrsula",
+   "tipo": "venganza",
+   "texto": "Quique entregó un pedido a Úrsula en el fondo del mar, y llegó mojado"
+  },
+  {
+   "a": "Rita",
+   "b": "Damián",
+   "tipo": "chantaje",
+   "texto": "Rita encontró los planos malvados de Damián, y eran de una pérgola"
+  },
+  {
+   "a": "Rita",
+   "b": "Casilda",
+   "tipo": "obra",
+   "texto": "Rita publicó una entrevista con Casilda, y salió la silla vacía"
+  },
+  {
+   "a": "Samuel",
+   "b": "Bruno",
+   "tipo": "deuda",
+   "texto": "Samuel entra siempre por la ventana, y a Bruno le toca cambiar el cristal"
+  },
+  {
+   "a": "Tadeo",
+   "b": "Félix",
+   "tipo": "obra",
+   "texto": "Félix usó una pieza única de Tadeo para arreglar un cuco"
+  },
+  {
+   "a": "Úrsula",
+   "b": "Yeray",
+   "tipo": "celos",
+   "texto": "Úrsula y Yeray bailaron una vez, y el salón se llenó de vapor"
+  },
+  {
+   "a": "Valentina",
+   "b": "Bruno",
+   "tipo": "venganza",
+   "texto": "Valentina apuntó a un ladrón y le dio al sombrero de Bruno"
+  },
+  {
+   "a": "Wilma",
+   "b": "Lucía",
+   "tipo": "deuda",
+   "texto": "Wilma pidió dinero a Lucía dos veces, y dice que fue la otra"
+  },
+  {
+   "a": "Yeray",
+   "b": "Karim",
+   "tipo": "celos",
+   "texto": "Yeray subió a rescatar a Karim de un árbol, y era un arbusto"
+  },
+  {
+   "a": "Zacarías",
+   "b": "Horacio",
+   "tipo": "tierras",
+   "texto": "Zacarías le cobra a Horacio por metros, y Horacio se pone colorado"
+  }
+ ]
+}

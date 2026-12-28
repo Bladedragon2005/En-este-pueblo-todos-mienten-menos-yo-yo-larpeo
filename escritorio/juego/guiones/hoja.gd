@@ -442,10 +442,10 @@ func album(k: String) -> void:
 	var a: Dictionary = Partida.album.get(k, {p = {}, r = {}})
 	var cab := []
 	for z in Datos.temas: cab.append(Estilo.opcion(Datos.temas[z].nombre, z == k, func(): album(z), true))
-	var multi := k == "multi"
+	var multi := Datos.MEZCLAS.has(k)
 	var vin: Array = T.cruces if multi else T.vinculos
 	var vistos := vin.filter(func(r): return a.r.has(r.id))
-	var intro := "Entre todos los universos has conocido a %d de %d personajes, y has descubierto %d de %d vínculos entre mundos distintos. Salen al jugar en el Multiverso." % [Partida.conocidos(Datos.UNIVERSOS), T.personajes.size(), vistos.size(), vin.size()] if multi else "Has conocido a %d de %d personajes y descubierto %d de %d vínculos." % [a.p.size(), T.personajes.size(), vistos.size(), vin.size()]
+	var intro := "Entre todos los universos has conocido a %d de %d personajes, y has descubierto %d de %d vínculos entre mundos distintos. Salen al jugar en %s." % [Partida.conocidos(Datos.MEZCLAS[k]), T.personajes.size(), vistos.size(), vin.size(), "el Multiverso" if k == "multi" else T.nombre] if multi else "Has conocido a %d de %d personajes y descubierto %d de %d vínculos." % [a.p.size(), T.personajes.size(), vistos.size(), vin.size()]
 	var l := []
 	if not multi:
 		var orden: Array = T.personajes.filter(func(p): return a.p.has(p.dibujo)) + T.personajes.filter(func(p): return not a.p.has(p.dibujo))

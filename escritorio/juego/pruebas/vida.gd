@@ -89,7 +89,7 @@ func _ready() -> void:
 func _vuelca() -> void:
 	var f := FileAccess.open(carpeta + "/vida.txt", FileAccess.WRITE)
 	var falsas := 0
-	for tema in ["", "cerezo", "anime", "cine", "marvel", "multi"]:
+	for tema in Datos.TEMAS:
 		Partida.ajustes.tema = tema
 		for s in [1, 2, 3, 4, 5, 6, 7, 8, 20270101]:
 			Partida.empieza(s)

@@ -43,6 +43,14 @@ func _ready() -> void:
 	await foto("flechas")
 	boton("Temática y", j.titulo).pressed.emit()
 	await foto("opciones")
+	Partida.ajustes.tema = "capas" # la frase más larga
+	j._pinta_titulo()
+	await foto("opciones_largas")
+	j._abre(j.hoja.album.bind("cruce"))
+	await foto("album_mezcla")
+	j.cierra()
+	Partida.ajustes.tema = "anime"
+	j._pinta_titulo()
 	boton("Marvel", j.titulo).pressed.emit()
 	boton("Experto", j.titulo).pressed.emit()
 	boton("Listo", j.titulo).pressed.emit()
