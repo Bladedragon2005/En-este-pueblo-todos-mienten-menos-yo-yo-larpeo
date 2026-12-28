@@ -7,7 +7,8 @@ Juego de detectives en pixel art para Windows y para el navegador, en español. 
 - Sucesos inesperados durante la noche, tres dificultades y una carrera de detective con rangos y logros.
 - Un caso diario del Multiverso, el mismo para todo el mundo, con calendario de días anteriores desde el 1 de enero de 2027.
 - Un modo historia de cinco casos conectados y una confrontación final en la que la persona acusada se defiende.
-- En la versión web, los vecinos salen a la calle y puedes escuchar sus corrillos.
+- Los vecinos salen a la calle y puedes escuchar sus corrillos.
+- En la versión web, una lupa para examinar de cerca cada prueba.
 - Un álbum guarda a quién has conocido y qué vínculos has descubierto.
 - El mismo número y la misma temática dan siempre el mismo caso.
 - Las pruebas físicas no mienten. La gente miente sobre dónde estuvo, nunca sobre a quién vio.
@@ -27,6 +28,7 @@ También se puede jugar en el navegador: descarga el repositorio (botón verde �
 - `lore.js`: historia, motivos, secretos y vínculos de los personajes.
 - `multi.js`: el multiverso y los vínculos entre universos.
 - `historia.js`: el modo historia.
+- `lupa.js`: las pruebas vistas de cerca.
 - `arte.js`: todo el pixel art, dibujado por código.
 - `juego.js`: el juego y la interfaz.
 - `prueba.js`: genera 13.000 casos y comprueba que todos son válidos. Se lanza con `node prueba.js`.
