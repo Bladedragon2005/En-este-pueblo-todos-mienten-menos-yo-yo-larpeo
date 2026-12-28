@@ -129,10 +129,12 @@ func camina(x: float) -> void:
 ## Si se ha abierto la lupa, lleva la lente hasta cada detalle y espera a que se vea
 func busca() -> void:
 	var antes: Node = null
+	var vista := 0
 	while true:
-		var l: Array = j.hoja.find_children("*", "Lupa", true, false).filter(func(x): return x.is_visible_in_tree() and x != antes)
+		var l: Array = j.hoja.find_children("*", "Lupa", true, false).filter(func(x): return x.is_visible_in_tree() and x.get_instance_id() != vista)
 		if l.is_empty(): return
 		antes = l[0]
+		vista = antes.get_instance_id()
 		await _w(6)
 		antes.lente = antes.d.m + Vector2(6, 4)
 		await _w(20)

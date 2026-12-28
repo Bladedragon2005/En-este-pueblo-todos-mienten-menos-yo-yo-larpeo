@@ -166,6 +166,7 @@ func _pinta_halo(c: Node2D) -> void:
 func _pinta_gente(c: Node2D) -> void:
 	for f in figuras:
 		var dibujo := tex("personajes/%s_cuerpo" % f.x.cuerpo)
+		var alto := dibujo.get_height()
 		var k := 0
 		var tt: float = t + f.get("fase", 0.0)
 		if detallado(f.x):
@@ -174,7 +175,7 @@ func _pinta_gente(c: Node2D) -> void:
 		else: k = 5 if sin(tt * 2 + f.px) > .6 else 4
 		var p := Vector2(int(f.px) - (0 if calle else ox()), int(f.py) - oy())
 		c.draw_set_transform(p, 0, Vector2(f.dir, 1))
-		c.draw_texture_rect_region(dibujo, Rect2(-16, -56, 32, 60), Rect2(k * 32, 0, 32, 60), Color.BLACK if f.get("sil", false) else _tinte(f.px) if mejorado else Color.WHITE)
+		c.draw_texture_rect_region(dibujo, Rect2(-16, 4 - alto, 32, alto), Rect2(k * 32, 0, 32, alto), Color.BLACK if f.get("sil", false) else _tinte(f.px) if mejorado else Color.WHITE)
 		if f.get("sudor", false):
 			c.draw_set_transform(Vector2.ZERO)
 			_r(c, p.x - f.dir * 7, SUE - 33 - alto_de(f.x) + fmod(t * 1.3, 1) * 7, 2, 3, Color("9fd8f0"))
@@ -184,7 +185,7 @@ func _pinta_gente(c: Node2D) -> void:
 		_r(c, m[0] - 1 - ox(), y, 3, 5, Color("fff0c4"))
 		_r(c, m[0] - 1 - ox(), y + 7, 3, 2, Color("fff0c4"))
 
-## Los personajes dibujados con más detalle (detective y vecinos del pueblo clásico) traen 16 posturas; el resto, 6
+## Los personajes dibujados con más detalle (detective y vecinos del pueblo clásico y de Cerezos) traen 16 posturas; el resto, 6
 func detallado(x: Dictionary) -> bool: return tex("personajes/%s_cuerpo" % x.cuerpo).get_width() > 6 * 32
 ## Lo que sobresale su cabeza, para etiquetas y sudor
 func alto_de(x: Dictionary) -> int: return 9 if detallado(x) else 0

@@ -247,7 +247,7 @@ func _logro(n: String, f: Dictionary) -> bool:
 		"Vendido": return E.trato == 1
 		"Corazonada": return f.ok and testigos().size() < 6
 		"Racha": return carrera.racha >= 3
-		"Turista": return Datos.TEMAS.all(func(t): return carrera.temas.has(t))
+		"Turista": return ([""] + Datos.UNIVERSOS + ["multi"]).all(func(t): return carrera.temas.has(t)) # Cerezos no hace falta
 		"Salto de universo": return f.ok and E.tema == "multi"
 		"Vida social": return conocidos() >= 50
 		"Veterano": return carrera.casos >= 20
@@ -258,9 +258,9 @@ func _logro(n: String, f: Dictionary) -> bool:
 	return false
 
 # ---------- álbum ----------
-func conocidos() -> int:
+func conocidos(de: Array = album.keys()) -> int:
 	var n := 0
-	for k in album: n += album[k].p.size()
+	for k in de.filter(func(z): return album.has(z)): n += album[k].p.size()
 	return n
 
 func _album(k: String, id: String, que: String) -> void:

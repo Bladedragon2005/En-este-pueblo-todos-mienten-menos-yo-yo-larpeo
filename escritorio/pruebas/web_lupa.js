@@ -3,7 +3,7 @@ const{chromium}=require('/opt/node22/lib/node_modules/playwright'),fs=require('f
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1366,height:768}});p.on('pageerror',e=>console.log('ERR',e.stack));
 await p.goto('file://'+path.resolve(d,'index.html'));await p.waitForTimeout(500);fs.mkdirSync(S,{recursive:true});
 const bin=[],txt=[];await p.evaluate(()=>{window.vis={};window.G=document.createElement('canvas');G.width=1366;G.height=768});
-for(const[t,s]of[['',1],['',7],['',57],['anime',12],['cine',5],['marvel',9],['multi',9],['multi',20270101]]){const r=await p.evaluate(([t,s])=>{document.querySelector(`[data-t="${t}"]`).click();PRU.nuevo(s);const C=PRU.C;
+for(const[t,s]of[['',1],['',7],['',57],['cerezo',9],['anime',12],['cine',5],['marvel',9],['multi',9],['multi',20270101]]){const r=await p.evaluate(([t,s])=>{document.querySelector(`[data-t="${t}"]`).click();PRU.nuevo(s);const C=PRU.C;
  return C.pruebas.map((o,i)=>{const q=rng(C.semilla*41+i),d=LUPA[o.tipo](o,q,C),b=mk(LW,LH,d.base);
   let k=o.tipo+(o.rasgo??'')+(/guante/.test(o.texto)?'guante':o.tipo!=='hora'?'':/reloj/.test(o.texto)?'reloj':/vela/.test(o.texto)?'vela':'');if(['herida','hueco','arma','intacta'].includes(o.tipo))k+=SITIOS[C.arma].arma.t;const n=Object.keys(vis).length;
   if(!vis[k]&&n<25){vis[k]=1;const g=G.getContext('2d'),e=272/240,z=1+.7/(1+1.49*9);g.save();g.beginPath();g.rect(n%5*273,(n/5|0)*154,272,153);g.clip();g.translate(n%5*273,(n/5|0)*154);g.scale(e,e);g.imageSmoothingEnabled=false;g.translate(...d.m);g.scale(z,z);g.translate(-d.m[0],-d.m[1]);g.drawImage(b,0,0);d.det(g);g.restore()}

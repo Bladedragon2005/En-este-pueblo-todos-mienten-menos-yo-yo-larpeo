@@ -24,7 +24,10 @@ func _process(_d: float) -> void:
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, custom_minimum_size)
 	var t := mundo.t
-	if fondo: draw_texture_rect(mundo.tex("fondo_retrato"), r, false)
+	var pared := "personajes/%s_fondo" % x.cuerpo # la gente de Cerezos trae la suya
+	if ResourceLoader.exists("res://imagenes/%s.png" % pared):
+		if not sombra: draw_texture_rect(mundo.tex(pared), r, false)
+	elif fondo: draw_texture_rect(mundo.tex("fondo_retrato"), r, false)
 	var k := 0
 	if habla and int(t * 9) % 2: k += 1
 	if vivo and fmod(t, 3.7) < .12: k += 2

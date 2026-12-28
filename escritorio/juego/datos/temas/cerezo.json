@@ -1,0 +1,573 @@
+{
+ "nombre": "Cerezos",
+ "pueblos": [
+  "Flor de Invierno",
+  "Kazemori",
+  "Puerto Farol"
+ ],
+ "clima": "petalos",
+ "suelo": "#2a1840",
+ "focos": false,
+ "faro": [
+  34,
+  -138
+ ],
+ "sitios": [
+  {
+   "n": "la estación",
+   "arma": "el martillo de hierro",
+   "rincones": [
+    "Taquilla",
+    "Banco de espera",
+    "Caja de herramientas"
+   ]
+  },
+  {
+   "n": "el puesto de fideos",
+   "arma": "el cuchillo de pescado",
+   "rincones": [
+    "Barra",
+    "Mesa baja",
+    "Barriles de licor"
+   ]
+  },
+  {
+   "n": "la tienda de elixires",
+   "arma": "el elixir violeta",
+   "rincones": [
+    "Mostrador",
+    "Estantería de frascos",
+    "Rebotica"
+   ]
+  },
+  {
+   "n": "el santuario",
+   "arma": "el bastón sagrado",
+   "rincones": [
+    "Altar",
+    "Armario sagrado",
+    "Velas"
+   ]
+  },
+  {
+   "n": "la escuela de espada",
+   "arma": "la katana de entrenamiento",
+   "rincones": [
+    "Escritorio",
+    "Archivador",
+    "Retrato del maestro"
+   ]
+  },
+  {
+   "n": "el archivo de pergaminos",
+   "arma": "la cinta de seda",
+   "rincones": [
+    "Mesa de lectura",
+    "Fichero",
+    "Estantería alta"
+   ]
+  },
+  {
+   "n": "el cementerio de espadas",
+   "arma": "el té de flores",
+   "rincones": [
+    "Caseta",
+    "Mausoleo",
+    "Tumba reciente"
+   ]
+  },
+  {
+   "n": "el puerto de los faroles",
+   "arma": "la cuerda de amarre",
+   "rincones": [
+    "Barca",
+    "Redes",
+    "Puerta del faro"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "corto": "Akemi",
+   "nombre": "Akemi Hoshino",
+   "mujer": true,
+   "oficio": "farolera mayor",
+   "saludo": "Anoche se apagó un farol. En este pueblo eso nunca es casualidad.",
+   "motivo": "puesto",
+   "motivo_texto": "supo que {v} quería cambiar los mil faroles por lámparas sin farolera",
+   "historia": "Enciende mil faroles cada noche y conoce a cada uno por su nombre",
+   "secreto": "Me dormí y dejé la calle a oscuras. Culpé al viento"
+  },
+  {
+   "corto": "Botan",
+   "nombre": "Botan Kuroda",
+   "mujer": false,
+   "oficio": "cocinero de fideos",
+   "saludo": "Siéntese. Con el estómago vacío no se piensa, se tropieza.",
+   "motivo": "obra",
+   "motivo_texto": "reconoció su caldo secreto en la olla de {v}",
+   "historia": "Lleva veinte años con la misma olla al fuego y nadie ha visto el fondo",
+   "secreto": "Compré fideos hechos. Yo. Que no lo sepa nadie"
+  },
+  {
+   "corto": "Chiyo",
+   "nombre": "Chiyo Amano",
+   "mujer": true,
+   "oficio": "maestra de elixires",
+   "saludo": "A mi edad ya no miento. Me olvido, que es más cómodo.",
+   "motivo": "tierras",
+   "motivo_texto": "recogía hierbas en una ladera que {v} mandó vallar",
+   "historia": "Cura a medio pueblo y al otro medio lo tiene avisado",
+   "secreto": "Probé un elixir para rejuvenecer. Solo me rejuveneció la nariz"
+  },
+  {
+   "corto": "Daigo",
+   "nombre": "Daigo Tetsuro",
+   "mujer": false,
+   "oficio": "herrero tuerto",
+   "saludo": "Hable alto. Treinta años de martillo no perdonan.",
+   "motivo": "venganza",
+   "motivo_texto": "perdió el ojo en la fragua por un hierro defectuoso que le vendió {v}",
+   "historia": "Forja espadas y luego pide que nadie las use",
+   "secreto": "Hacía flores de hierro. Tengo sesenta. No se ría"
+  },
+  {
+   "corto": "Emi",
+   "nombre": "Emi Kazahaya",
+   "mujer": true,
+   "oficio": "cartógrafa de nubes",
+   "saludo": "Esa nube no estaba ahí ayer. La tengo apuntada.",
+   "motivo": "obra",
+   "motivo_texto": "encontró su mapa del cielo firmado por {v}",
+   "historia": "Dibuja mapas de nubes, que caducan en una hora",
+   "secreto": "Subí a un tejado a ver la tormenta y no supe bajar"
+  },
+  {
+   "corto": "Fumio",
+   "nombre": "Fumio Shiraki",
+   "mujer": false,
+   "oficio": "archivero",
+   "saludo": "Baje la voz. Los pergaminos llevan siglos intentando dormir.",
+   "motivo": "chantaje",
+   "motivo_texto": "perdió un pergamino único, y {v} era la única persona que lo sabía",
+   "historia": "Ha leído todos los libros del pueblo menos el que perdió",
+   "secreto": "Escribía finales felices en las novelas tristes del archivo"
+  },
+  {
+   "corto": "Genta",
+   "nombre": "Genta Isobe",
+   "mujer": false,
+   "oficio": "barquero",
+   "saludo": "Yo llevo a la gente de una orilla a otra. No pregunto a qué va.",
+   "motivo": "deuda",
+   "motivo_texto": "empeñó su barca a {v} y no llegaba a pagarla",
+   "historia": "Cruza el río cuarenta veces al día y no sabe nadar",
+   "secreto": "Tomaba clases de natación. En un barreño"
+  },
+  {
+   "corto": "Hotaru",
+   "nombre": "Hotaru Mizushima",
+   "mujer": true,
+   "oficio": "guardiana del santuario",
+   "saludo": "El santuario está abierto a todos. A las mentiras también, por desgracia.",
+   "motivo": "puesto",
+   "motivo_texto": "descubrió que {v} había pedido otra guardiana para el santuario",
+   "historia": "Barre los pétalos del santuario, y los pétalos siempre ganan",
+   "secreto": "Le pedí un deseo a mi propio santuario. Eso está prohibido"
+  },
+  {
+   "corto": "Isamu",
+   "nombre": "Isamu Karasawa",
+   "mujer": false,
+   "oficio": "espadachín retirado",
+   "saludo": "Colgué la espada hace años. Me mareo si veo sangre.",
+   "motivo": "herencia",
+   "motivo_texto": "esperaba la espada de su maestro, y {v} la puso a la venta",
+   "historia": "Ganó cien duelos y se desmayó en noventa",
+   "secreto": "Practicaba con la espada. Me corté y me desperté una hora después"
+  },
+  {
+   "corto": "Jun",
+   "nombre": "Jun Akizuki",
+   "mujer": false,
+   "oficio": "titiritero",
+   "saludo": "¿Con quién quiere hablar? ¿Conmigo o con el muñeco?",
+   "motivo": "puesto",
+   "motivo_texto": "iba a quedarse sin teatro, porque {v} había contratado a otra compañía",
+   "historia": "Dice con sus muñecos lo que no se atreve a decir en persona",
+   "secreto": "Discutía con un muñeco. Ganó él"
+  },
+  {
+   "corto": "Kaoru",
+   "nombre": "Kaoru Tachibana",
+   "mujer": true,
+   "oficio": "campeona de esgrima",
+   "saludo": "Si es un duelo, elija arma. Si es una pregunta, sea breve.",
+   "motivo": "celos",
+   "motivo_texto": "quedó segunda en el único torneo que ganó {v}",
+   "historia": "Reta a la gente a un duelo para no invitarla a cenar",
+   "secreto": "Bailaba. Sola. Si lo cuenta, le reto"
+  },
+  {
+   "corto": "Lian",
+   "nombre": "Lian Wen",
+   "mujer": true,
+   "oficio": "mercader de sedas",
+   "saludo": "Le hago precio de amigo: una respuesta por cada pregunta suya.",
+   "motivo": "herencia",
+   "motivo_texto": "cruzó el mar para reclamar una casa que {v} ya había puesto a su nombre",
+   "historia": "Sabe decir «ganga» en nueve idiomas",
+   "secreto": "Vendí una seda como antigua. Era del martes"
+  },
+  {
+   "corto": "Mitsuki",
+   "nombre": "Mitsuki Aoyama",
+   "mujer": true,
+   "oficio": "actriz de máscaras",
+   "saludo": "He llorado esta noche. ¿Quiere ver cómo lo hago otra vez?",
+   "motivo": "chantaje",
+   "motivo_texto": "firmó un papel con otro nombre, y {v} lo guardaba bajo llave",
+   "historia": "Tiene una máscara para cada día y no recuerda cuál es su cara",
+   "secreto": "Ensayaba cómo parecer inocente. Qué mala suerte, ¿verdad?"
+  },
+  {
+   "corto": "Nao",
+   "nombre": "Nao",
+   "mujer": false,
+   "oficio": "mensajero de las colinas",
+   "saludo": "Llevo cartas. No las leo. Casi nunca. Esa no, por lo menos.",
+   "motivo": "chantaje",
+   "motivo_texto": "abrió una carta que no debía, y {v} le pilló con el sello en la mano",
+   "historia": "Corre más que el viento y tiene orejas para oírlo todo",
+   "secreto": "Me comí el tofu del altar. Era para el zorro. Técnicamente, era para mí"
+  },
+  {
+   "corto": "Otsuru",
+   "nombre": "Otsuru Shirahane",
+   "mujer": true,
+   "oficio": "tejedora",
+   "saludo": "Puede entrar en mi taller, pero no mire detrás del biombo.",
+   "motivo": "celos",
+   "motivo_texto": "tejió meses para alguien que solo tenía ojos para {v}",
+   "historia": "Teje telas que parecen plumas y no deja mirar cómo lo hace",
+   "secreto": "Buscaba plumas por la orilla. Son para el trabajo. No pregunte más"
+  },
+  {
+   "corto": "Pao",
+   "nombre": "Pao Ishikawa",
+   "mujer": false,
+   "oficio": "inventor de cometas",
+   "saludo": "¡Cuidado con eso! Vuela. O explota. Aún no lo sé.",
+   "motivo": "obra",
+   "motivo_texto": "vio volar su cometa gigante con el nombre de {v} pintado",
+   "historia": "Ha volado siete veces y ha aterrizado dos",
+   "secreto": "Se me escapó una cometa con una gallina. La gallina está bien"
+  },
+  {
+   "corto": "Quan",
+   "nombre": "Quan Zhou",
+   "mujer": false,
+   "oficio": "maestro de go",
+   "saludo": "Usted acaba de mover. Ahora me toca a mí.",
+   "motivo": "deuda",
+   "motivo_texto": "perdió contra {v} una partida en la que había apostado la casa",
+   "historia": "Lleva once años pensando la misma jugada",
+   "secreto": "Hice trampas jugando contra mí mismo. Y perdí"
+  },
+  {
+   "corto": "Ryota",
+   "nombre": "Ryota Onigawa",
+   "mujer": false,
+   "oficio": "jardinero",
+   "saludo": "No se asuste por los cuernos. Se me enganchan en las ramas, nada más.",
+   "motivo": "venganza",
+   "motivo_texto": "vio cómo {v} talaba el cerezo que plantó con su abuela",
+   "historia": "Da miedo a los niños y ellos a él más",
+   "secreto": "Les cantaba a los bulbos. Crecen mejor. Está demostrado"
+  },
+  {
+   "corto": "Sayuri",
+   "nombre": "Sayuri Fujimori",
+   "mujer": true,
+   "oficio": "heredera del castillo",
+   "saludo": "Puede sentarse. No, ahí no. Ahí tampoco.",
+   "motivo": "herencia",
+   "motivo_texto": "iba a perder el castillo por una firma de {v}",
+   "historia": "Tiene cuarenta habitaciones y cena de pie en la cocina",
+   "secreto": "Me escapé a comer en un puesto de la calle. Repetí"
+  },
+  {
+   "corto": "Tetsu",
+   "nombre": "Tetsu Bansho",
+   "mujer": false,
+   "oficio": "monje glotón",
+   "saludo": "He hecho voto de silencio. Empieza mañana.",
+   "motivo": "deuda",
+   "motivo_texto": "se comió las provisiones de invierno de {v}, y la cuenta era larga",
+   "historia": "Busca la paz interior y la encuentra casi siempre en la despensa",
+   "secreto": "Medía cuántos bollos caben en una manga. Catorce"
+  },
+  {
+   "corto": "Umeko",
+   "nombre": "Umeko Sakai",
+   "mujer": true,
+   "oficio": "destiladora de ciruela",
+   "saludo": "Pruebe esto. Si ve doble, tendrá dos testigos.",
+   "motivo": "tierras",
+   "motivo_texto": "tenía sus ciruelos en un huerto que {v} decía suyo",
+   "historia": "Su licor ha acabado con tres guerras y ha empezado dos",
+   "secreto": "Rebajé el licor con agua. Fue un año difícil"
+  },
+  {
+   "corto": "Wataru",
+   "nombre": "Wataru Hayate",
+   "mujer": false,
+   "oficio": "músico ambulante",
+   "saludo": "Le puse música a este crimen. Le falta el final.",
+   "motivo": "celos",
+   "motivo_texto": "compuso una canción de amor y se la dedicaron a {v}",
+   "historia": "Llega a los pueblos con una canción y se va con otra",
+   "secreto": "Desafiné. Me escondí hasta que se olvidara"
+  },
+  {
+   "corto": "Yuzuki",
+   "nombre": "Yuzuki Shimo",
+   "mujer": true,
+   "oficio": "bruja de la nieve",
+   "saludo": "Cierre la puerta. O déjela abierta, me da igual, el frío soy yo.",
+   "motivo": "tierras",
+   "motivo_texto": "vivía en la cumbre donde {v} quería abrir unos baños calientes",
+   "historia": "Donde pisa nieva, y por eso nadie la invita a la playa",
+   "secreto": "Me di un baño caliente. Casi no lo cuento"
+  },
+  {
+   "corto": "Zenpachi",
+   "nombre": "Zenpachi Kurogane",
+   "mujer": false,
+   "oficio": "cobrador de deudas",
+   "saludo": "No vengo a cobrarle. Hoy no. Apunte la fecha.",
+   "motivo": "venganza",
+   "motivo_texto": "fue a la cárcel por un robo que cometió {v}",
+   "historia": "Cobra las deudas de otros y perdona las que le dan pena",
+   "secreto": "Pagué yo la deuda de una familia. Me hundiría la fama"
+  }
+ ],
+ "vinculos": [
+  {
+   "a": "Akemi",
+   "b": "Nao",
+   "tipo": "deuda",
+   "texto": "Nao rompió once faroles de Akemi corriendo, y paga uno cada año"
+  },
+  {
+   "a": "Akemi",
+   "b": "Yuzuki",
+   "tipo": "venganza",
+   "texto": "Yuzuki estornudó una vez y le congeló a Akemi trescientos faroles"
+  },
+  {
+   "a": "Botan",
+   "b": "Tetsu",
+   "tipo": "deuda",
+   "texto": "Tetsu debe a Botan noventa cuencos de fideos y sigue llamándolo ayuno"
+  },
+  {
+   "a": "Botan",
+   "b": "Umeko",
+   "tipo": "obra",
+   "texto": "Umeko dice que el caldo de Botan lleva su licor, y Botan dice que es al revés"
+  },
+  {
+   "a": "Chiyo",
+   "b": "Umeko",
+   "tipo": "celos",
+   "texto": "Chiyo y Umeko quisieron a la misma persona hace cincuenta años, y ninguna dice a quién"
+  },
+  {
+   "a": "Chiyo",
+   "b": "Ryota",
+   "tipo": "tierras",
+   "texto": "Ryota plantó flores justo donde Chiyo recogía sus venenos"
+  },
+  {
+   "a": "Daigo",
+   "b": "Isamu",
+   "tipo": "obra",
+   "texto": "Isamu devolvió a Daigo su mejor espada porque «cortaba demasiado»"
+  },
+  {
+   "a": "Daigo",
+   "b": "Pao",
+   "tipo": "deuda",
+   "texto": "Pao se llevó de la fragua de Daigo todo el hierro para una cometa que nunca voló"
+  },
+  {
+   "a": "Emi",
+   "b": "Pao",
+   "tipo": "celos",
+   "texto": "Pao llegó a una nube antes que Emi, aunque fuera de cabeza"
+  },
+  {
+   "a": "Emi",
+   "b": "Yuzuki",
+   "tipo": "obra",
+   "texto": "Yuzuki borra las nubes que Emi acaba de dibujar, y dice que es sin querer"
+  },
+  {
+   "a": "Fumio",
+   "b": "Mitsuki",
+   "tipo": "chantaje",
+   "texto": "Fumio encontró en el archivo el nombre verdadero de Mitsuki"
+  },
+  {
+   "a": "Fumio",
+   "b": "Wataru",
+   "tipo": "obra",
+   "texto": "Wataru canta en las plazas los poemas que Fumio guarda bajo llave"
+  },
+  {
+   "a": "Genta",
+   "b": "Lian",
+   "tipo": "deuda",
+   "texto": "Genta hundió un cargamento de seda de Lian, y los peces van muy elegantes"
+  },
+  {
+   "a": "Genta",
+   "b": "Zenpachi",
+   "tipo": "deuda",
+   "texto": "Zenpachi viaja gratis en la barca de Genta hasta que la deuda quede en cero"
+  },
+  {
+   "a": "Hotaru",
+   "b": "Nao",
+   "tipo": "venganza",
+   "texto": "Hotaru guarda el tofu del altar bajo tres candados por culpa de Nao"
+  },
+  {
+   "a": "Hotaru",
+   "b": "Tetsu",
+   "tipo": "puesto",
+   "texto": "Tetsu ocupó el santuario de Hotaru «una noche» y ya van dos inviernos"
+  },
+  {
+   "a": "Isamu",
+   "b": "Kaoru",
+   "tipo": "puesto",
+   "texto": "Kaoru se quedó con la escuela de espada que dirigía Isamu"
+  },
+  {
+   "a": "Kaoru",
+   "b": "Isamu",
+   "tipo": "celos",
+   "texto": "Kaoru ha retado a Isamu veinte veces, y él siempre tiene dentista"
+  },
+  {
+   "a": "Jun",
+   "b": "Mitsuki",
+   "tipo": "celos",
+   "texto": "Jun hizo un muñeco igual que Mitsuki, y el muñeco recibió más aplausos"
+  },
+  {
+   "a": "Mitsuki",
+   "b": "Jun",
+   "tipo": "puesto",
+   "texto": "Mitsuki y Jun se disputan el único teatro del pueblo"
+  },
+  {
+   "a": "Lian",
+   "b": "Otsuru",
+   "tipo": "obra",
+   "texto": "Lian vende las telas de Otsuru diciendo que vienen de un país lejano"
+  },
+  {
+   "a": "Otsuru",
+   "b": "Genta",
+   "tipo": "celos",
+   "texto": "Otsuru le debe la vida a Genta, y él no recuerda haberla salvado"
+  },
+  {
+   "a": "Quan",
+   "b": "Fumio",
+   "tipo": "puesto",
+   "texto": "Quan juega con Fumio cada jueves, y se apuestan el cargo de archivero"
+  },
+  {
+   "a": "Quan",
+   "b": "Sayuri",
+   "tipo": "herencia",
+   "texto": "Quan le ganó al abuelo de Sayuri una torre del castillo, y todavía la reclama"
+  },
+  {
+   "a": "Ryota",
+   "b": "Sayuri",
+   "tipo": "tierras",
+   "texto": "Sayuri mandó podar en forma de cisne el árbol favorito de Ryota"
+  },
+  {
+   "a": "Ryota",
+   "b": "Hotaru",
+   "tipo": "celos",
+   "texto": "Ryota le deja flores a Hotaru cada mañana, y ella cree que las trae el viento"
+  },
+  {
+   "a": "Sayuri",
+   "b": "Zenpachi",
+   "tipo": "chantaje",
+   "texto": "Zenpachi sabe que el castillo de Sayuri está hipotecado hasta el tejado"
+  },
+  {
+   "a": "Sayuri",
+   "b": "Kaoru",
+   "tipo": "celos",
+   "texto": "Sayuri y Kaoru eran inseparables hasta que un duelo se tomó en serio"
+  },
+  {
+   "a": "Tetsu",
+   "b": "Umeko",
+   "tipo": "chantaje",
+   "texto": "Umeko vio a Tetsu beber licor en día de ayuno, y Tetsu paga su silencio en bollos"
+  },
+  {
+   "a": "Umeko",
+   "b": "Zenpachi",
+   "tipo": "venganza",
+   "texto": "Zenpachi es hijo de Umeko, y ella no le perdona el oficio"
+  },
+  {
+   "a": "Wataru",
+   "b": "Kaoru",
+   "tipo": "celos",
+   "texto": "Wataru compuso una canción sobre Kaoru, y ella le cortó una cuerda del laúd"
+  },
+  {
+   "a": "Wataru",
+   "b": "Akemi",
+   "tipo": "deuda",
+   "texto": "Wataru durmió un mes en casa de Akemi y pagó con una canción sobre faroles"
+  },
+  {
+   "a": "Yuzuki",
+   "b": "Botan",
+   "tipo": "celos",
+   "texto": "Yuzuki adora los fideos de Botan, pero se le congelan al primer sorbo"
+  },
+  {
+   "a": "Zenpachi",
+   "b": "Daigo",
+   "tipo": "venganza",
+   "texto": "Daigo forjó los grilletes que llevó Zenpachi en la cárcel"
+  },
+  {
+   "a": "Pao",
+   "b": "Ryota",
+   "tipo": "deuda",
+   "texto": "Pao estrelló una cometa en el jardín de Ryota y plantó los restos"
+  },
+  {
+   "a": "Nao",
+   "b": "Quan",
+   "tipo": "obra",
+   "texto": "Nao le robó una ficha a Quan, y la partida lleva años parada por eso"
+  }
+ ]
+}

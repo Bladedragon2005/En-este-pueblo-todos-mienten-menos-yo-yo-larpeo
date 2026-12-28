@@ -4,25 +4,27 @@ const{chromium}=require(process.env.PW||'/opt/node22/lib/node_modules/playwright
 const R=path.join(__dirname,'..','juego'),q=process.argv.slice(2),toca=k=>!q.length||q.includes(k);
 const pon=(f,d)=>{f=path.join(R,f);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,d)},png=(f,u)=>pon('imagenes/'+f+'.png',Buffer.from(u.split(',')[1],'base64'));
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.stack);process.exit(1)});
-await p.setContent('<body></body>');for(const f of['temas','lore','multi','caso','arte'])await p.addScriptTag({content:fs.readFileSync(path.join(__dirname,'..','..',f+'.js'),'utf8').replace(/^if\(typeof (module|require).*$/gm,'')});
-if(toca('datos')){const d=await p.evaluate(()=>{const o={};for(const k of['anime','cine','marvel']){const T=TEMAS[k];o[k]={nombre:T.n,pueblos:T.pueblos,clima:T.clima,suelo:T.suelo,focos:!!T.focos,faro:k==='marvel'?[47,-131]:[34,-138],sitios:T.sitios.map((s,i)=>({n:s[0],arma:s[1],rincones:s[2]||BASE[i].m})),personajes:T.gente.map(p=>({corto:p.corto,nombre:p.nombre,mujer:!!p.g,oficio:p.of,saludo:p.sal,motivo:p.tipo,motivo_texto:p.txt,historia:p.lore,secreto:p.sec})),vinculos:T.rel.map(r=>({a:r.a,b:r.b,tipo:r.tipo,texto:r.txt}))}}
+await p.setContent('<body></body>');for(const f of['temas','lore','cerezo','multi','caso','arte'])await p.addScriptTag({content:fs.readFileSync(path.join(__dirname,'..','..',f+'.js'),'utf8').replace(/^if\(typeof (module|require).*$/gm,'')});
+if(toca('datos')){const d=await p.evaluate(()=>{const o={};for(const k of['cerezo','anime','cine','marvel']){const T=TEMAS[k];o[k]={nombre:T.n,pueblos:T.pueblos,clima:T.clima,suelo:T.suelo,focos:!!T.focos,faro:k==='marvel'?[47,-131]:[34,-138],sitios:T.sitios.map((s,i)=>({n:s[0],arma:s[1],rincones:s[2]||BASE[i].m})),personajes:T.gente.map(p=>({corto:p.corto,nombre:p.nombre,mujer:!!p.g,oficio:p.of,saludo:p.sal,motivo:p.tipo,motivo_texto:p.txt,historia:p.lore,secreto:p.sec})),vinculos:T.rel.map(r=>({a:r.a,b:r.b,tipo:r.tipo,texto:r.txt}))}}
  const L={a:'anime',c:'cine',m:'marvel'};return{o,multi:{nombre:'Multiverso',pueblos:TEMAS.multi.pueblos,cruces:CRUCES.trim().split('\n').map(l=>{const[x,y,tipo,texto]=l.split('|'),[i,a]=x.split(':'),[j,b]=y.split(':');return{de:L[i],a,con:L[j],b,tipo,texto}})},
  base:{horas:HORAS,sitios:BASE.map(b=>({id:b.id,n:b.n,oficio:b.oficio,arma:b.arma.n,herida:b.arma.t,rincones:b.m,registro:b.reg})),heridas:HERIDA,motivos:MOTIVOS,motivos_tema:MOT_T,secretos:SECRETOS,nombres:NOM,apellidos:APE,victimas:VICTIMAS,pueblos:PUEBLOS,pies:PIES,olores:OLORES,temples:TEMPER,suelo:'#161b38',clima:'lluvia',faro:[34,-138]}}});
  for(const k in d.o)pon(`datos/temas/${k}.json`,JSON.stringify(d.o[k],null,1));pon('datos/temas/multi.json',JSON.stringify(d.multi,null,1));pon('datos/base.json',JSON.stringify(d.base,null,1));
  const w=f=>fs.readFileSync(path.join(__dirname,'..','..',f),'utf8'),CONF=w('juego.js').match(/const CONF=(\{.*?\});/)[1],cap=new Function(w('historia.js').match(/const CAPS=[\s\S]*?\];/)[0]+`return{capitulos:CAPS,confesiones:${CONF}}`)();
  pon('datos/historia.json',JSON.stringify(cap,null,1))}
 if(toca('imagenes')){await p.evaluate(()=>{window.u=e=>e.toDataURL();window.tira=(n,w,h,f)=>u(mk(w*n,h,()=>{for(let i=0;i<n;i++){c.save();c.translate(i*w,0);f(i);c.restore()}}));
-  window.cara=x=>u(mk(64*8,64*2,()=>{const o=c;for(let i=0;i<16;i++){const e=(detallado(x)?retratoD:retratoS)(x,{fondo:detallado(x)?undefined:null,habla:i&1,parp:i&2,mira:i&4?1:0,nervio:i&8});c=o;o.drawImage(e,(i%8)*64,(i>>3)*64)}}));
+  window.cara=x=>u(mk(64*8,64*2,()=>{const o=c;for(let i=0;i<16;i++){const e=(detallado(x)?retratoD:retratoS)(x,{fondo:detallado(x)&&!x.look?undefined:null,habla:i&1,parp:i&2,mira:i&4?1:0,nervio:i&8});c=o;o.drawImage(e,(i%8)*64,(i>>3)*64)}}));
+  /* pared del oficio que retratoD pinta detrás: se saca aparte porque en el álbum hay siluetas sin ella */
+  window.pared=x=>u(mk(64,64,()=>{const f=mx(x.look.ropa[0],'#2a3462',.72);for(let i=0;i<8;i++)R(0,i*8,64,8,mx(f,'#141835',i/9));const g=c.createRadialGradient(9,10,2,9,10,34);g.addColorStop(0,'rgba(232,168,96,.34)');g.addColorStop(1,'rgba(232,168,96,0)');c.fillStyle=g;c.fillRect(0,0,64,64)}));
   /* cuerpo detallado: 6 pasos, los mismos con los ojos cerrados, y 4 de reposo (cabeza baja = +1, ojos cerrados = +2). Se busca un instante t que dé cada dibujo */
   const cierra=t=>(t+16*.13)%3.9<.13,busca=f=>{for(let t=0;t<900;t+=.004)if(f(t))return t;throw'sin dibujo'};
   const TD=[...Array(12).keys()].map(i=>busca(t=>Math.floor(t*9+.02)%6===i%6&&Math.floor(t*9-.02)%6===i%6&&cierra(t)===i>5)).concat([0,1,2,3].map(i=>busca(t=>(Math.sin(t*2+16)>.5)===!!(i&1)&&cierra(t)===i>1)));
-  window.cuerpoD=x=>tira(16,32,60,i=>munecoD(x,16,56,TD[i],i<12?1:0,1));
-  /* cuerpo sencillo: 4 pasos y 2 de reposo; en los dos, los pies en (16,56) */
+  window.cuerpoD=x=>tira(16,32,64,i=>munecoD(x,16,60,TD[i],i<12?1:0,1));
+  /* cuerpo sencillo: 4 pasos y 2 de reposo; los pies, 4 píxeles por encima del borde de abajo en los dos */
   window.cuerpo=x=>detallado(x)?cuerpoD(x):tira(6,32,60,i=>{const a=c.globalAlpha,E=El;const t=i<4?i/8+.01:(i===5?(Math.PI/2-16)/2:(-Math.PI/2-16)/2);muneco(x,16,56,t,i<4?1:0,1)})});
- for(const k of['','anime','cine','marvel']){const n=k||'clasico';await p.evaluate(k=>{ponTema(k,false,0);_int={}},k);
+ for(const k of['','cerezo','anime','cine','marvel']){const n=k||'clasico';await p.evaluate(k=>{ponTema(k,false,0);_int={}},k);
   for(let v=0;v<3;v++){const r=await p.evaluate(v=>{hazCalle([1,57,204][v]);return[CIELO,LEJOS,BARRIO,TRAS,CALLE,LUCES].map(u)},v);['cielo','lejos','barrio','tras','calle','luces'].forEach((z,i)=>png(`calle/${n}_${v}_${z}`,r[i]))}
   for(let i=0;i<8;i++)png(`interior/${n}_${i}`,await p.evaluate(i=>u(interior(i)),i))}
- for(const k of['anime','cine','marvel']){const r=await p.evaluate(k=>TEMAS[k].gente.map(x=>[x.corto,cara(x),cuerpo(x)]),k);for(const[n,a,b]of r){png(`personajes/${k}/${n}_cara`,a);png(`personajes/${k}/${n}_cuerpo`,b)}}
+ for(const k of['cerezo','anime','cine','marvel']){const r=await p.evaluate(k=>TEMAS[k].gente.map(x=>[x.corto,cara(x),cuerpo(x),detallado(x)&&pared(x)]),k);for(const[n,a,b,f]of r){if(f)png(`personajes/${k}/${n}_fondo`,f);png(`personajes/${k}/${n}_cara`,a);png(`personajes/${k}/${n}_cuerpo`,b)}}
  await p.evaluate(()=>ponTema(''));for(let s=0;s<8;s++)for(let g=0;g<2;g++)for(let v=0;v<12;v++){const r=await p.evaluate(([s,g,v])=>{const x={nombre:'x'.repeat(9+v),g,casa:s,cara:v*97+s*13+g+1};return[cara(x),cuerpo(x)]},[s,g,v]);png(`personajes/clasico/${s}${g}_${v}_cara`,r[0]);png(`personajes/clasico/${s}${g}_${v}_cuerpo`,r[1])}
  for(let g=0;g<2;g++)for(let v=0;v<6;v++)png(`personajes/clasico/victima${g}_${v}_cuerpo`,await p.evaluate(([g,v])=>cuerpo({nombre:'x',g,cara:v*31+g+5}),[g,v]));
  png('personajes/detective_cuerpo',await p.evaluate(()=>cuerpo(DET)));

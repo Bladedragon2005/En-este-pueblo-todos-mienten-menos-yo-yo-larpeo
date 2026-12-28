@@ -445,7 +445,7 @@ func album(k: String) -> void:
 	var multi := k == "multi"
 	var vin: Array = T.cruces if multi else T.vinculos
 	var vistos := vin.filter(func(r): return a.r.has(r.id))
-	var intro := "Entre todos los universos has conocido a %d de %d personajes, y has descubierto %d de %d vínculos entre mundos distintos. Salen al jugar en el Multiverso." % [Partida.conocidos(), T.personajes.size(), vistos.size(), vin.size()] if multi else "Has conocido a %d de %d personajes y descubierto %d de %d vínculos." % [a.p.size(), T.personajes.size(), vistos.size(), vin.size()]
+	var intro := "Entre todos los universos has conocido a %d de %d personajes, y has descubierto %d de %d vínculos entre mundos distintos. Salen al jugar en el Multiverso." % [Partida.conocidos(Datos.UNIVERSOS), T.personajes.size(), vistos.size(), vin.size()] if multi else "Has conocido a %d de %d personajes y descubierto %d de %d vínculos." % [a.p.size(), T.personajes.size(), vistos.size(), vin.size()]
 	var l := []
 	if not multi:
 		var orden: Array = T.personajes.filter(func(p): return a.p.has(p.dibujo)) + T.personajes.filter(func(p): return not a.p.has(p.dibujo))

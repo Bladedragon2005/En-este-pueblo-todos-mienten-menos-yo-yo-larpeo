@@ -2,9 +2,12 @@ extends Node
 ## Carga los textos de datos/ y monta las temáticas. Para añadir personajes, motivos
 ## o vínculos basta con tocar los .json: aquí no hay ningún nombre escrito a mano.
 
-const LEMAS := {"": "Un pueblo lluvioso con sus vecinos de siempre.", "anime": "Un pueblo bajo los cerezos con personajes de anime.", "cine": "Un pueblo lleno de personajes de películas famosas.",
+const LEMAS := {"": "Un pueblo lluvioso con sus vecinos de siempre.",
+	"cerezo": "Un pueblo bajo los cerezos con vecinos inventados para este juego: una bruja de la nieve, un jardinero con cuernos, un mensajero zorro…",
+	"anime": "Un pueblo bajo los cerezos con personajes de anime.", "cine": "Un pueblo lleno de personajes de películas famosas.",
 	"marvel": "Un barrio de Nueva York con héroes y villanos de Marvel.", "multi": "Personajes de anime, cine y Marvel en el mismo pueblo."}
-const TEMAS := ["", "anime", "cine", "marvel", "multi"]
+const TEMAS := ["", "cerezo", "anime", "cine", "marvel", "multi"]
+const UNIVERSOS := ["anime", "cine", "marvel"]  ## los que se mezclan en el Multiverso; Cerezos va por su cuenta
 
 var base: Dictionary
 var temas := {}          ## clave -> {nombre, personajes, vinculos, cruces, sitios, …}
@@ -18,7 +21,7 @@ var sitios: Array = []
 func _init() -> void:
 	base = _json("res://datos/base.json")
 	historia = _json("res://datos/historia.json")
-	for k in ["anime", "cine", "marvel"]:
+	for k in UNIVERSOS + ["cerezo"]:
 		var t := _json("res://datos/temas/%s.json" % k)
 		for p in t.personajes:
 			p.origen = k
@@ -40,7 +43,7 @@ func pon_tema(k: String, semilla := 0) -> void:
 	clave = k
 	semilla_tema = semilla
 	tema = temas.get(k, {})
-	aspecto = k if k != "multi" else ["anime", "cine", "marvel"][semilla % 3]
+	aspecto = k if k != "multi" else UNIVERSOS[semilla % 3]
 	sitios = []
 	for i in 8:
 		var s: Dictionary = base.sitios[i].duplicate()
@@ -60,7 +63,7 @@ func ambiente(campo: String, si_no = null):
 
 ## Todos los personajes juntos. Si dos comparten nombre, aquí se usa el apellido.
 func _multiverso(m: Dictionary) -> Dictionary:
-	var claves := ["anime", "cine", "marvel"]
+	var claves := UNIVERSOS
 	var veces := {}
 	for k in claves:
 		for p in temas[k].personajes:
