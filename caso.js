@@ -3,7 +3,7 @@
    1) las pruebas físicas no mienten; 2) cada cual solo miente sobre dónde estuvo, nunca sobre a quién vio;
    3) hay una sola persona culpable y todo inocente tiene coartada comprobable a la hora del crimen. */
 const HORAS=['20:00','21:00','22:00','23:00','00:00'];
-if(typeof require==='function'&&typeof TEMAS==='undefined'){Object.assign(globalThis,require('./temas.js'));Object.assign(globalThis,require('./lore.js'));require('./multi.js')}
+if(typeof require==='function'&&typeof TEMAS==='undefined'){Object.assign(globalThis,require('./temas.js'));Object.assign(globalThis,require('./lore.js'));require('./cerezo.js');require('./multi.js')}
 let TEMA=null,VIEJO=false;const BASE=[
  {id:'estacion',n:'la estación',oficio:['jefe de estación','jefa de estación'],arma:{n:'la llave inglesa',t:'golpe'},m:['Taquilla','Banco de espera','Caja de herramientas'],reg:'El libro de la cantina apunta un café a las {h}, firmado por {p}.'},
  {id:'taberna',n:'la taberna',oficio:['tabernero','tabernera'],arma:{n:'el cuchillo de trinchar',t:'corte'},m:['Barra','Mesa del rincón','Barriles'],reg:'La pizarra de deudas dice: «{p}, dos vinos, {h}».'},
