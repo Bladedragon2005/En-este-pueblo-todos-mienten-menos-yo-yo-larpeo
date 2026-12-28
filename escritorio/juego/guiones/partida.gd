@@ -72,7 +72,7 @@ func capitulo_pendiente() -> Dictionary:
 func empieza(semilla: int, antes := {}, dia := 0, his := -1) -> void:
 	E = antes if not antes.is_empty() else {semilla = semilla, dia = dia, his = his, tema = "multi" if dia else Datos.historia.capitulos[his].tema if his >= 0 else ajustes.tema, dif = "normal" if dia else ajustes.dificultad, acc = 0, sucesos = 0, extra = [], min = 0,
 		lugar = -1, x = 60.0, visto = {}, habl = {}, rotas = {}, marca = {}, pos = {}, hilos = [], desc = {}, notas = "", fallos = 0, consejos = 0, ultimo = "", trato = 0, fin = {}}
-	E.merge({dia = 0, his = -1, duelo = {}, nadie = false}) # lo que no tenían las partidas viejas
+	E.merge({dia = 0, his = -1, duelo = {}, nadie = false, corrillo = false}) # lo que no tenían las partidas viejas
 	if E.dia: E.dif = "normal" # el diario es igual para todo el mundo
 	Datos.pon_tema(E.tema, semilla)
 	C = Caso.crea(semilla)

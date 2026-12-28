@@ -18,7 +18,7 @@ var sitio := 0
 var escena := false          ## cinta y silueta del lugar del crimen
 var cam := 0.0
 var t := 0.0
-var figuras: Array = []      ## [{x (persona), px, py, anda, dir, sil}]
+var figuras: Array = []      ## [{x (persona), px, py, anda, dir, sil, fase, sudor}]
 var gato := {}               ## {x, v} o vacío
 var luz_de: Array = []       ## halo que lleva el detective: [x, y]
 var marcas: Array = []       ## avisos flotantes de lo que falta: [x, y]
@@ -164,11 +164,15 @@ func _pinta_halo(c: Node2D) -> void:
 func _pinta_gente(c: Node2D) -> void:
 	for f in figuras:
 		var k := 0
-		if f.get("anda", false): k = int(t * 8) % 4
-		else: k = 5 if sin(t * 2 + f.px) > .6 else 4
+		var tt: float = t + f.get("fase", 0.0)
+		if f.get("anda", false): k = int(tt * 8) % 4
+		else: k = 5 if sin(tt * 2 + f.px) > .6 else 4
 		var p := Vector2(int(f.px) - (0 if calle else ox()), int(f.py) - oy())
 		c.draw_set_transform(p, 0, Vector2(f.dir, 1))
 		c.draw_texture_rect_region(tex("personajes/%s_cuerpo" % f.x.cuerpo), Rect2(-16, -56, 32, 60), Rect2(k * 32, 0, 32, 60), Color.BLACK if f.get("sil", false) else _tinte(f.px) if mejorado else Color.WHITE)
+		if f.get("sudor", false):
+			c.draw_set_transform(Vector2.ZERO)
+			_r(c, p.x - f.dir * 7, SUE - 33 + fmod(t * 1.3, 1) * 7, 2, 3, Color("9fd8f0"))
 	c.draw_set_transform(Vector2.ZERO)
 	for m in marcas:
 		var y := int(m[1] - 10 + sin(t * 4 + m[0]) * 2) - oy()

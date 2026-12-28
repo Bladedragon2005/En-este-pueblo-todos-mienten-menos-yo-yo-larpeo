@@ -9,6 +9,7 @@ var hoja: Hoja
 var pantalla: TextureRect
 var hud: Control
 var eti: PanelContainer
+var boc: PanelContainer ## bocadillo de quien está más cerca en la calle
 var titulo: Control
 var informe: PanelContainer
 var ajustes: PanelContainer
@@ -22,6 +23,7 @@ var dir := 1
 var anda := false
 var cerca := {}
 var nadie := {}         ## sombra que huye en el modo historia: x, v
+var vida := Vida.new()  ## vecinos en la calle
 var tiembla := 0.0
 var opciones := false  ## el menú de entrada enseña temática y dificultad
 var gato := {x = 700.0, v = 0.0}
@@ -56,6 +58,7 @@ func _monta() -> void:
 	pantalla.material.set_shader_parameter("dibujo", mundo.get_texture())
 	pantalla.gui_input.connect(_clic_mundo)
 	_lleno(pantalla)
+	_monta_bocadillo()
 	eti = PanelContainer.new()
 	eti.add_theme_stylebox_override("panel", Estilo.caja(Estilo.PAPEL, Vector4(10, 3, 10, 5)))
 	eti.mouse_filter = MOUSE_FILTER_IGNORE
@@ -81,6 +84,22 @@ func _monta() -> void:
 	_monta_ajustes()
 	velo.hide()
 	hoja.hide()
+
+func _monta_bocadillo() -> void:
+	boc = PanelContainer.new()
+	boc.add_theme_stylebox_override("panel", Estilo.caja(Estilo.PAPEL, Vector4(12, 6, 12, 8), false, 3))
+	boc.mouse_filter = MOUSE_FILTER_IGNORE
+	p.boc = Label.new()
+	p.boc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	p.boc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	p.boc.add_theme_constant_override("line_spacing", 0)
+	boc.add_child(p.boc)
+	boc.draw.connect(func(): # el pico
+		var o := Vector2(floorf(boc.size.x / 2) - 5, boc.size.y + 3)
+		boc.draw_rect(Rect2(o + Vector2(-3, 0), Vector2(16, 8)), Estilo.TINTA)
+		boc.draw_rect(Rect2(o + Vector2(0, 8), Vector2(10, 3)), Estilo.TINTA)
+		boc.draw_rect(Rect2(o, Vector2(10, 8)), Estilo.PAPEL))
+	add_child(boc)
 
 func _monta_hud() -> void:
 	hud = Control.new()
@@ -399,6 +418,7 @@ func _voz_de_nadie() -> void:
 func empieza(semilla: int, antes := {}, dia := 0, his := -1) -> void:
 	Partida.empieza(semilla, antes, dia, his)
 	nadie = {}
+	vida.saca_gente()
 	mundo.nueva_calle(semilla)
 	modo = JUEGO
 	titulo.hide()
@@ -785,6 +805,11 @@ func _puntos() -> Array:
 	var l := []
 	if E.lugar < 0:
 		for i in 8: l.append({x = Mundo.puerta(i), n = "Entrar " + Caso.en(i), f = entra.bind(i), y = Mundo.SUE - 60, r = 22})
+		for g in vida.fuera():
+			var lado := -1 if E.x < g.px else 1
+			l.append({x = g.px, n = "Hablar con " + g.x.corto, f = func():
+				dir = -lado
+				habla(g.x), ir = g.px + lado * 24, y = Mundo.SUE - 42, r = 30})
 		return l
 	l.append({x = 21, n = "Salir", f = _sale, y = Mundo.PIS - 70, r = 24})
 	for k in 3: l.append({x = Mundo.PUES[k], n = Datos.sitios[E.lugar].rincones[k], f = registra.bind(k), y = Mundo.PIS - 60, r = 34, nuevo = not E.visto.has("%d-%d" % [E.lugar, k])})
@@ -840,6 +865,7 @@ func _pon_pantalla() -> void:
 	ajustes.position = Vector2(size.x - ajustes.size.x - 16, 76)
 	p.objetivo.visible = dlg.is_empty()
 	if p.dlg.visible: _coloca_dialogo()
+	_pon_bocadillo()
 	eti.visible = _libre() and not cerca.is_empty()
 	if eti.visible:
 		p.eti.text = cerca.n
@@ -847,6 +873,40 @@ func _pon_pantalla() -> void:
 		var z := pantalla.size.x / mundo.size.x
 		var x := clampf((cerca.x - mundo.ox()) * z, 70, pantalla.size.x - 70)
 		eti.position = (pantalla.position + Vector2(x - eti.size.x / 2, (cerca.y - mundo.oy()) * z - eti.size.y)).floor()
+
+func _pon_bocadillo() -> void:
+	var g := vida.cercana(Partida.E.x) if _libre() and Partida.E.lugar < 0 else {}
+	boc.visible = not g.is_empty()
+	if g.is_empty(): return
+	var t := Vida.comenta(g.x, mundo.t)
+	if p.boc.text != t:
+		p.boc.text = t
+		var letra: Font = p.boc.get_theme_font("font")
+		p.boc.custom_minimum_size.x = minf(236, ceilf(letra.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, p.boc.get_theme_font_size("font_size")).x) + 1)
+	boc.size = Vector2.ZERO
+	var z := pantalla.size.x / mundo.size.x
+	var x := clampf((g.px - mundo.cam) * z, 130, pantalla.size.x - 130)
+	boc.position = (pantalla.position + Vector2(x - boc.size.x / 2, (Mundo.SUE - 62) * z - boc.size.y)).floor()
+
+## Dos vecinos hablan en voz baja: lo que se oye al acercarse siempre es verdad
+func _escucha() -> void:
+	var v: Dictionary = vida.corrillo.v
+	var h: String = Datos.base.horas[v.h]
+	var donde := Caso.en(v.o.ruta[v.h])
+	Partida.E.corrillo = true
+	meta = {}
+	Partida.apunta_extra("Conversación en la calle", "A las %s, %s vio a %s %s." % [h, v.y.corto, v.o.corto, donde])
+	Sonido.toca("pista")
+	_dice({}, "%s y %s hablan en voz baja y no te oyen llegar.\n«Que sí, que a las %s vi a %s %s.»\n«¿Y por qué no lo dices?»\n«Porque no me lo han preguntado.»" % [v.y.corto, v.z.corto, h, v.o.corto, donde], [], {titulo = "Oyes una conversación"})
+
+func _paso_vida(dt: float) -> void:
+	var E: Dictionary = Partida.E
+	if _libre() and not E.corrillo:
+		if vida.corrillo.is_empty():
+			if E.acc >= Vida.ACCIONES_CORRILLO and not Partida.sin_tiempo() and nadie.is_empty(): vida.junta(E.x)
+		elif absf(vida.corrillo.x - E.x) < 46: _escucha()
+	vida.mueve(E.x, mundo.t, dt)
+	mundo.figuras.append_array(vida.figuras(E.x, mundo.cam, mundo.t))
 
 ## La plaza: la gente mira y la cámara se acerca con cada respuesta acertada
 func _paso_duelo(dt: float) -> void:
@@ -936,6 +996,7 @@ func _paso_juego(dt: float) -> void:
 			gato.x = clampf(gato.x, 40, Mundo.LARGO - 40)
 		m.gato = gato
 		m.luz_de = [E.x - m.cam + dir * 14, Mundo.SUE - 14]
+		_paso_vida(dt)
 		if not nadie.is_empty():
 			var lejos: float = absf(nadie.x - E.x)
 			if lejos < 120 and nadie.v == 0 and dlg.is_empty(): nadie.v = 1 if nadie.x > E.x else -1

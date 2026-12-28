@@ -98,7 +98,7 @@ func parte() -> void:
 		_t(li.call(["Las pruebas físicas nunca mienten.", "La gente miente sobre dónde estuvo, pero nunca sobre a quién vio.", "Solo una persona es culpable. Las demás que mienten esconden otra cosa."])),
 		Estilo.titulo("Cómo se resuelve", 27),
 		_t("Averigua la hora del crimen, pregunta a todos dónde estaban y descarta a quien alguien viera en otro sitio a esa hora."),
-		] + ([] if his > 0 else [_t(Estilo.gris("Camina con las flechas o haciendo clic. Con E o clic entras, registras y hablas; con Mayúsculas corres. L abre la libreta, M el mapa (viajas al momento) y C pide un consejo. Un clic adelanta el texto. Registrar o preguntar cuesta 10 minutos; caminar y pensar, nada."))]) + [
+		] + ([] if his > 0 else [_t(Estilo.gris("Camina con las flechas o haciendo clic. Con E o clic entras, registras y hablas; con Mayúsculas corres. Quien se pone nervioso al verte esconde algo, pero no siempre es el crimen. L abre la libreta, M el mapa (viajas al momento) y C pide un consejo. Un clic adelanta el texto. Registrar o preguntar cuesta 10 minutos; caminar y pensar, nada."))]) + [
 		_cierra("Bajar del tren" if E.acc == 0 else "Seguir")], MEDIA)
 
 func consejo() -> void:
