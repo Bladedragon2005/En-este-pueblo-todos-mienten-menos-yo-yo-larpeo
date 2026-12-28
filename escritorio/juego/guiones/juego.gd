@@ -158,7 +158,7 @@ func _monta_dialogo() -> void:
 	var h := HBoxContainer.new()
 	h.mouse_filter = MOUSE_FILTER_PASS
 	h.add_theme_constant_override("separation", 18)
-	p.cara = Retrato.new(mundo, {cuerpo = "clasico/40_0"}, 160)
+	p.cara = Retrato.new(mundo, {cuerpo = "clasico/40_0"}, 192)
 	p.cara.vivo = true
 	h.add_child(p.cara)
 	p.quien = Estilo.titulo("", 28)
@@ -816,14 +816,14 @@ func _puntos() -> Array:
 			var lado := -1 if E.x < g.px else 1
 			l.append({x = g.px, n = "Hablar con " + g.x.corto, f = func():
 				dir = -lado
-				habla(g.x), ir = g.px + lado * 24, y = Mundo.SUE - 42, r = 30})
+				habla(g.x), ir = g.px + lado * 24, y = Mundo.SUE - 42 - mundo.alto_de(g.x), r = 30})
 		return l
 	l.append({x = 21, n = "Salir", f = _sale, y = Mundo.PIS - 70, r = 24})
 	for k in 3: l.append({x = Mundo.PUES[k], n = Datos.sitios[E.lugar].rincones[k], f = registra.bind(k), y = Mundo.PIS - 60, r = 34, nuevo = not E.visto.has("%d-%d" % [E.lugar, k])})
 	var v := Partida.vecino(E.lugar)
 	if v: l.append({x = Mundo.NPC, n = "Hablar con " + v.corto, f = func():
 		dir = 1 if E.x < Mundo.NPC else -1
-		habla(v), ir = Mundo.NPC - 27, y = Mundo.PIS - 44, r = 36, nuevo = not E.habl.has(v.i)})
+		habla(v), ir = Mundo.NPC - 27, y = Mundo.PIS - 44 - mundo.alto_de(v), r = 36, nuevo = not E.habl.has(v.i)})
 	return l
 
 func _libre() -> bool: return modo == JUEGO and dlg.is_empty() and not hoja.visible

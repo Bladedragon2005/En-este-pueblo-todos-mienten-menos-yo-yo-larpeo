@@ -28,11 +28,11 @@ func _ready() -> void:
 func _ficha(id: String, d: Dictionary, i: int, pos: Vector2) -> void:
 	var foto := id.begins_with("g")
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Estilo.caja(Color("fbf6ea"), Vector4(8, 20, 8, 8)))
-	p.custom_minimum_size.x = 88 if foto else 138
+	p.add_theme_stylebox_override("panel", Estilo.caja(Color("fbf6ea"), Vector4(4, 20, 4, 8) if foto else Vector4(8, 20, 8, 8)))
+	p.custom_minimum_size.x = 104 if foto else 138
 	p.mouse_default_cursor_shape = Control.CURSOR_DRAG
 	if foto:
-		var r := Retrato.new(mundo, d, 72)
+		var r := Retrato.new(mundo, d, 96)
 		var n := Estilo.texto("[center]%s[/center]" % Estilo.esc(d.corto), 20)
 		p.add_child(Estilo.columna([r, n], 0))
 		if Partida.E.desc.get(d.i, false): p.modulate.a = .42

@@ -7,8 +7,8 @@ const AN := 480
 const AL := 270
 const SUE := 214            ## suelo de la calle
 const PIS := 222            ## suelo de los interiores
-const PASO := 212
-const LARGO := PASO * 8 + 60
+const PASO := 180            ## de un edificio al siguiente
+const LARGO := PASO * 8 + 92
 const PUES := [96, 232, 398] ## rincones que se pueden registrar
 const NPC := 322
 const DETECTIVE := {cuerpo = "detective", i = -2}
@@ -100,7 +100,9 @@ func _elipse(c: Node2D, x: int, y: int, rx: int, ry: int, k: Color) -> void:
 func _pinta_fondo(c: Node2D) -> void:
 	if calle:
 		c.draw_texture(tex("calle/%s_%d_cielo" % [_asp(), _variante]), Vector2.ZERO)
-		c.draw_texture(tex("calle/%s_%d_lejos" % [_asp(), _variante]), Vector2(-int(cam * .3), SUE - 130))
+		c.draw_texture(tex("calle/%s_%d_lejos" % [_asp(), _variante]), Vector2(-int(cam * .3), SUE - 162))
+		c.draw_texture(tex("calle/%s_%d_barrio" % [_asp(), _variante]), Vector2(-int(cam * .5), 0))
+		c.draw_texture(tex("calle/%s_%d_tras" % [_asp(), _variante]), Vector2(-int(cam * .78), 0))
 	else:
 		c.draw_texture(tex("interior/%s_%d" % [_asp(), sitio]), Vector2(-ox(), -oy()))
 
@@ -163,28 +165,37 @@ func _pinta_halo(c: Node2D) -> void:
 # ---------- gente ----------
 func _pinta_gente(c: Node2D) -> void:
 	for f in figuras:
+		var dibujo := tex("personajes/%s_cuerpo" % f.x.cuerpo)
 		var k := 0
 		var tt: float = t + f.get("fase", 0.0)
-		if f.get("anda", false): k = int(tt * 8) % 4
+		if detallado(f.x):
+			k = (int(tt * 9) % 6 + (6 if _parpadea(tt, f.px) else 0)) if f.get("anda", false) else 12 + int(sin(tt * 2 + int(f.px)) > .5) + (2 if _parpadea(tt, f.px) else 0)
+		elif f.get("anda", false): k = int(tt * 8) % 4
 		else: k = 5 if sin(tt * 2 + f.px) > .6 else 4
 		var p := Vector2(int(f.px) - (0 if calle else ox()), int(f.py) - oy())
 		c.draw_set_transform(p, 0, Vector2(f.dir, 1))
-		c.draw_texture_rect_region(tex("personajes/%s_cuerpo" % f.x.cuerpo), Rect2(-16, -56, 32, 60), Rect2(k * 32, 0, 32, 60), Color.BLACK if f.get("sil", false) else _tinte(f.px) if mejorado else Color.WHITE)
+		c.draw_texture_rect_region(dibujo, Rect2(-16, -56, 32, 60), Rect2(k * 32, 0, 32, 60), Color.BLACK if f.get("sil", false) else _tinte(f.px) if mejorado else Color.WHITE)
 		if f.get("sudor", false):
 			c.draw_set_transform(Vector2.ZERO)
-			_r(c, p.x - f.dir * 7, SUE - 33 + fmod(t * 1.3, 1) * 7, 2, 3, Color("9fd8f0"))
+			_r(c, p.x - f.dir * 7, SUE - 33 - alto_de(f.x) + fmod(t * 1.3, 1) * 7, 2, 3, Color("9fd8f0"))
 	c.draw_set_transform(Vector2.ZERO)
 	for m in marcas:
 		var y := int(m[1] - 10 + sin(t * 4 + m[0]) * 2) - oy()
 		_r(c, m[0] - 1 - ox(), y, 3, 5, Color("fff0c4"))
 		_r(c, m[0] - 1 - ox(), y + 7, 3, 2, Color("fff0c4"))
 
+## Los personajes dibujados con más detalle (detective y vecinos del pueblo clásico) traen 16 posturas; el resto, 6
+func detallado(x: Dictionary) -> bool: return tex("personajes/%s_cuerpo" % x.cuerpo).get_width() > 6 * 32
+## Lo que sobresale su cabeza, para etiquetas y sudor
+func alto_de(x: Dictionary) -> int: return 9 if detallado(x) else 0
+func _parpadea(tt: float, px: float) -> bool: return fmod(tt + int(px) * .13, 3.9) < .13
+
 ## Con las luces mejoradas, la gente se aclara bajo las farolas y se apaga entre ellas
 func _tinte(px: float) -> Color:
 	var d := 1e9
 	if calle:
 		var x := px + cam
-		for i in 9: d = minf(d, absf(x - (31 + i * PASO)))
+		for i in 9: d = minf(d, absf(x - (47 + i * PASO)))
 		for i in 8: d = minf(d, absf(x - puerta(i)) + 18)
 		return Color(.66, .70, .92).lerp(Color(1.12, 1.03, .92), 1 - smoothstep(12, 78, d))
 	for x in [280, 430]: d = minf(d, absf(px - x))

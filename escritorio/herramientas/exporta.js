@@ -12,18 +12,22 @@ if(toca('datos')){const d=await p.evaluate(()=>{const o={};for(const k of['anime
  const w=f=>fs.readFileSync(path.join(__dirname,'..','..',f),'utf8'),CONF=w('juego.js').match(/const CONF=(\{.*?\});/)[1],cap=new Function(w('historia.js').match(/const CAPS=[\s\S]*?\];/)[0]+`return{capitulos:CAPS,confesiones:${CONF}}`)();
  pon('datos/historia.json',JSON.stringify(cap,null,1))}
 if(toca('imagenes')){await p.evaluate(()=>{window.u=e=>e.toDataURL();window.tira=(n,w,h,f)=>u(mk(w*n,h,()=>{for(let i=0;i<n;i++){c.save();c.translate(i*w,0);f(i);c.restore()}}));
-  window.cara=x=>u(mk(64*8,64*2,()=>{const o=c;for(let i=0;i<16;i++){const e=retrato(x,{fondo:null,habla:i&1,parp:i&2,mira:i&4?1:0,nervio:i&8});c=o;o.drawImage(e,(i%8)*64,(i>>3)*64)}}));
-  /* cuerpo: 4 pasos y 2 de reposo; los pies en (16,56) */
-  window.cuerpo=x=>tira(6,32,60,i=>{const a=c.globalAlpha,E=El;const t=i<4?i/8+.01:(i===5?(Math.PI/2-16)/2:(-Math.PI/2-16)/2);muneco(x,16,56,t,i<4?1:0,1)})});
+  window.cara=x=>u(mk(64*8,64*2,()=>{const o=c;for(let i=0;i<16;i++){const e=(detallado(x)?retratoD:retratoS)(x,{fondo:detallado(x)?undefined:null,habla:i&1,parp:i&2,mira:i&4?1:0,nervio:i&8});c=o;o.drawImage(e,(i%8)*64,(i>>3)*64)}}));
+  /* cuerpo detallado: 6 pasos, los mismos con los ojos cerrados, y 4 de reposo (cabeza baja = +1, ojos cerrados = +2). Se busca un instante t que dé cada dibujo */
+  const cierra=t=>(t+16*.13)%3.9<.13,busca=f=>{for(let t=0;t<900;t+=.004)if(f(t))return t;throw'sin dibujo'};
+  const TD=[...Array(12).keys()].map(i=>busca(t=>Math.floor(t*9+.02)%6===i%6&&Math.floor(t*9-.02)%6===i%6&&cierra(t)===i>5)).concat([0,1,2,3].map(i=>busca(t=>(Math.sin(t*2+16)>.5)===!!(i&1)&&cierra(t)===i>1)));
+  window.cuerpoD=x=>tira(16,32,60,i=>munecoD(x,16,56,TD[i],i<12?1:0,1));
+  /* cuerpo sencillo: 4 pasos y 2 de reposo; en los dos, los pies en (16,56) */
+  window.cuerpo=x=>detallado(x)?cuerpoD(x):tira(6,32,60,i=>{const a=c.globalAlpha,E=El;const t=i<4?i/8+.01:(i===5?(Math.PI/2-16)/2:(-Math.PI/2-16)/2);muneco(x,16,56,t,i<4?1:0,1)})});
  for(const k of['','anime','cine','marvel']){const n=k||'clasico';await p.evaluate(k=>{ponTema(k,false,0);_int={}},k);
-  for(let v=0;v<3;v++){const r=await p.evaluate(v=>{hazCalle([1,57,204][v]);return[CIELO,LEJOS,CALLE,LUCES].map(u)},v);['cielo','lejos','calle','luces'].forEach((z,i)=>png(`calle/${n}_${v}_${z}`,r[i]))}
+  for(let v=0;v<3;v++){const r=await p.evaluate(v=>{hazCalle([1,57,204][v]);return[CIELO,LEJOS,BARRIO,TRAS,CALLE,LUCES].map(u)},v);['cielo','lejos','barrio','tras','calle','luces'].forEach((z,i)=>png(`calle/${n}_${v}_${z}`,r[i]))}
   for(let i=0;i<8;i++)png(`interior/${n}_${i}`,await p.evaluate(i=>u(interior(i)),i))}
  for(const k of['anime','cine','marvel']){const r=await p.evaluate(k=>TEMAS[k].gente.map(x=>[x.corto,cara(x),cuerpo(x)]),k);for(const[n,a,b]of r){png(`personajes/${k}/${n}_cara`,a);png(`personajes/${k}/${n}_cuerpo`,b)}}
- await p.evaluate(()=>ponTema(''));for(let s=0;s<8;s++)for(let g=0;g<2;g++)for(let v=0;v<12;v++){const r=await p.evaluate(([s,g,v])=>{const x={nombre:'x',g,casa:s,cara:v*97+s*13+g+1};return[cara(x),cuerpo(x)]},[s,g,v]);png(`personajes/clasico/${s}${g}_${v}_cara`,r[0]);png(`personajes/clasico/${s}${g}_${v}_cuerpo`,r[1])}
+ await p.evaluate(()=>ponTema(''));for(let s=0;s<8;s++)for(let g=0;g<2;g++)for(let v=0;v<12;v++){const r=await p.evaluate(([s,g,v])=>{const x={nombre:'x'.repeat(9+v),g,casa:s,cara:v*97+s*13+g+1};return[cara(x),cuerpo(x)]},[s,g,v]);png(`personajes/clasico/${s}${g}_${v}_cara`,r[0]);png(`personajes/clasico/${s}${g}_${v}_cuerpo`,r[1])}
  for(let g=0;g<2;g++)for(let v=0;v<6;v++)png(`personajes/clasico/victima${g}_${v}_cuerpo`,await p.evaluate(([g,v])=>cuerpo({nombre:'x',g,cara:v*31+g+5}),[g,v]));
  png('personajes/detective_cuerpo',await p.evaluate(()=>cuerpo(DET)));
  png('fondo_retrato',await p.evaluate(()=>u(mk(64,64,()=>gra(0,0,64,64,['#2a3462','#1d2448','#141835'])))));
- png('icono',await p.evaluate(()=>{const x=TEMAS.marvel.gente[0];const v=mk(64,64,()=>{gra(0,0,64,64,['#2a3462','#1d2448','#141835'])});const d={nombre:'Detective',g:0,look:{piel:'#e0a67c',pelo:'#3a2a30',est:1,ropa:['#b89468','#8a3038'],ex:'sombrero',barba:0,ojo:'#3a3040',ancho:0,ceja:1}};const r=retrato(d,{fondo:null});return u(mk(256,256,()=>{c.imageSmoothingEnabled=false;c.drawImage(v,0,0,256,256);c.drawImage(r,0,0,256,256)}))}))}
+ png('icono',await p.evaluate(()=>{const x=TEMAS.marvel.gente[0];const v=mk(64,64,()=>{gra(0,0,64,64,['#2a3462','#1d2448','#141835'])});const d={nombre:'Detective',g:0,look:{piel:'#e0a67c',pelo:'#3a2a30',est:1,ropa:['#b89468','#8a3038'],ex:'sombrero',barba:0,ojo:'#3a3040',ancho:0,ceja:1}};const r=retratoS(d,{fondo:null});return u(mk(256,256,()=>{c.imageSmoothingEnabled=false;c.drawImage(v,0,0,256,256);c.drawImage(r,0,0,256,256)}))}))}
 if(toca('sonido')){const src=fs.readFileSync(path.join(__dirname,'..','..','juego.js'),'utf8'),corta=(a,z)=>{const i=src.indexOf(a),j=src.indexOf(z,i);return src.slice(i,j)};
  const fn=corta('function nota(m,t','const son='),son=corta('const son=','/* ---------- partida'),aud=corta('gan=A.createGain()','setInterval').replace('gan.gain.value=mus.gain.value=0;vol();','gan.gain.value=mus.gain.value=1;').replace('s.start();','if(LLU)s.start();');
  const r=await p.evaluate(async([fn,son,aud])=>{let s=9;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647};const SR=44100;
