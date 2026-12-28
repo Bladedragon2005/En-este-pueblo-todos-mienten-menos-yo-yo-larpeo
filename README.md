@@ -11,9 +11,9 @@ Juego de detectives en pixel art para Windows y para el navegador, en español. 
 
 ## Jugar
 
-### [⬇ Descargar para Windows (TodosMienten.exe, 108 MB)](https://github.com/Bladedragon2005/En-este-pueblo-todos-mienten-menos-yo-yo-larpeo/releases/latest/download/TodosMienten.exe)
+### [⬇ Descargar para Windows (ZIP, 40 MB)](https://github.com/Bladedragon2005/En-este-pueblo-todos-mienten-menos-yo-yo-larpeo/raw/main/DESCARGAR-TodosMienten-Windows.zip)
 
-Es un solo archivo: doble clic y a jugar, sin instalar nada y sin internet. Si Windows avisa de que el editor es desconocido (el programa no está firmado), pulsa «Más información» y «Ejecutar de todas formas».
+Abre el ZIP, saca `TodosMienten.exe` a donde quieras (por ejemplo, al escritorio) y haz doble clic. No hay que instalar nada ni hace falta internet. Si Windows avisa de que el editor es desconocido (el programa no está firmado), pulsa «Más información» y «Ejecutar de todas formas».
 
 También se puede jugar en el navegador: descarga el repositorio (botón verde «Code», «Download ZIP») y abre `index.html`.
 
