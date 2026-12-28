@@ -12,33 +12,39 @@ const RANGOS := [[0, "Aprendiz"], [150, "Detective"], [400, "Inspector"], [800, 
 const LOGROS := [["Primer caso", "Resuelve un caso"], ["Pleno", "Consigue 100 puntos"], ["Sin ayuda", "Acierta sin pedir consejos"], ["Ojo clínico", "Acierta sin acusar a nadie en falso"],
 	["Madrugador", "Resuelve antes de la una"], ["Por los pelos", "Acierta cuando ya se ha acabado el tiempo"], ["Mano dura", "Acierta en experto"], ["Cazamentiras", "Desmonta tres mentiras en un caso"],
 	["Incorruptible", "Rechaza un trato y acierta"], ["Vendido", "Acepta un trato"], ["Corazonada", "Acierta sin haber hablado con todos"], ["Racha", "Resuelve tres casos seguidos"],
-	["Turista", "Resuelve un caso en cada temática"], ["Salto de universo", "Resuelve un caso del Multiverso"], ["Vida social", "Conoce a 50 personajes"], ["Veterano", "Cierra 20 casos"]]
+	["Turista", "Resuelve un caso en cada temática"], ["Salto de universo", "Resuelve un caso del Multiverso"], ["Vida social", "Conoce a 50 personajes"], ["Veterano", "Cierra 20 casos"],
+	["Contra las cuerdas", "Derrumba a la persona culpable sin fallar una respuesta"], ["Fue Nadie", "Atrapa a Nadie en el modo historia"], ["Expediente completo", "Atrapa a Nadie con sus cuatro rastros"]]
 
 var C: Caso
 var E := {}        ## lo que ha hecho quien juega en este caso; se guarda entero
 var carrera := {xp = 0, casos = 0, resueltos = 0, racha = 0, mejor = 0, logros = {}, temas = {}}
 var dias := {}     ## casos diarios cerrados: AAAAMMDD -> {n = mejor nota, ok = resuelto alguna vez}
+var historia := {} ## progreso del modo historia (ver historia.gd); vacío si no se ha empezado
 var album := {}    ## temática -> {p = {personaje: 1}, r = {vínculo: 1}}
 var ajustes := {tema = "", dificultad = "normal", ayuda = true, mejorado = false, completa = true, volumen = {}}
-var prueba := false  ## las pruebas automáticas no tocan las partidas de verdad
+var prueba := false  ## las pruebas automáticas no tocan las partidas de verdad: guardan en _disco
+var _disco := {}
 
 func _init() -> void:
 	prueba = OS.get_cmdline_user_args().has("--prueba")
 	carrera.merge(_lee("carrera"), true)
 	album = _lee("album")
 	dias = _lee("diario")
+	historia = _lee("historia")
 	ajustes.merge(_lee("ajustes"), true)
 
 # ---------- guardado ----------
 func _lee(n: String) -> Dictionary:
-	if prueba: return {}
+	if prueba: return bytes_to_var(_disco[n]) if _disco.has(n) else {}
 	var f := FileAccess.open("user://%s.dat" % n, FileAccess.READ)
 	if f == null: return {}
 	var d = f.get_var()
 	return d if d is Dictionary else {}
 
 func _escribe(n: String, d: Dictionary) -> void:
-	if prueba: return
+	if prueba:
+		_disco[n] = var_to_bytes(d)
+		return
 	# Primero a un archivo aparte: si se va la luz, no se pierde lo anterior
 	var f := FileAccess.open("user://%s.tmp" % n, FileAccess.WRITE)
 	if f == null: return
@@ -47,7 +53,7 @@ func _escribe(n: String, d: Dictionary) -> void:
 	DirAccess.rename_absolute("user://%s.tmp" % n, "user://%s.dat" % n)
 
 func guarda() -> void:
-	if not E.is_empty(): _escribe("partida", E)
+	if not E.is_empty(): _escribe("partida" if E.his < 0 else "capitulo", E) # la historia no pisa el caso suelto
 
 func guarda_ajustes() -> void: _escribe("ajustes", ajustes)
 
@@ -55,10 +61,19 @@ func pendiente() -> Dictionary:
 	var e := _lee("partida")
 	return e if e.get("semilla", 0) > 0 and e.fin.is_empty() else {}
 
-func empieza(semilla: int, antes := {}, dia := 0) -> void:
-	E = antes if not antes.is_empty() else {semilla = semilla, dia = dia, tema = "multi" if dia else ajustes.tema, dif = "normal" if dia else ajustes.dificultad, acc = 0, sucesos = 0, extra = [], min = 0,
+func guarda_historia() -> void: _escribe("historia", historia)
+
+## El capítulo que se ha dejado a medias, o vacío
+func capitulo_pendiente() -> Dictionary:
+	if historia.is_empty(): return {}
+	var e := _lee("capitulo")
+	return e if e.get("his", -1) == historia.cap and e.fin.is_empty() and e.semilla == historia.sem[historia.cap] else {}
+
+func empieza(semilla: int, antes := {}, dia := 0, his := -1) -> void:
+	E = antes if not antes.is_empty() else {semilla = semilla, dia = dia, his = his, tema = "multi" if dia else Datos.historia.capitulos[his].tema if his >= 0 else ajustes.tema, dif = "normal" if dia else ajustes.dificultad, acc = 0, sucesos = 0, extra = [], min = 0,
 		lugar = -1, x = 60.0, visto = {}, habl = {}, rotas = {}, marca = {}, pos = {}, hilos = [], desc = {}, notas = "", fallos = 0, consejos = 0, ultimo = "", trato = 0, fin = {}}
-	if E.get("dia", 0): E.dif = "normal" # el diario es igual para todo el mundo
+	E.merge({dia = 0, his = -1, duelo = {}, nadie = false}) # lo que no tenían las partidas viejas
+	if E.dia: E.dif = "normal" # el diario es igual para todo el mundo
 	Datos.pon_tema(E.tema, semilla)
 	C = Caso.crea(semilla)
 	guarda()
@@ -170,11 +185,16 @@ func rasgos(x: Dictionary) -> String:
 	return "%s, pie %s y huele a %s" % [("zurda" if x.zurdo else "diestra") if x.mujer else ("zurdo" if x.zurdo else "diestro"), Datos.base.pies[x.pie], Datos.base.olores[x.olor]]
 
 # ---------- acusación y carrera ----------
-func acusa(quien: int, h: int, a: int, motivo: String, p: Dictionary) -> void:
-	var T := C.hora
-	var f := {quien = quien, ok = quien == C.culpable, h = h == T, a = a == C.arma, m = motivo == C.gente[C.culpable].motivo}
-	f.p = f.ok and not p.is_empty() and p.s == T and C.contradice(quien, T, p)
+## Cierra el caso con lo demostrado en la confrontación (E.duelo)
+func resuelve() -> void:
+	var r: Dictionary = E.duelo.r
+	var f := {quien = E.duelo.quien, ok = E.duelo.quien == C.culpable}
+	for k in r: f[k] = r[k] # h hora, a arma, m motivo, p prueba, e rastro de Nadie (no puntúa)
+	f.todo = f.ok and r.values().all(func(v): return v)
 	f.n = maxi(0, (40 if f.ok else 0) + (10 if f.h else 0) + (15 if f.a else 0) + (15 if f.m else 0) + (20 if f.p else 0) - 5 * E.consejos - (10 if E.trato == 1 else 0))
+	if E.his >= 0:
+		historia.res.append({n = f.n, ok = f.ok})
+		guarda_historia()
 	E.fin = f
 	var antes := rango()
 	f.xp = roundi(f.n * DIFICULTAD[E.dif].x)
@@ -198,7 +218,7 @@ func acusa(quien: int, h: int, a: int, motivo: String, p: Dictionary) -> void:
 
 ## De cada día se guarda la mejor nota
 func apunta_dia() -> void:
-	var k: int = E.get("dia", 0)
+	var k: int = E.dia
 	if k == 0: return
 	var a: Dictionary = dias.get(k, {n = 0, ok = false})
 	dias[k] = {n = maxi(E.fin.n, a.n), ok = E.fin.ok or a.ok}
@@ -206,7 +226,8 @@ func apunta_dia() -> void:
 
 ## El caso, dicho con palabras
 func nombre_caso() -> String:
-	if E.get("dia", 0): return "caso diario del " + Diario.fecha(E.dia)
+	if E.his >= 0: return "capítulo %d" % (E.his + 1)
+	if E.dia: return "caso diario del " + Diario.fecha(E.dia)
 	return "caso %d%s" % [C.semilla, "" if Datos.clave == "" else " de " + Datos.nombre_tema(Datos.clave)]
 
 func rango() -> String:
@@ -230,6 +251,9 @@ func _logro(n: String, f: Dictionary) -> bool:
 		"Salto de universo": return f.ok and E.tema == "multi"
 		"Vida social": return conocidos() >= 50
 		"Veterano": return carrera.casos >= 20
+		"Contra las cuerdas": return f.todo
+		"Fue Nadie": return f.ok and E.his == 4
+		"Expediente completo": return f.ok and E.his == 4 and historia.res.slice(0, 4).all(func(r): return r.ok)
 	return false
 
 # ---------- álbum ----------

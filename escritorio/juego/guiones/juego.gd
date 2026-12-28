@@ -1,7 +1,7 @@
 extends Control
 ## El juego: título, bucle, controles, conversaciones y reconstrucción final.
 
-enum {TITULO, JUEGO, FINAL}
+enum {TITULO, JUEGO, FINAL, DUELO}
 
 var mundo := Mundo.new()
 var modo := TITULO
@@ -21,6 +21,8 @@ var meta := {}        ## adónde camina: x, f
 var dir := 1
 var anda := false
 var cerca := {}
+var nadie := {}         ## sombra que huye en el modo historia: x, v
+var tiembla := 0.0
 var opciones := false  ## el menú de entrada enseña temática y dificultad
 var gato := {x = 700.0, v = 0.0}
 
@@ -148,7 +150,14 @@ func _monta_dialogo() -> void:
 	p.texto.custom_minimum_size.y = 80
 	p.ops = Estilo.fila([])
 	p.ops.custom_minimum_size.y = 44
-	h.add_child(Estilo.columna([p.quien, p.texto, p.ops], 6))
+	p.ag = ProgressBar.new()
+	p.ag.show_percentage = false
+	p.ag.max_value = 1
+	p.ag.step = 0
+	p.ag.custom_minimum_size.y = 8
+	p.ag.add_theme_stylebox_override("background", Estilo.caja(Estilo.BOTON, Vector4()))
+	p.ag.add_theme_stylebox_override("fill", Estilo.caja(Estilo.ROJO, Vector4()))
+	h.add_child(Estilo.columna([p.quien, p.ag, p.texto, p.ops], 6))
 	p.dlg.add_child(h)
 	add_child(p.dlg)
 	p.dlg.hide()
@@ -253,6 +262,7 @@ func _menu() -> Array:
 	p.nota_diario = d.get_child(0)
 	p.nota_diario.add_to_group("falta")
 	l.append(d)
+	l.append(Estilo.entrada("Modo historia", Historia.estado(), abre_historia))
 	l.append(Estilo.entrada("Temática y dificultad", "", func(): _pon_opciones(true)))
 	p.menu = l
 	var pie := Estilo.fila([Estilo.enlace("Calendario", func(): _abre(hoja.diario)),
@@ -340,9 +350,55 @@ func _reloj_diario(ya := false) -> void:
 	_pinta_diario()
 	if hoja.visible and hoja.mes: hoja.diario()
 
+# ---------- modo historia ----------
+func abre_historia() -> void:
+	if Partida.historia.is_empty():
+		await _un_momento()
+		Partida.historia = Historia.plan(randi_range(1, 99999))
+		Partida.guarda_historia()
+	_abre(hoja.historia)
+
+func juega_historia() -> void:
+	var H: Dictionary = Partida.historia
+	empieza(H.sem[H.cap], Partida.capitulo_pendiente(), 0, H.cap)
+
+func pasa_capitulo() -> void:
+	Partida.historia.cap += 1
+	Partida.guarda_historia()
+	juega_historia()
+
+func repite_capitulo() -> void:
+	await _un_momento()
+	Historia.otro(Partida.historia)
+	Partida.guarda_historia()
+	juega_historia()
+
+func nueva_historia() -> void:
+	await _un_momento()
+	Partida.historia = Historia.plan(randi_range(1, 99999))
+	Partida.guarda_historia()
+	juega_historia()
+
+## Buscar casos puede tardar un poco: se avisa y se espera a que el aviso esté en pantalla
+func _un_momento() -> void:
+	informe.hide()
+	_abre(hoja.un_momento)
+	for i in 5: await get_tree().process_frame
+
+func _voz_de_nadie() -> void:
+	var E: Dictionary = Partida.E
+	E.nadie = true
+	meta = {}
+	nadie = {x = E.x + (-150 if E.x > Mundo.LARGO / 2.0 else 150), v = 0}
+	Sonido.toca("mal")
+	var t := Historia.frase("voz")
+	Partida.apunta_extra("Nadie", t)
+	_dice({}, t, [], {titulo = "Nadie"})
+
 # ---------- partida ----------
-func empieza(semilla: int, antes := {}, dia := 0) -> void:
-	Partida.empieza(semilla, antes, dia)
+func empieza(semilla: int, antes := {}, dia := 0, his := -1) -> void:
+	Partida.empieza(semilla, antes, dia, his)
+	nadie = {}
 	mundo.nueva_calle(semilla)
 	modo = JUEGO
 	titulo.hide()
@@ -357,7 +413,8 @@ func empieza(semilla: int, antes := {}, dia := 0) -> void:
 	mundo.cam = clampf(Partida.E.x - 240, 0, Mundo.LARGO - 480)
 	Sonido.lluvia(.035 if Partida.E.lugar in range(6) else .11)
 	_pinta_hud()
-	if antes.is_empty():
+	if not Partida.E.duelo.is_empty(): duelo()
+	elif antes.is_empty():
 		Partida.conoce(Partida.C.victima)
 		_abre(hoja.parte)
 	elif Partida.sin_tiempo(): _tarde()
@@ -392,7 +449,7 @@ func _pide_consejo() -> void:
 	if modo == JUEGO and dlg.is_empty() and Partida.E.dif != "experto": _abre(hoja.consejo)
 
 func _tarde() -> bool:
-	if Partida.E.is_empty() or not Partida.sin_tiempo() or not Partida.E.fin.is_empty(): return false
+	if Partida.E.is_empty() or not Partida.sin_tiempo() or not Partida.E.fin.is_empty() or not Partida.E.duelo.is_empty(): return false
 	_dice({}, "Son las %s. El tren silba en la estación y la gente empieza a recoger. Tienes que acusar a alguien ahora." % Partida.hora_fin(), [["Acusar", func():
 		_calla(false)
 		_abre(hoja.acusa)]])
@@ -426,6 +483,11 @@ func _dice(x: Dictionary, texto: String, ops := [], o := {}) -> void:
 	p.quien.text = "%s, %s" % [x.nombre, x.oficio] if x else o.get("titulo", "")
 	p.quien.visible = p.quien.text != ""
 	p.texto.text = texto
+	var largo: bool = o.get("largo", false)
+	dlg.largo = largo
+	p.texto.custom_minimum_size.y = 26 if largo else 80
+	p.ag.visible = o.has("ag")
+	if o.has("ag"): create_tween().tween_property(p.ag, "value", float(o.ag), .5)
 	p.texto.visible_characters = 0
 	Estilo.vacia(p.ops)
 	p.dlg.show()
@@ -449,7 +511,10 @@ func _salta() -> bool:
 
 func _pon_ops() -> void:
 	dlg.puestas = true
-	for o in dlg.ops: p.ops.add_child(Estilo.boton(o[0], o[1], o.size() > 2))
+	for o in dlg.ops:
+		var b := Estilo.boton(o[0], o[1], o.size() > 2)
+		if dlg.largo: Estilo.renglon(b, p.ops.size.x)
+		p.ops.add_child(b)
 
 func habla(x: Dictionary, texto := "") -> void:
 	var C: Caso = Partida.C
@@ -527,7 +592,12 @@ func registra(k: int) -> void:
 				E.x = float(Mundo.PUES[j])
 				registra(j)])
 			break
-	_dice({}, " ".join(ps.map(func(q): return q.texto)) if ps else nada, ops, {titulo = Datos.sitios[l].rincones[k] + (" (ya registrado)" if ya else "")})
+	var tarjeta := ""
+	if E.his >= 0 and l == Partida.C.lugar and k == 0 and not ya:
+		var t := Historia.frase("tarj")
+		Partida.apunta_extra("Una tarjeta de Nadie", "«%s»" % t)
+		tarjeta = "\nDebajo hay una tarjeta: «%s»" % t
+	_dice({}, " ".join(ps.map(func(q): return q.texto)) + tarjeta if ps else nada, ops, {titulo = Datos.sitios[l].rincones[k] + (" (ya registrado)" if ya else "")})
 
 # ---------- sucesos de la noche: tres por caso, y nunca mienten ----------
 func suceso(cual := "") -> void:
@@ -584,6 +654,49 @@ func _suceso_trato(q: Azar) -> void:
 			Partida.guarda()
 			_dice(x, "Tú verás. Que conste que lo he intentado por las buenas."), true]], {nervio = true})
 
+# ---------- confrontación ----------
+func acusa(quien: int) -> void:
+	Partida.E.duelo = {quien = quien, r = {}}
+	Partida.guarda()
+	velo.hide()
+	hoja.hide()
+	duelo()
+
+## Siguiente pregunta de la persona acusada. Cada respuesta se guarda al momento: no se puede repetir.
+func duelo() -> void:
+	modo = DUELO
+	for c in [hud, eti, velo, hoja, ajustes]: c.hide()
+	var l := Duelo.pasos()
+	var D: Dictionary = Partida.E.duelo
+	var x: Dictionary = Partida.C.gente[D.quien]
+	var queda := func() -> float: return 1 - Duelo.golpes() / float(l.size())
+	for z in l:
+		if D.r.has(z.k): continue
+		var responde := func(ok: bool, t: String) -> void:
+			D.r[z.k] = ok
+			Partida.guarda()
+			Sonido.toca("golpe" if ok else "mal")
+			if ok:
+				mundo.trueno = 1
+				tiembla = 1
+			_dice(x, t, [["Seguir", duelo]], {nervio = Duelo.golpes() > 1, ag = queda.call()})
+		var ops := []
+		for o in z.ops: ops.append([o.t, responde.bind(o.ok, o.r)])
+		ops.append(["No lo sé", responde.bind(false, "Ya me parecía.")])
+		ops.append(["Mirar la libreta", func(): _abre(hoja.libreta)])
+		_dice(x, z.p, ops, {nervio = Duelo.golpes() > 1, ag = queda.call(), largo = z.get("largo", false)})
+		return
+	var d := Duelo.desenlace(l.size())
+	Sonido.toca("golpe" if d.golpe else "mal")
+	if d.golpe:
+		mundo.trueno = 1
+		tiembla = 2
+	var o := {nervio = d.x == x, titulo = "Una voz entre la gente"}
+	if d.x == x: o.ag = 0.0
+	_dice(d.x, d.texto, [["Seguir", func():
+		Partida.resuelve()
+		reconstruye()]], o)
+
 # ---------- reconstrucción e informe ----------
 func reconstruye() -> void:
 	var C: Caso = Partida.C
@@ -594,8 +707,9 @@ func reconstruye() -> void:
 	var ar: String = Datos.sitios[C.arma].arma
 	var f: Dictionary = Partida.E.fin
 	var estan := func(i: int, s: int) -> Array: return C.gente.filter(func(y): return y.ruta[s] == i)
-	var P := [{calle = true, g = C.gente, t = "Todo %s está en la plaza%s. Señalas a %s. %s" % [C.pueblo, ", bajo la lluvia" if Datos.ambiente("clima") == "lluvia" else "", C.gente[f.quien].nombre,
-		"%s baja la cabeza. Esto es lo que pasó." % x.corto if f.ok else "Nadie dice nada. Al fondo, %s respira %s. Porque esto es lo que pasó de verdad." % [x.corto, "tranquila" if x.mujer else "tranquilo"]]}]
+	var E: Dictionary = Partida.E
+	var P := [{calle = true, g = C.gente, t = "Todo %s escucha en silencio%s. Esto es lo que pasó." % [C.pueblo, ", bajo la lluvia" if Datos.ambiente("clima") == "lluvia" else ""] if f.ok
+		else "El tren se lleva a %s. Al fondo de la plaza, %s respira con alivio. Porque esto es lo que pasó de verdad." % [C.gente[f.quien].corto, x.corto]}]
 	if T > 1: P.append({l = v.ruta[0], g = estan.call(v.ruta[0], 0) + [v], t = "A las 20:00, %s estaba %s, como cualquier otra noche." % [v.corto, Caso.en(v.ruta[0])]})
 	var otros: Array = estan.call(C.arma, T - 1).filter(func(y): return y.i != x.i)
 	P.append({l = C.arma, g = [x] + otros, t = "A las %s, %s pasó por %s%s. Al salir, %s ya no estaba en su sitio." % [H[T - 1], x.corto, Datos.sitios[C.arma].n,
@@ -605,6 +719,13 @@ func reconstruye() -> void:
 	P.append({l = C.escondite, g = [x], t = "A las %s, %s escondió %s %s y se fue a casa con una mentira preparada: que había estado %s." % [H[T + 1], x.corto, ar, Caso.en(C.escondite), Caso.en(x.dice[T])]})
 	for y in C.gente:
 		if y.has("miente"): P.append({l = y.ruta[y.miente], g = [y], t = "%s también mintió, pero por otra cosa. A las %s estaba %s. Te lo dijo, o te lo habría dicho: «%s»." % [y.corto, H[y.miente], Caso.en(y.ruta[y.miente]), y.secreto]})
+	if E.his >= 0:
+		P.append({calle = true, nadie = E.his < 4, g = C.gente if E.his < 4 else [x], t = Historia.frase("fin") if f.ok
+			else "Se llevan a quien no era. Al fondo, alguien con sombrero saluda y se marcha sin prisa. Esta vez no ha dejado ningún rastro." if E.his < 4
+			else "En el andén, %s se ajusta el sombrero, sube al tren y te saluda desde la ventanilla. Nadie ha ganado." % x.corto})
+		if E.his < 4 and f.ok:
+			var z := Historia.rastro(E.his, Partida.historia.ras)
+			P.append({calle = true, g = [], t = "Nadie se escapa, pero deja algo atrás. %s: %s. Lo guardas en tu Expediente." % [z[0], z[1].left(1).to_lower() + z[1].substr(1)]})
 	rep = {P = P, i = -1, t = 0.0}
 	modo = FINAL
 	mundo.oscuro = 0
@@ -632,19 +753,20 @@ func _informe() -> void:
 	var x: Dictionary = C.gente[C.culpable]
 	Estilo.vacia(informe)
 	var g := Estilo.rejilla(2, [], 8)
-	for l in [["Culpable: " + x.nombre, f.ok], ["Hora: " + Datos.base.horas[C.hora], f.h], ["Arma: " + Datos.sitios[C.arma].arma, f.a], ["Motivo: " + Datos.motivos()[x.motivo].n.to_lower(), f.m], ["Prueba contra su coartada", f.p]]:
+	for l in [["Culpable: " + x.nombre, f.ok], ["Hora: " + Datos.base.horas[C.hora], f.h], ["Arma: " + Datos.sitios[C.arma].arma, f.a], ["Motivo: " + Datos.motivos()[x.motivo].n.to_lower(), f.m], ["Prueba contra su coartada", f.p]] + ([["El rastro de Nadie", f.e]] if f.has("e") else []):
 		g.add_child(Estilo.texto(Estilo.esc(l[0])))
 		var r := Label.new()
 		r.text = "Acertaste" if l[1] else "Fallaste"
 		r.add_theme_color_override("font_color", Estilo.VERDE if l[1] else Estilo.ROJO)
 		g.add_child(r)
 	var t := "Cerraste el %s%s%s%s%s." % [Partida.nombre_caso(), "" if E.dif == "tranquilo" else " a las " + Partida.reloj(),
-		", con %d %s sin fundamento" % [E.fallos, "acusaciones" if E.fallos > 1 else "acusación"] if E.fallos else ", sin acusar a nadie en falso",
+		", con %d %s sin fundamento" % [E.fallos, "acusaciones" if E.fallos > 1 else "acusación"] if E.fallos else ", sin acusar a nadie en falso" if f.ok else "",
 		". Pediste %d %s (%d puntos)" % [E.consejos, "consejos" if E.consejos > 1 else "consejo", E.consejos * -5] if E.consejos else "", ". El trato te costó 10 puntos" if E.trato == 1 else ""]
 	var c := "[b]+%d para tu carrera.[/b] %s%s" % [f.xp, "¡Asciendes a %s!" % f.sube.to_lower() if f.sube else "Rango: %s." % Partida.rango().to_lower(), " Logros nuevos: %s." % ", ".join(f.logros) if f.logros else ""]
 	var cuenta := []
 	var otros := [Estilo.boton("Otro caso", func(): empieza(randi_range(1, 99999)), true)]
-	if E.get("dia", 0):
+	if E.his >= 0: otros = hoja.botones_historia()
+	if E.dia:
 		cuenta = [hoja.cuenta_atras("Siguiente caso diario en")]
 		otros.append(Estilo.boton("Días anteriores", func(): _abre(hoja.diario)))
 	informe.add_child(Estilo.columna([Estilo.titulo("Leyenda del cuerpo" if f.n >= 95 else "Inspección de primera" if f.n >= 80 else "Buen olfato" if f.n >= 55 else "Por los pelos" if f.ok else "El tren se lleva a quien no debía", 46),
@@ -695,11 +817,13 @@ func _process(dt: float) -> void:
 			p.texto.visible_characters = int(dlg.n)
 			if int(dlg.n) / 4 != a / 4: Sonido.toca("voz%d" % ((72 if dlg.x.mujer else 60) + dlg.x.i % 4 if dlg.x else 65))
 			if dlg.n >= dlg.texto.length(): _salta()
+	if modo != DUELO: m.zoom = 0
 	match modo:
 		TITULO:
 			m.calle = true
 			m.cam = (sin(m.t * .05 - 1.2) * .5 + .5) * (Mundo.LARGO - 480)
 		FINAL: _paso_final(dt)
+		DUELO: _paso_duelo(dt)
 		JUEGO: _paso_juego(dt)
 	m.pinta()
 	_pon_pantalla()
@@ -710,6 +834,9 @@ func _pon_pantalla() -> void:
 	pantalla.size = Vector2(16, 9) * s
 	pantalla.position = ((size - pantalla.size) / 2).floor()
 	pantalla.material.set_shader_parameter("tam", Vector2(mundo.size))
+	var w := mundo.size.x - mundo.zoom * 36
+	var h := w * mundo.size.y / mundo.size.x
+	pantalla.material.set_shader_parameter("recorte", Vector4(maxf(0, 250 - w * .52), maxf(0, 262 - h), w, h) if mundo.zoom > 0 else Vector4(0, 0, w, h))
 	ajustes.position = Vector2(size.x - ajustes.size.x - 16, 76)
 	p.objetivo.visible = dlg.is_empty()
 	if p.dlg.visible: _coloca_dialogo()
@@ -721,6 +848,24 @@ func _pon_pantalla() -> void:
 		var x := clampf((cerca.x - mundo.ox()) * z, 70, pantalla.size.x - 70)
 		eti.position = (pantalla.position + Vector2(x - eti.size.x / 2, (cerca.y - mundo.oy()) * z - eti.size.y)).floor()
 
+## La plaza: la gente mira y la cámara se acerca con cada respuesta acertada
+func _paso_duelo(dt: float) -> void:
+	var m := mundo
+	var x: Dictionary = Partida.C.gente[Partida.E.duelo.quien]
+	var n := Duelo.golpes()
+	m.calle = true
+	m.cam = Mundo.cx(4) - 240
+	m.zoom += (mini(4, n) - m.zoom) * minf(1, dt * 3)
+	m.luz_de = [262, Mundo.SUE - 16]
+	tiembla = maxf(0, tiembla - dt)
+	var i := 0
+	for y in Partida.C.gente:
+		if y.i == x.i: continue
+		m.figuras.append({x = y, px = 88 + i * 34 if i < 3 else 352 + (i - 3) * 36, py = Mundo.SUE + 5 + (i % 2) * 3, dir = 1 if i < 3 else -1})
+		i += 1
+	m.figuras.append({x = Mundo.DETECTIVE, px = 226, py = Mundo.SUE + 12, dir = 1})
+	m.figuras.append({x = x, px = 270 + n * 3 + (roundi(sin(m.t * 46)) if tiembla > 0 or n > 2 else 0), py = Mundo.SUE + 10, dir = -1})
+
 func _paso_final(dt: float) -> void:
 	var m := mundo
 	rep.t += dt
@@ -728,6 +873,7 @@ func _paso_final(dt: float) -> void:
 	if e.has("calle"):
 		m.calle = true
 		m.cam = Mundo.cx(4) - 240
+		if e.get("nadie", false) and rep.t < 5: m.figuras.append({x = Mundo.DETECTIVE, px = 300 + rep.t * 62, py = Mundo.SUE + 2, anda = true, dir = 1, sil = true})
 		for i in e.g.size(): m.figuras.append({x = e.g[i], px = 150 + i * 36 + (28 if i > 2 else 0), py = Mundo.SUE + 6 + (i % 2) * 3, dir = -1 if i > 2 else 1})
 		m.figuras.append({x = Mundo.DETECTIVE, px = 250, py = Mundo.SUE + 12, dir = 1})
 		return
@@ -761,6 +907,7 @@ func _paso_juego(dt: float) -> void:
 				meta = {}
 				if f: f.call()
 			else: v = signi(int(signf(d)))
+	if _libre() and E.his >= 0 and not E.nadie and L < 0 and E.acc >= 7 and not Partida.sin_tiempo(): _voz_de_nadie()
 	if _libre() and E.sucesos < 3 and E.acc >= [5, 13, 21][E.sucesos] and not Partida.sin_tiempo(): suceso()
 	m.oscuro = maxf(0, m.oscuro - dt)
 	if L == E.lugar:
@@ -789,7 +936,13 @@ func _paso_juego(dt: float) -> void:
 			gato.x = clampf(gato.x, 40, Mundo.LARGO - 40)
 		m.gato = gato
 		m.luz_de = [E.x - m.cam + dir * 14, Mundo.SUE - 14]
-		m.figuras = [{x = Mundo.DETECTIVE, px = E.x - m.cam, py = Mundo.SUE + 8, anda = anda, dir = dir}]
+		if not nadie.is_empty():
+			var lejos: float = absf(nadie.x - E.x)
+			if lejos < 120 and nadie.v == 0 and dlg.is_empty(): nadie.v = 1 if nadie.x > E.x else -1
+			nadie.x += nadie.v * 165 * dt
+			if lejos > 330 or nadie.x < -20 or nadie.x > Mundo.LARGO + 20: nadie = {}
+			else: m.figuras.append({x = Mundo.DETECTIVE, px = nadie.x - m.cam, py = Mundo.SUE + 3, anda = nadie.v != 0, dir = nadie.v if nadie.v else -1 if nadie.x > E.x else 1, sil = true})
+		m.figuras.append({x = Mundo.DETECTIVE, px = E.x - m.cam, py = Mundo.SUE + 8, anda = anda, dir = dir})
 		m.foco = Vector2(E.x - m.cam + dir * 16, Mundo.SUE - 14)
 	else:
 		m.calle = false

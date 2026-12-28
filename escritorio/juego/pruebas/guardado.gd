@@ -34,7 +34,8 @@ func _ready() -> void:
 	j.juega_dia(20270105)
 	var sigue: bool = Partida.E.min == 10
 	j.juega_dia(20270104)
-	Partida.acusa(0, 0, 0, "", {})
+	Partida.E.duelo = {quien = 0, r = {h = false, a = false, m = false, p = false}}
+	Partida.resuelve()
 	otra = load("res://guiones/partida.gd").new()
 	print("diario ", "BIEN" if sigue and tema_bien and seguir == "¿Quién mató a %s?" % victima and nota.begins_with("A medias. Siguiente en 11:00:00") and otra.dias.has(20270104) and Partida.E.min == 0 else "MAL", " ", nota, " ", seguir)
 	otra.free()

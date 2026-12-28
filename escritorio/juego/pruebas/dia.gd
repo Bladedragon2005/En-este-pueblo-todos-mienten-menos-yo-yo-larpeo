@@ -97,7 +97,8 @@ func _ready() -> void:
 	igual(Partida.E.semilla, 20270105, "los días futuros no se juegan")
 	# informe final
 	j.cierra()
-	Partida.acusa(Partida.C.culpable, Partida.C.hora, Partida.C.arma, "", {})
+	Partida.E.duelo = {quien = Partida.C.culpable, r = {h = true, a = true, m = false, p = false}}
+	Partida.resuelve()
 	j.modo = 2
 	j.rep = {P = [{calle = true, g = []}], i = 0, t = 0.0}
 	j.hud.hide()

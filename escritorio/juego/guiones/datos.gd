@@ -8,6 +8,8 @@ const TEMAS := ["", "anime", "cine", "marvel", "multi"]
 
 var base: Dictionary
 var temas := {}          ## clave -> {nombre, personajes, vinculos, cruces, sitios, …}
+var historia: Dictionary   ## textos del modo historia y confesiones
+var semilla_tema := 0
 var clave := ""          ## temática activa ("" = clásico)
 var aspecto := ""        ## de qué temática son los dibujos (el multiverso los toma prestados)
 var tema: Dictionary = {}
@@ -15,6 +17,7 @@ var sitios: Array = []
 
 func _init() -> void:
 	base = _json("res://datos/base.json")
+	historia = _json("res://datos/historia.json")
 	for k in ["anime", "cine", "marvel"]:
 		var t := _json("res://datos/temas/%s.json" % k)
 		for p in t.personajes:
@@ -35,6 +38,7 @@ func _json(ruta: String) -> Dictionary:
 
 func pon_tema(k: String, semilla := 0) -> void:
 	clave = k
+	semilla_tema = semilla
 	tema = temas.get(k, {})
 	aspecto = k if k != "multi" else ["anime", "cine", "marvel"][semilla % 3]
 	sitios = []

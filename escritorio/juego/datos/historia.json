@@ -1,0 +1,54 @@
+{
+ "capitulos": [
+  {
+   "t": "La primera mentira",
+   "tema": "",
+   "intro": "Un telegrama sin firma te ha traído a {p}: «Habrá un crimen. Venga». Has llegado tarde por una noche.",
+   "tarj": "Le esperaba. Empiece por lo fácil.",
+   "voz": "Una niña te da un recado y sale corriendo: «De parte de Nadie, que va usted muy bien».",
+   "fin": "«No se me ocurrió solo», dice {x}. «Me escribieron la hora, el escondite y hasta la mentira.» ¿Quién? «Nadie.» Crees que se burla de ti, hasta que alguien con sombrero echa a correr al fondo de la plaza."
+  },
+  {
+   "t": "Nadie es un nombre",
+   "tema": "anime",
+   "intro": "Otro telegrama, otro pueblo. Este sí viene firmado, y la firma lo cambia todo: «Nadie». No era una burla. Era un nombre.",
+   "tarj": "Ya sabe cómo me llamo. No le servirá de mucho: pregunte quién ha sido y todos dirán la verdad.",
+   "voz": "Alguien te observa desde el otro lado de la calle. Cuando cruzas, solo queda su voz: «No soy yo quien los mata. Yo solo les escribo la coartada».",
+   "fin": "«Nadie me dijo que saldría bien», murmura {x}. Esta vez lo entiendes a la primera. Corres hacia el andén, pero el sombrero ya se pierde entre la gente."
+  },
+  {
+   "t": "La función",
+   "tema": "cine",
+   "intro": "En {p} hay un asiento reservado a tu nombre. Sobre la butaca, un programa: «Crimen en un acto. Texto de Nadie. Reparto: el pueblo entero».",
+   "tarj": "Mire qué bien actúan. Cada cual se cree que la idea fue suya.",
+   "voz": "Suena un teléfono en la calle y contestas. «¿Le gusta mi obra? La gente ya traía el odio de casa. Yo solo reparto los papeles.»",
+   "fin": "{x} te enseña un cuaderno con todas sus frases escritas de antemano. Hasta la confesión. Al levantar la vista, hay alguien aplaudiendo despacio en la última fila. Luego se apaga la luz."
+  },
+  {
+   "t": "La trampa",
+   "tema": "marvel",
+   "intro": "Esta vez el telegrama lo has mandado tú, con la firma de Nadie, para que saliera de su escondite. Ha venido. Y {v} lo ha pagado.",
+   "tarj": "Bonita trampa. La muerte de {v} es la respuesta a su carta.",
+   "voz": "Una voz a tu espalda: «Me gusta usted. Los demás mienten para salvarse. Usted miente para atraparme». Te giras y no hay nadie. O sí.",
+   "fin": "{x} se ríe. «¿Una trampa? Nadie la vio venir.» En el suelo de la plaza hay un billete de tren y un trozo de carta. Nadie tiene prisa: el último crimen lo hará con sus propias manos."
+  },
+  {
+   "t": "Nadie",
+   "tema": "multi",
+   "intro": "Final del trayecto. En {p} no te espera ningún telegrama, porque esta vez Nadie no ha escrito el crimen para otra persona: lo ha cometido. Duerme aquí con otro nombre y es una de las seis personas de siempre. Compara sus rasgos con tu Expediente.",
+   "tarj": "Se acabaron las cartas. Si me mira a los ojos, ¿sabrá quién soy?",
+   "voz": "Encuentras tu propio telegrama clavado en una puerta. Debajo pone: «Hoy hemos hablado. Me ha parecido usted muy amable».",
+   "fin": "«¿Por qué?», preguntas. {x} sonríe por primera vez en toda la noche. «Porque todo el mundo miente. Yo solo les escribía el guion.» El tren sale a su hora. Cuando te pregunten quién lo hizo, podrás decir la verdad: fue Nadie."
+  }
+ ],
+ "confesiones": {
+  "deuda": "Iba a quitármelo todo por una deuda. Todo.",
+  "herencia": "Me borró del testamento como quien tacha la lista de la compra.",
+  "chantaje": "No iba a parar nunca. Siempre quería algo más por callar.",
+  "celos": "No pude con los celos. Me comían por dentro cada noche.",
+  "venganza": "Me destrozó la vida y ni siquiera se acordaba.",
+  "puesto": "Me iba a quitar mi sitio. Era lo único que tenía.",
+  "obra": "Era mío. Me lo robó y encima presumía de ello.",
+  "tierras": "Quería echarme del único sitio que sentía mío."
+ }
+}

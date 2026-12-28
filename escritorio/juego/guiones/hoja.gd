@@ -2,7 +2,9 @@ class_name Hoja
 extends PanelContainer
 ## La hoja de papel donde se abre todo: el caso, la libreta, el álbum, la carrera y la acusación.
 
-const PESTANAS := {pistas = "Pistas", horas = "Horario", gente = "Sospechosos", corcho = "Corcho", notas = "Notas", mapa = "Mapa"}
+const PESTANAS := {pistas = "Pistas", horas = "Horario", gente = "Sospechosos", corcho = "Corcho", notas = "Notas", mapa = "Mapa", nadie = "Expediente"}
+const MEDIA := 860
+const ANCHA := 1180
 
 var juego: Node
 var caben: VBoxContainer
@@ -32,7 +34,7 @@ func _init(j: Node) -> void:
 	rueda.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	c.add_child(rueda)
 
-func abre(cab: Array, hijos: Array, ancha := false, f := false) -> void:
+func abre(cab: Array, hijos: Array, ancho_ := 700, f := false) -> void:
 	fija = f
 	mes = 0
 	Estilo.vacia(cabeza)
@@ -49,7 +51,7 @@ func abre(cab: Array, hijos: Array, ancha := false, f := false) -> void:
 	margen.add_child(caben)
 	rueda.add_child(margen)
 	rueda.scroll_vertical = 0
-	ancho = 1180 if ancha else 700
+	ancho = ancho_
 	for z in cab:
 		if z is Label: z.custom_minimum_size.x = ancho - 110
 	contenido = margen
@@ -85,7 +87,10 @@ func parte() -> void:
 		var r := []
 		for i in l.size(): r.append("  %d. %s" % [i + 1, l[i]])
 		return "\n".join(r)
-	abre([Estilo.titulo("%s, %s" % [C.pueblo, Partida.nombre_caso()])], [
+	var his: int = E.his
+	var antes := []
+	if his >= 0: antes = [_t(Estilo.gris("Capítulo %d de %d" % [his + 1, Historia.caps().size()]), 19), _t(Estilo.esc(Historia.frase("intro")))]
+	abre([Estilo.titulo(Historia.caps()[his].t if his >= 0 else "%s, %s" % [C.pueblo, Partida.nombre_caso()])], antes + [
 		_t("Esta mañana ha aparecido el cuerpo de [b]%s[/b], %s, %s. Anoche, entre las 20:00 y la medianoche, alguien le quitó la vida." % [Estilo.esc(v.nombre), v.oficio, Caso.en(C.lugar)]),
 		_t("Seis vecinos pudieron hacerlo. %s%s" % ["Esta noche no hay prisa: tómate el tiempo que quieras." if E.dif == "tranquilo" else "A las %s de la mañana sale el primer tren y ya no podrás retener a nadie." % Partida.hora_fin(),
 			" En experto la libreta no cruza los datos por ti y no hay consejos." if E.dif == "experto" else ""]),
@@ -93,8 +98,8 @@ func parte() -> void:
 		_t(li.call(["Las pruebas físicas nunca mienten.", "La gente miente sobre dónde estuvo, pero nunca sobre a quién vio.", "Solo una persona es culpable. Las demás que mienten esconden otra cosa."])),
 		Estilo.titulo("Cómo se resuelve", 27),
 		_t("Averigua la hora del crimen, pregunta a todos dónde estaban y descarta a quien alguien viera en otro sitio a esa hora."),
-		_t(Estilo.gris("Camina con las flechas o haciendo clic. Con E o clic entras, registras y hablas; con Mayúsculas corres. L abre la libreta, M el mapa (viajas al momento) y C pide un consejo. Un clic adelanta el texto. Registrar o preguntar cuesta 10 minutos; caminar y pensar, nada.")),
-		_cierra("Bajar del tren" if E.acc == 0 else "Seguir")])
+		] + ([] if his > 0 else [_t(Estilo.gris("Camina con las flechas o haciendo clic. Con E o clic entras, registras y hablas; con Mayúsculas corres. L abre la libreta, M el mapa (viajas al momento) y C pide un consejo. Un clic adelanta el texto. Registrar o preguntar cuesta 10 minutos; caminar y pensar, nada."))]) + [
+		_cierra("Bajar del tren" if E.acc == 0 else "Seguir")], MEDIA)
 
 func consejo() -> void:
 	var E: Dictionary = Partida.E
@@ -112,9 +117,11 @@ func consejo() -> void:
 # ---------- libreta ----------
 func libreta(p := "") -> void:
 	if p != "": pestana = p
+	var pes: Array = PESTANAS.keys().filter(func(k): return Partida.E.his >= 0 if k == "nadie" else k != "mapa" or juego.modo == juego.JUEGO)
+	if not pes.has(pestana): pestana = "pistas"
 	var cab := []
-	for k in PESTANAS: cab.append(Estilo.opcion(PESTANAS[k], k == pestana, func(): libreta(k), true))
-	abre(cab, call("_" + pestana), true)
+	for k in pes: cab.append(Estilo.opcion(PESTANAS[k], k == pestana, func(): libreta(k), true))
+	abre(cab, call("_" + pestana), ANCHA)
 
 func _repite() -> void:
 	var y := rueda.scroll_vertical
@@ -258,48 +265,78 @@ func _que_lo_demuestra(x: Dictionary, s: int) -> void:
 
 # ---------- acusación ----------
 func acusa() -> void:
-	var C: Caso = Partida.C
-	var campos := {}
-	var caja: Array = [_t("Solo tienes una oportunidad. Puedes dejar en blanco lo que no sepas, menos el nombre.")]
-	var elige := func(id: String, texto: String, l: Array) -> OptionButton:
-		var o := OptionButton.new()
-		o.focus_mode = FOCUS_NONE
-		o.custom_minimum_size.y = 44
-		o.fit_to_longest_item = false
-		o.clip_text = true
-		o.size_flags_horizontal = SIZE_EXPAND_FILL
-		o.add_item("Elige", 0)
-		for i in l.size(): o.add_item(l[i], i + 1)
-		campos[id] = o
-		caja.append(Estilo.columna([_t(texto), o], 2))
-		return o
-	elige.call("quien", "¿Quién lo hizo?", C.gente.map(func(x): return x.nombre))
-	var hora: OptionButton = elige.call("hora", "¿A qué hora?", Datos.base.horas)
-	elige.call("arma", "¿Con qué?", Datos.sitios.map(func(s): return Caso.may(s.arma)))
-	var motivos: Array = Datos.motivos().keys()
-	elige.call("motivo", "¿Por qué?", motivos.map(func(k): return Datos.motivos()[k].n))
-	var pr := Partida.pruebas_hora(-1)
-	var prueba: OptionButton = elige.call("prueba", "¿Qué desmonta su coartada?", [])
-	var filtra := func(_i := 0):
-		prueba.clear()
-		prueba.add_item("Elige", 0)
-		for i in pr.size():
-			if hora.selected <= 0 or pr[i].s == hora.selected - 1: prueba.add_item(pr[i].texto, i + 1)
-	hora.item_selected.connect(filtra)
-	if Partida.sabe_hora(): hora.select(C.hora + 1)
-	filtra.call()
-	var falta := _t("")
-	caja.append(falta)
-	var bot := [Estilo.boton("Acusar", func():
-		if campos.quien.selected <= 0:
-			falta.text = Estilo.rojo("Falta el nombre de la persona culpable.")
-			return
-		var ip: int = prueba.get_selected_id() - 1
-		Partida.acusa(campos.quien.selected - 1, hora.selected - 1, campos.arma.selected - 1, motivos[campos.motivo.selected - 1] if campos.motivo.selected > 0 else "", pr[ip] if ip >= 0 else {})
-		juego.reconstruye(), true)]
-	if not Partida.sin_tiempo(): bot.append(Estilo.boton("Seguir investigando", func(): juego.cierra()))
-	caja.append(Estilo.fila(bot))
-	abre([Estilo.titulo("Reunir a todos en la plaza")], caja, false, Partida.sin_tiempo())
+	if not Partida.E.fin.is_empty() or not Partida.E.duelo.is_empty(): return
+	var l := []
+	for x in Partida.C.gente:
+		var r := Retrato.new(juego.mundo, x, 96)
+		r.nervio = Partida.E.rotas.has(x.i)
+		r.size_flags_horizontal = SIZE_SHRINK_CENTER
+		var n := Label.new()
+		n.text = x.nombre
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var f := Estilo.ficha([r, n], func(): _seguro(x), Estilo.BOTON)
+		f.set_meta("quien", x.i)
+		if Partida.E.desc.get(x.i, false): f.modulate.a = .42
+		l.append(f)
+	var sigue := [] if Partida.sin_tiempo() else [Estilo.fila([Estilo.boton("Seguir investigando", func(): juego.cierra())])]
+	abre([Estilo.titulo("¿A quién acusas?")], [_t("Reunirás a todo el pueblo en la plaza y tendrás que demostrarlo: cuándo, con qué, por qué y qué desmonta su coartada. Solo tienes una oportunidad."), Estilo.rejilla(3, l, 8)] + sigue, 700, Partida.sin_tiempo())
+
+func _seguro(x: Dictionary) -> void:
+	abre([Estilo.titulo("¿Acusar a %s?" % x.nombre)], [_t("Después ya no podrás seguir investigando, pero sí mirar la libreta."),
+		Estilo.fila([Estilo.boton("Sí, reunir a todos", func(): juego.acusa(x.i), true), Estilo.boton("Volver", acusa)])], 700, Partida.sin_tiempo())
+
+# ---------- modo historia ----------
+func _rastros() -> Control:
+	var H: Dictionary = Partida.historia
+	var l := []
+	for k in mini(4, H.res.size()):
+		var ok: bool = H.res[k].ok
+		var z: Array = Historia.rastro(k, H.ras) if ok else ["Sin rastro", "Se escapó sin dejar nada."]
+		var f := Estilo.ficha([_t(Estilo.negrita(z[0])), _t(Estilo.gris(Estilo.esc(H.pue[k])), 19), _t(Estilo.esc(z[1]))])
+		if not ok: f.modulate.a = .42
+		l.append(f)
+	if l.is_empty(): return _t(Estilo.gris("Todavía nada. Solo un nombre."))
+	return Estilo.rejilla(4, l + _relleno(l.size(), 4), 8)
+
+func _nadie() -> Array:
+	return [_t("Lo que sabes de quien se hace llamar Nadie." + (" Esta noche es una de las seis personas sospechosas." if Partida.E.his == 4 else "")), _rastros()]
+
+func historia() -> void:
+	var H: Dictionary = Partida.historia
+	var medio := not Partida.capitulo_pendiente().is_empty()
+	var l := []
+	for i in 5:
+		var nota := ""
+		if i <= H.cap:
+			nota = H.pue[i]
+			if i < H.res.size(): nota += ". %s, %d puntos" % ["Resuelto" if H.res[i].ok else "Fallado", H.res[i].n]
+			elif medio: nota += ". A medias"
+		var f := Estilo.ficha([_t("%s  [font_size=19]%s[/font_size]" % [Estilo.negrita("%d. %s" % [i + 1, Historia.caps()[i].t if i <= H.cap else "Por descubrir"]), Estilo.gris(Estilo.esc(nota))])], Callable(), Estilo.CLARO, Vector4(14, 6, 14, 8))
+		if i > H.cap: f.modulate.a = .42
+		l.append(f)
+	var hijos := [_t("Cinco pueblos, cinco crímenes y alguien detrás de todos. Si resuelves un capítulo, consigues un rastro para el caso final."), Estilo.columna(l, 6)]
+	var ya: bool = not H.res.is_empty()
+	if ya: hijos += [Estilo.titulo("Expediente de Nadie", 27), _rastros()]
+	var bot := botones_historia()
+	if ya and H.res.size() < 5: bot.append(Estilo.boton("Empezar de cero", _de_cero))
+	abre([Estilo.titulo("Modo historia")], hijos + [Estilo.fila(bot)], MEDIA)
+
+func un_momento() -> void: abre([Estilo.titulo("Un momento")], [_t("El tren va hacia otro pueblo.")], 700, true)
+
+func _de_cero() -> void:
+	abre([Estilo.titulo("¿Empezar de cero?")], [_t("Perderás el capítulo en el que estás y los rastros de Nadie."),
+		Estilo.fila([Estilo.boton("Sí, otra historia", juego.nueva_historia, true), Estilo.boton("Mejor no", historia)])])
+
+## Qué se puede hacer ahora: empezar, seguir, pasar de capítulo o repetirlo
+func botones_historia() -> Array:
+	var H: Dictionary = Partida.historia
+	if H.res.size() <= H.cap:
+		return [Estilo.boton("Seguir el capítulo" if Partida.capitulo_pendiente() else "Empezar el capítulo" if H.cap else "Empezar", juego.juega_historia, true)]
+	var ok: bool = H.res[H.cap].ok
+	if H.cap == 4:
+		return ([] if ok else [Estilo.boton("Buscar a Nadie otra vez", juego.repite_capitulo, true)]) + [Estilo.boton("Empezar otra historia", juego.nueva_historia, ok)]
+	return [Estilo.boton("Siguiente capítulo" if ok else "Seguir sin el rastro", juego.pasa_capitulo, true)] + ([] if ok else [Estilo.boton("Repetir con otro caso", juego.repite_capitulo)])
 
 # ---------- casos diarios ----------
 ## Texto con la cuenta atrás; el juego lo actualiza cada segundo
@@ -383,7 +420,7 @@ func carrera() -> void:
 		if not c.logros.has(g[0]): f.modulate.a = .42
 		l.append(f)
 	abre([Estilo.titulo(Partida.rango())], [_t("%d puntos. %s" % [c.xp, "No hay rango más alto." if sig.is_empty() else "Te faltan %d para ser %s." % [sig[0][0] - c.xp, sig[0][1].to_lower()]]),
-		_t("Casos cerrados: %d. Resueltos: %d. Racha actual: %d. Mejor nota: %d." % [c.casos, c.resueltos, c.racha, c.mejor]), Estilo.titulo("Logros: %d de %d" % [c.logros.size(), Partida.LOGROS.size()], 27), Estilo.rejilla(4, l)], true)
+		_t("Casos cerrados: %d. Resueltos: %d. Racha actual: %d. Mejor nota: %d." % [c.casos, c.resueltos, c.racha, c.mejor]), Estilo.titulo("Logros: %d de %d" % [c.logros.size(), Partida.LOGROS.size()], 27), Estilo.rejilla(4, l)], ANCHA)
 
 func album(k: String) -> void:
 	var T: Dictionary = Datos.temas[k]
@@ -410,4 +447,4 @@ func album(k: String) -> void:
 	if vistos:
 		hijos.append(Estilo.titulo("Vínculos descubiertos", 27))
 		for r in vistos: hijos.append(_t(Estilo.esc(r.texto) + "."))
-	abre(cab, hijos, true)
+	abre(cab, hijos, ANCHA)

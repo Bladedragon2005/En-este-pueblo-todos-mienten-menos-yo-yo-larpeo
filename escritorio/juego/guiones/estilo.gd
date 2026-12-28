@@ -123,6 +123,18 @@ static func tarjeta(texto: String, lineas: Array, puesto: bool, f: Callable) -> 
 	b.add_child(l)
 	return b
 
+## Convierte un botón en un renglón a todo el ancho, para respuestas largas
+static func renglon(b: Button, ancho: float) -> void:
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.custom_minimum_size = Vector2(ancho, 0)
+	for e in ["normal", "hover", "pressed"]:
+		var s: StyleBoxFlat = b.get_theme_stylebox(e).duplicate() if b.has_theme_stylebox_override(e) else tema().get_stylebox(e, "Button").duplicate()
+		s.content_margin_left = 12
+		s.content_margin_top = 4
+		s.content_margin_bottom = 8
+		b.add_theme_stylebox_override(e, s)
+
 ## Línea del menú de entrada: letra grande y una nota pequeña al lado. Se elige con el ratón o con las flechas.
 static func entrada(texto: String, nota: String, f: Callable) -> Button:
 	var b := boton(texto, f)

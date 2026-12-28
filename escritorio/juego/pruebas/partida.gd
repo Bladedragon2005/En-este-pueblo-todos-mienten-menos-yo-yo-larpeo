@@ -73,18 +73,16 @@ func _ready() -> void:
 		await pulsa("Marcharse")
 	print("rotas ", Partida.E.rotas)
 	j._abre(j.hoja.acusa)
-	await _w(4)
-	var o: Array = j.hoja.find_children("*", "OptionButton", true, false)
-	o[0].select(C.culpable + 1)
-	o[1].select(C.hora + 1)
-	o[2].select(C.arma + 1)
-	o[3].select(Datos.motivos().keys().find(C.gente[C.culpable].motivo) + 1)
-	for i in range(1, o[4].item_count):
-		if C.contradice(C.culpable, C.hora, Partida.pruebas_hora(-1)[o[4].get_item_id(i) - 1]):
-			o[4].select(i)
-			break
 	await foto("acusa")
-	await pulsa("Acusar", j.hoja)
+	j.hoja._seguro(C.gente[C.culpable])
+	await pulsa("Sí, reunir a todos")
+	for paso in Duelo.pasos():
+		await _w(50)
+		await foto("duelo_" + paso.k)
+		await pulsa(paso.ops.filter(func(o): return o.ok)[0].t)
+		await pulsa("Seguir")
+	await foto("desenlace")
+	await pulsa("Seguir")
 	while not j.informe.visible:
 		await _w(30)
 		await foto("final")
@@ -93,6 +91,7 @@ func _ready() -> void:
 		j.dlg.ops[0][1].call()
 	await foto("informe")
 	print("nota ", Partida.E.fin.n, " logros ", Partida.E.fin.logros)
+	assert(Partida.E.fin.todo)
 	assert(Partida.E.fin.n == 95)
 	await pulsa("Volver al inicio")
 	if Datos.clave != "":

@@ -26,6 +26,7 @@ var oscuro := 0.0
 var foco := Vector2.ZERO
 var trueno := 0.0
 var fundido := 0.0
+var zoom := 0.0             ## la cámara se acerca en la confrontación: de 0 a 4
 var velo := 0.0              ## oscurece la escena en la reconstrucción
 var mejorado := false        ## luces mejoradas (se apaga en Ajustes)
 
@@ -76,7 +77,6 @@ func pinta() -> void:
 	_capas.luces.modulate = Color(1, 1, 1, .92 + .08 * sin(t * 9) * sin(t * 3.1))
 	_capas.reflejo.material.set_shader_parameter("t", t)
 	_capas.reflejo.material.set_shader_parameter("suave", 1.0 if mejorado else 0.0)
-	_capas.gente.material.set_shader_parameter("activa", figuras.any(func(f): return f.get("sil", false)))
 
 ## Esquina de la vista dentro del dibujo del interior (480 de ancho, se ven 400)
 func ox() -> int: return int(cam) if calle else int(clampf(cam, 0, 80))
@@ -168,7 +168,7 @@ func _pinta_gente(c: Node2D) -> void:
 		else: k = 5 if sin(t * 2 + f.px) > .6 else 4
 		var p := Vector2(int(f.px) - (0 if calle else ox()), int(f.py) - oy())
 		c.draw_set_transform(p, 0, Vector2(f.dir, 1))
-		c.draw_texture_rect_region(tex("personajes/%s_cuerpo" % f.x.cuerpo), Rect2(-16, -56, 32, 60), Rect2(k * 32, 0, 32, 60), _tinte(f.px) if mejorado and not f.get("sil", false) else Color.WHITE)
+		c.draw_texture_rect_region(tex("personajes/%s_cuerpo" % f.x.cuerpo), Rect2(-16, -56, 32, 60), Rect2(k * 32, 0, 32, 60), Color.BLACK if f.get("sil", false) else _tinte(f.px) if mejorado else Color.WHITE)
 	c.draw_set_transform(Vector2.ZERO)
 	for m in marcas:
 		var y := int(m[1] - 10 + sin(t * 4 + m[0]) * 2) - oy()

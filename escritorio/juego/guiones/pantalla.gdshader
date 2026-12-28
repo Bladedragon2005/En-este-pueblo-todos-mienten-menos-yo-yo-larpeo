@@ -1,10 +1,11 @@
 shader_type canvas_item;
 // Amplía el dibujo a la ventana con píxeles nítidos y del mismo tamaño a cualquier resolución.
 uniform vec2 tam = vec2(480.0, 270.0);
+uniform vec4 recorte = vec4(0.0, 0.0, 480.0, 270.0); // trozo del dibujo que se ve
 uniform float brillo = 0.0; // luces mejoradas: resplandor suave
 uniform sampler2D dibujo : filter_linear, repeat_disable;
 void fragment() {
-	vec2 p = UV * tam, f = fwidth(p), e = fract(p);
+	vec2 p = recorte.xy + UV * recorte.zw, f = fwidth(p), e = fract(p);
 	vec2 q = floor(p) + clamp(e / f, 0.0, .5) + clamp((e - 1.0) / f + .5, 0.0, .5);
 	vec3 o = texture(dibujo, q / tam).rgb;
 	if (brillo > 0.0) {
