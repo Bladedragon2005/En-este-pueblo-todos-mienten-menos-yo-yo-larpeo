@@ -1,4 +1,4 @@
-Todos mienten usa Godot Engine 4.8 (https://godotengine.org), con esta licencia:
+Liar's Town usa Godot Engine 4.8 (https://godotengine.org), con esta licencia:
 
 Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
 Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.

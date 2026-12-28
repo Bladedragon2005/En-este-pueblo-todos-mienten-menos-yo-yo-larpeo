@@ -6,15 +6,16 @@ Juego de detectives en pixel art para Windows y para el navegador, en español. 
 - 160 personajes conocidos, cada uno con su historia, su motivo y su secreto, y 134 vínculos entre ellos que cambian los casos, más 42 entre universos.
 - Sucesos inesperados durante la noche, tres dificultades y una carrera de detective con rangos y logros.
 - En la versión web, un caso diario del multiverso, con calendario para jugar los de otros días desde el 1 de enero de 2027.
+- Un caso diario del Multiverso, el mismo para todo el mundo, con calendario de días anteriores desde el 1 de enero de 2027.
 - Un álbum guarda a quién has conocido y qué vínculos has descubierto.
 - El mismo número y la misma temática dan siempre el mismo caso.
 - Las pruebas físicas no mienten. La gente miente sobre dónde estuvo, nunca sobre a quién vio.
 
 ## Jugar
 
-### [⬇ Descargar para Windows (ZIP, 40 MB)](https://github.com/Bladedragon2005/En-este-pueblo-todos-mienten-menos-yo-yo-larpeo/raw/main/DESCARGAR-TodosMienten-Windows.zip)
+### [⬇ Descargar para Windows (ZIP, 40 MB)](https://github.com/Bladedragon2005/En-este-pueblo-todos-mienten-menos-yo-yo-larpeo/raw/main/DESCARGAR-LiarsTown-Windows.zip)
 
-Abre el ZIP, saca `TodosMienten.exe` a donde quieras (por ejemplo, al escritorio) y haz doble clic. No hay que instalar nada ni hace falta internet. Si Windows avisa de que el editor es desconocido (el programa no está firmado), pulsa «Más información» y «Ejecutar de todas formas».
+Abre el ZIP, saca `LiarsTown.exe` a donde quieras (por ejemplo, al escritorio) y haz doble clic. No hay que instalar nada ni hace falta internet. Si Windows avisa de que el editor es desconocido (el programa no está firmado), pulsa «Más información» y «Ejecutar de todas formas».
 
 También se puede jugar en el navegador: descarga el repositorio (botón verde «Code», «Download ZIP») y abre `index.html`.
 

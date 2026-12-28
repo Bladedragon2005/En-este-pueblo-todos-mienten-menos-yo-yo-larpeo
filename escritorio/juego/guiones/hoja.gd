@@ -9,6 +9,7 @@ var caben: VBoxContainer
 var cabeza: HFlowContainer
 var rueda: ScrollContainer
 var pestana := "pistas"
+var mes := 0        ## AAAAMM del calendario abierto; 0 si la hoja es otra
 var fija := false   ## no se cierra pulsando fuera
 
 func _init(j: Node) -> void:
@@ -33,6 +34,7 @@ func _init(j: Node) -> void:
 
 func abre(cab: Array, hijos: Array, ancha := false, f := false) -> void:
 	fija = f
+	mes = 0
 	Estilo.vacia(cabeza)
 	for z in rueda.get_children():
 		if z is Control:
@@ -83,7 +85,7 @@ func parte() -> void:
 		var r := []
 		for i in l.size(): r.append("  %d. %s" % [i + 1, l[i]])
 		return "\n".join(r)
-	abre([Estilo.titulo("%s, caso %d%s" % [C.pueblo, C.semilla, "" if Datos.clave == "" else " de " + Datos.nombre_tema(Datos.clave)])], [
+	abre([Estilo.titulo("%s, %s" % [C.pueblo, Partida.nombre_caso()])], [
 		_t("Esta mañana ha aparecido el cuerpo de [b]%s[/b], %s, %s. Anoche, entre las 20:00 y la medianoche, alguien le quitó la vida." % [Estilo.esc(v.nombre), v.oficio, Caso.en(C.lugar)]),
 		_t("Seis vecinos pudieron hacerlo. %s%s" % ["Esta noche no hay prisa: tómate el tiempo que quieras." if E.dif == "tranquilo" else "A las %s de la mañana sale el primer tren y ya no podrás retener a nadie." % Partida.hora_fin(),
 			" En experto la libreta no cruza los datos por ti y no hay consejos." if E.dif == "experto" else ""]),
@@ -298,6 +300,78 @@ func acusa() -> void:
 	if not Partida.sin_tiempo(): bot.append(Estilo.boton("Seguir investigando", func(): juego.cierra()))
 	caja.append(Estilo.fila(bot))
 	abre([Estilo.titulo("Reunir a todos en la plaza")], caja, false, Partida.sin_tiempo())
+
+# ---------- casos diarios ----------
+## Texto con la cuenta atrás; el juego lo actualiza cada segundo
+func cuenta_atras(antes: String) -> RichTextLabel:
+	var l := _t("")
+	l.set_meta("antes", antes + " [b]")
+	l.set_meta("tras", "[/b].")
+	l.text = l.get_meta("antes") + Diario.falta() + l.get_meta("tras")
+	l.add_to_group("falta")
+	return l
+
+func diario(m := 0) -> void:
+	var h := Diario.hoy()
+	var m1 := Diario.DIA1 / 100
+	var mh := maxi(m1, h / 100)
+	m = clampi(m if m else mes if mes else mh, m1, mh)
+	var pas: Array = Partida.dias.keys().filter(func(k): return k >= Diario.DIA1)
+	var res := pas.filter(func(k): return Partida.dias[k].ok).size()
+	var pasa := func(texto: String, d: int, no: bool) -> Button:
+		var b := Estilo.boton(texto, func(): diario(Diario.mas(m, d)))
+		b.disabled = no
+		if no: b.modulate.a = .4
+		return b
+	var nombre := Estilo.titulo("%s de %d" % [Diario.MESES[m % 100 - 1], m / 100], 27)
+	nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nombre.size_flags_horizontal = SIZE_EXPAND_FILL
+	var arriba := HBoxContainer.new()
+	for z in [pasa.call("Anterior", -1, m <= m1), nombre, pasa.call("Siguiente", 1, m >= mh)]: arriba.add_child(z)
+	var g := Estilo.rejilla(7, [], 6)
+	for d in "LMXJVSD":
+		var l := Label.new()
+		l.text = d
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.size_flags_horizontal = SIZE_EXPAND_FILL
+		g.add_child(l)
+	for i in Diario.hueco(m): g.add_child(Control.new())
+	for i in Diario.dias_del_mes(m): g.add_child(_dia(m * 100 + i + 1, h))
+	abre([Estilo.titulo("Casos diarios")], [
+		_t("Siempre son del Multiverso y en dificultad Normal. " + ("El registro empieza el %s. Hasta entonces puedes jugar el de hoy." % Diario.fecha(Diario.DIA1) if h < Diario.DIA1 else "Has jugado %d y resuelto %d. Se guarda tu mejor nota de cada día." % [pas.size(), res])),
+		cuenta_atras("Siguiente caso en"), arriba, g, _t(Estilo.gris("Verde: resuelto. Rojo: fallado. El número pequeño es tu nota.")),
+		Estilo.fila([Estilo.boton("Jugar el de hoy", func(): juego.juega_dia(Diario.hoy()), true)])])
+	mes = m
+
+func _dia(k: int, h: int) -> Button:
+	var r: Dictionary = Partida.dias.get(k, {})
+	var medio := Diario.a_medias(k)
+	var b := Estilo.boton("", func(): juego.juega_dia(k))
+	b.custom_minimum_size.y = 54
+	b.size_flags_horizontal = SIZE_EXPAND_FILL
+	b.disabled = k > h
+	if b.disabled: b.modulate.a = .4
+	var letra := Estilo.TINTA
+	if medio or r:
+		var f := Estilo.TINTA if medio else Estilo.VERDE if r.ok else Estilo.ROJO
+		letra = Estilo.PAPEL if medio else Color.WHITE
+		b.add_theme_stylebox_override("normal", Estilo.caja(f, Vector4(), true))
+		for e in ["hover", "pressed"]: b.add_theme_stylebox_override(e, Estilo.caja(f.lightened(.12), Vector4(), true))
+	if k == h: b.draw.connect(func(): b.draw_rect(Rect2(Vector2(-2.5, -2.5), b.size + Vector2(5, 5)), Estilo.TINTA, false, 3))
+	var c := Estilo.columna([], -4)
+	for z in [[str(k % 100), 21], ["a medias" if medio else str(r.n) if r else "", 16]]:
+		var l := Label.new()
+		l.text = z[0]
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", z[1])
+		l.add_theme_color_override("font_color", letra)
+		l.mouse_filter = MOUSE_FILTER_IGNORE
+		c.add_child(l)
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	b.add_child(c)
+	c.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	c.offset_top = 4
+	return b
 
 # ---------- carrera y álbum ----------
 func carrera() -> void:

@@ -6,7 +6,7 @@ puntero válido; las instrucciones nuevas ocupan los mismos 8 bytes.
 
     mov r8d,[rsp+30h] / xor r9d,r9d   ->   lea r9,[rsp+30h] / mov r8d,[r9]
 
-Uso: python3 arregla_exe.py ruta/TodosMienten.exe
+Uso: python3 arregla_exe.py ruta/LiarsTown.exe
 """
 import sys
 

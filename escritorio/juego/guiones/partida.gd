@@ -5,9 +5,9 @@ extends Node
 signal cambio  ## algo se ha movido: reloj, pistas, objetivo…
 
 const DIFICULTAD := {
-	tranquilo = {n = "Tranquilo", fin = 540, x = .5},
-	normal = {n = "Normal", fin = 540, x = 1.0},
-	experto = {n = "Experto", fin = 360, x = 1.5}}
+	tranquilo = {n = "Tranquilo", fin = 540, x = .5, cambia = ["Sin límite de tiempo", "Con consejos", "La libreta te ayuda", "Mitad de puntos"]},
+	normal = {n = "Normal", fin = 540, x = 1.0, cambia = ["Hasta las 6:00", "Con consejos", "La libreta te ayuda", "Puntos normales"]},
+	experto = {n = "Experto", fin = 360, x = 1.5, cambia = ["Hasta las 3:00", "Sin consejos", "La libreta no ayuda", "50% más de puntos"]}}
 const RANGOS := [[0, "Aprendiz"], [150, "Detective"], [400, "Inspector"], [800, "Inspector jefe"], [1500, "Comisario"], [2500, "Leyenda"]]
 const LOGROS := [["Primer caso", "Resuelve un caso"], ["Pleno", "Consigue 100 puntos"], ["Sin ayuda", "Acierta sin pedir consejos"], ["Ojo clínico", "Acierta sin acusar a nadie en falso"],
 	["Madrugador", "Resuelve antes de la una"], ["Por los pelos", "Acierta cuando ya se ha acabado el tiempo"], ["Mano dura", "Acierta en experto"], ["Cazamentiras", "Desmonta tres mentiras en un caso"],
@@ -17,6 +17,7 @@ const LOGROS := [["Primer caso", "Resuelve un caso"], ["Pleno", "Consigue 100 pu
 var C: Caso
 var E := {}        ## lo que ha hecho quien juega en este caso; se guarda entero
 var carrera := {xp = 0, casos = 0, resueltos = 0, racha = 0, mejor = 0, logros = {}, temas = {}}
+var dias := {}     ## casos diarios cerrados: AAAAMMDD -> {n = mejor nota, ok = resuelto alguna vez}
 var album := {}    ## temática -> {p = {personaje: 1}, r = {vínculo: 1}}
 var ajustes := {tema = "", dificultad = "normal", ayuda = true, mejorado = false, completa = true, volumen = {}}
 var prueba := false  ## las pruebas automáticas no tocan las partidas de verdad
@@ -25,6 +26,7 @@ func _init() -> void:
 	prueba = OS.get_cmdline_user_args().has("--prueba")
 	carrera.merge(_lee("carrera"), true)
 	album = _lee("album")
+	dias = _lee("diario")
 	ajustes.merge(_lee("ajustes"), true)
 
 # ---------- guardado ----------
@@ -53,9 +55,10 @@ func pendiente() -> Dictionary:
 	var e := _lee("partida")
 	return e if e.get("semilla", 0) > 0 and e.fin.is_empty() else {}
 
-func empieza(semilla: int, antes := {}) -> void:
-	E = antes if not antes.is_empty() else {semilla = semilla, tema = ajustes.tema, dif = ajustes.dificultad, acc = 0, sucesos = 0, extra = [], min = 0,
+func empieza(semilla: int, antes := {}, dia := 0) -> void:
+	E = antes if not antes.is_empty() else {semilla = semilla, dia = dia, tema = "multi" if dia else ajustes.tema, dif = "normal" if dia else ajustes.dificultad, acc = 0, sucesos = 0, extra = [], min = 0,
 		lugar = -1, x = 60.0, visto = {}, habl = {}, rotas = {}, marca = {}, pos = {}, hilos = [], desc = {}, notas = "", fallos = 0, consejos = 0, ultimo = "", trato = 0, fin = {}}
+	if E.get("dia", 0): E.dif = "normal" # el diario es igual para todo el mundo
 	Datos.pon_tema(E.tema, semilla)
 	C = Caso.crea(semilla)
 	guarda()
@@ -190,7 +193,21 @@ func acusa(quien: int, h: int, a: int, motivo: String, p: Dictionary) -> void:
 			f.logros.append(l[0])
 	f.sube = rango() if rango() != antes else ""
 	_escribe("carrera", carrera)
+	apunta_dia()
 	guarda()
+
+## De cada día se guarda la mejor nota
+func apunta_dia() -> void:
+	var k: int = E.get("dia", 0)
+	if k == 0: return
+	var a: Dictionary = dias.get(k, {n = 0, ok = false})
+	dias[k] = {n = maxi(E.fin.n, a.n), ok = E.fin.ok or a.ok}
+	_escribe("diario", dias)
+
+## El caso, dicho con palabras
+func nombre_caso() -> String:
+	if E.get("dia", 0): return "caso diario del " + Diario.fecha(E.dia)
+	return "caso %d%s" % [C.semilla, "" if Datos.clave == "" else " de " + Datos.nombre_tema(Datos.clave)]
 
 func rango() -> String:
 	return RANGOS.filter(func(r): return carrera.xp >= r[0]).back()[1]

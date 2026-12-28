@@ -2,6 +2,8 @@ extends Node
 ## Carga los textos de datos/ y monta las temáticas. Para añadir personajes, motivos
 ## o vínculos basta con tocar los .json: aquí no hay ningún nombre escrito a mano.
 
+const LEMAS := {"": "Un pueblo lluvioso con sus vecinos de siempre.", "anime": "Un pueblo bajo los cerezos con personajes de anime.", "cine": "Un pueblo lleno de personajes de películas famosas.",
+	"marvel": "Un barrio de Nueva York con héroes y villanos de Marvel.", "multi": "Personajes de anime, cine y Marvel en el mismo pueblo."}
 const TEMAS := ["", "anime", "cine", "marvel", "multi"]
 
 var base: Dictionary

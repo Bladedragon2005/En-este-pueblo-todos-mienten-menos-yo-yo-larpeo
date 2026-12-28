@@ -21,13 +21,14 @@ var meta := {}        ## adónde camina: x, f
 var dir := 1
 var anda := false
 var cerca := {}
+var opciones := false  ## el menú de entrada enseña temática y dificultad
 var gato := {x = 700.0, v = 0.0}
 
 func _ready() -> void:
 	theme = Estilo.tema()
 	set_anchors_preset(PRESET_FULL_RECT)
 	get_window().min_size = Vector2i(960, 540)
-	get_window().title = "Todos mienten"
+	get_window().title = "Liar's Town"
 	mundo.mejorado = Partida.ajustes.mejorado
 	add_child(mundo)
 	_monta()
@@ -202,6 +203,7 @@ func pon_luces(si: bool) -> void:
 # ---------- título ----------
 func inicio() -> void:
 	modo = TITULO
+	opciones = false
 	dlg = {}
 	rep = {}
 	for c in [hud, p.dlg, informe, eti, ajustes]: c.hide()
@@ -223,31 +225,81 @@ func _pinta_titulo() -> void:
 	deg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	deg.mouse_filter = MOUSE_FILTER_IGNORE
 	_lleno(deg, titulo)
-	var t := Estilo.titulo("Todos\nmienten", 130, Estilo.PAPEL)
-	t.add_theme_constant_override("line_spacing", -40)
+	var hijos := _opciones() if opciones else _menu()
+	var col := Estilo.columna(hijos, 12 if opciones else 31)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	titulo.add_child(col)
+	col.set_anchors_and_offsets_preset(PRESET_LEFT_WIDE)
+	col.offset_left = 82
+	col.offset_right = 722
+	_pinta_diario()
+
+func _menu() -> Array:
+	var letra := Estilo.tema().get_font("titulo", "Label")
+	var t := Estilo.titulo("Liar's\nTown", 176, Estilo.PAPEL)
+	t.autowrap_mode = TextServer.AUTOWRAP_OFF
+	t.add_theme_constant_override("line_spacing", int(123 - letra.get_height(176)))
+	t.add_theme_color_override("font_shadow_color", Estilo.ROJO)
+	for k in ["shadow_offset_x", "shadow_offset_y"]: t.add_theme_constant_override(k, 6)
+	t.position.y = (123 - letra.get_height(176)) / 2
+	var h := Control.new() # las letras se salen de su línea, como en la web
+	h.custom_minimum_size.y = 246
+	h.add_child(t)
+	var l := []
+	var antes := Partida.pendiente()
+	if antes: l.append(Estilo.entrada("Seguir el caso", "¿Quién mató a %s?" % _victima(antes), func(): empieza(antes.semilla, antes)))
+	l.append(Estilo.entrada("Caso nuevo", "%s, %s" % [Datos.nombre_tema(Partida.ajustes.tema), Partida.DIFICULTAD[Partida.ajustes.dificultad].n.to_lower()], func(): empieza(randi_range(1, 99999))))
+	var d := Estilo.entrada("Caso diario", " ", func(): juega_dia(Diario.hoy()))
+	p.nota_diario = d.get_child(0)
+	p.nota_diario.add_to_group("falta")
+	l.append(d)
+	l.append(Estilo.entrada("Temática y dificultad", "", func(): _pon_opciones(true)))
+	p.menu = l
+	var pie := Estilo.fila([Estilo.enlace("Calendario", func(): _abre(hoja.diario)),
+		Estilo.enlace("Álbum", func(): _abre(hoja.album.bind(Partida.ajustes.tema if Partida.ajustes.tema else "anime"))), Estilo.enlace("Carrera", func(): _abre(hoja.carrera)),
+		Estilo.enlace("Ajustes", func(): ajustes.visible = not ajustes.visible), Estilo.enlace("Salir del juego", func(): get_tree().quit())], 4)
+	return [h, Estilo.columna(l, 4), pie]
+
+## Nombre de la víctima de una partida guardada. Rehace el caso, así que se recuerda.
+var _victimas := {}
+func _victima(e: Dictionary) -> String:
+	var k := [e.semilla, e.tema]
+	if not _victimas.has(k):
+		Datos.pon_tema(e.tema, e.semilla)
+		_victimas[k] = Caso.crea(e.semilla).victima.nombre
+		Datos.pon_tema(Partida.ajustes.tema, int(Time.get_unix_time_from_system() / 60))
+	return _victimas[k]
+
+## Flechas arriba y abajo, dando la vuelta al llegar al final
+func _mueve_menu(v: int) -> void:
+	var l: Array = p.menu
+	var i := l.find(get_viewport().gui_get_focus_owner())
+	l[(0 if v > 0 else -1) if i < 0 else (i + v + l.size()) % l.size()].grab_focus()
+
+func _pon_opciones(si: bool) -> void:
+	opciones = si
+	_pinta_titulo()
+
+func _opciones() -> Array:
 	var pon := func(k: String, v) -> void:
 		Partida.ajustes[k] = v
 		Partida.guarda_ajustes()
 		if k == "tema": mundo.fundido = 1
 		_pinta_titulo()
-	var rotulo := func(s: String) -> Label:
-		var l := Label.new()
-		l.text = s
-		l.add_theme_color_override("font_color", Estilo.PAPEL)
-		l.custom_minimum_size.y = 44
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		return l
-	var tem := [rotulo.call("Temática")]
+	var tem := []
 	for k in Datos.TEMAS: tem.append(Estilo.opcion(Datos.nombre_tema(k), k == Partida.ajustes.tema, func(): pon.call("tema", k)))
-	var dif := [rotulo.call("Dificultad")]
-	for k in Partida.DIFICULTAD: dif.append(Estilo.opcion(Partida.DIFICULTAD[k].n, k == Partida.ajustes.dificultad, func(): pon.call("dificultad", k)))
-	var jugar := []
-	var antes := Partida.pendiente()
-	if antes: jugar.append(Estilo.boton("Seguir el caso", func(): empieza(antes.semilla, antes), true))
-	jugar.append(Estilo.boton("Caso nuevo", func(): empieza(randi_range(1, 99999)), true))
-	jugar.append(Estilo.boton("Caso de hoy", func():
-		var d := Time.get_date_dict_from_system()
-		empieza(d.year * 10000 + d.month * 100 + d.day)))
+	var dif := []
+	for k in Partida.DIFICULTAD: dif.append(Estilo.tarjeta(Partida.DIFICULTAD[k].n, Partida.DIFICULTAD[k].cambia, k == Partida.ajustes.dificultad, func(): pon.call("dificultad", k)))
+	var dice := func(s: String, alto: int) -> Control:
+		var l := Estilo.texto(s, 21, Estilo.BOTON)
+		l.custom_minimum_size = Vector2(640, alto)
+		l.size_flags_horizontal = SIZE_SHRINK_BEGIN
+		return l
+	var rotulo := Label.new()
+	rotulo.text = "Jugar un caso por su número"
+	rotulo.add_theme_color_override("font_color", Estilo.PAPEL)
+	rotulo.custom_minimum_size.y = 44
+	rotulo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var num := LineEdit.new()
 	num.max_length = 9
 	num.custom_minimum_size = Vector2(150, 44)
@@ -256,21 +308,41 @@ func _pinta_titulo() -> void:
 		if n > 0: empieza(n)
 		else: num.grab_focus()
 	num.text_submitted.connect(abre_num)
-	var lema := Estilo.texto("Un crimen, seis vecinos y una noche para averiguar quién fue. Cada número es un caso distinto.", 25, Estilo.PAPEL)
-	lema.custom_minimum_size.x = 420
-	lema.size_flags_horizontal = SIZE_SHRINK_BEGIN
-	var col := Estilo.columna([t, lema, Estilo.fila(tem), Estilo.fila(dif), Estilo.fila(jugar), Estilo.fila([rotulo.call("Caso número"), num, Estilo.boton("Abrir", abre_num)]),
-		Estilo.fila([Estilo.boton("Álbum", func(): _abre(hoja.album.bind(Partida.ajustes.tema if Partida.ajustes.tema else "anime"))), Estilo.boton("Carrera", func(): _abre(hoja.carrera)),
-			Estilo.boton("Ajustes", func(): ajustes.visible = not ajustes.visible), Estilo.boton("Salir del juego", func(): get_tree().quit())])], 14)
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	titulo.add_child(col)
-	col.set_anchors_and_offsets_preset(PRESET_LEFT_WIDE)
-	col.offset_left = 96
-	col.offset_right = 796
+	var aire := Control.new()
+	return [Estilo.titulo("Temática", 40, Estilo.PAPEL), Estilo.fila(tem), dice.call(Datos.LEMAS[Partida.ajustes.tema], 34),
+		Estilo.titulo("Dificultad", 40, Estilo.PAPEL), Estilo.rejilla(3, dif, 8), dice.call("El crimen y las pistas no cambian.\nEl caso diario siempre es del Multiverso y en Normal.", 58),
+		Estilo.fila([rotulo, num, Estilo.boton("Abrir", abre_num)]), aire, Estilo.fila([Estilo.boton("Listo", func(): _pon_opciones(false), true)])]
+
+# ---------- caso diario ----------
+## Si el de ese día está a medias, se sigue donde estaba
+func juega_dia(k: int) -> void:
+	if k > Diario.hoy(): return
+	empieza(k, Partida.pendiente() if Diario.a_medias(k) else {}, k)
+
+func _pinta_diario() -> void:
+	var s := Diario.estado(Diario.hoy())
+	if is_instance_valid(p.get("nota_diario")): p.nota_diario.set_meta("antes", (Caso.may(s) + ". " if s else "") + "Siguiente en ")
+	_reloj_diario(true)
+
+var _seg := -1
+var _hoy := 0
+## Pone al día todas las cuentas atrás que haya a la vista
+func _reloj_diario(ya := false) -> void:
+	var s := Diario.segundos()
+	if s == _seg and not ya: return
+	_seg = s
+	for l in get_tree().get_nodes_in_group("falta"): l.text = l.get_meta("antes", "") + Diario.falta() + l.get_meta("tras", "")
+	var h := Diario.hoy()
+	if h == _hoy: return
+	var primera := _hoy == 0
+	_hoy = h
+	if primera: return
+	_pinta_diario()
+	if hoja.visible and hoja.mes: hoja.diario()
 
 # ---------- partida ----------
-func empieza(semilla: int, antes := {}) -> void:
-	Partida.empieza(semilla, antes)
+func empieza(semilla: int, antes := {}, dia := 0) -> void:
+	Partida.empieza(semilla, antes, dia)
 	mundo.nueva_calle(semilla)
 	modo = JUEGO
 	titulo.hide()
@@ -301,6 +373,7 @@ func _pinta_hud() -> void:
 	p.pistas.text = "Libreta (%d)" % (Partida.halladas().size() + Partida.testigos().size())
 
 func _abre(f: Callable) -> void:
+	get_viewport().gui_release_focus() # que Intro no pulse un botón del menú que ha quedado debajo
 	velo.show()
 	ajustes.hide()
 	f.call()
@@ -565,14 +638,20 @@ func _informe() -> void:
 		r.text = "Acertaste" if l[1] else "Fallaste"
 		r.add_theme_color_override("font_color", Estilo.VERDE if l[1] else Estilo.ROJO)
 		g.add_child(r)
-	var t := "Cerraste el caso %d%s%s%s%s%s." % [C.semilla, "" if Datos.clave == "" else " de " + Datos.nombre_tema(Datos.clave), "" if E.dif == "tranquilo" else " a las " + Partida.reloj(),
+	var t := "Cerraste el %s%s%s%s%s." % [Partida.nombre_caso(), "" if E.dif == "tranquilo" else " a las " + Partida.reloj(),
 		", con %d %s sin fundamento" % [E.fallos, "acusaciones" if E.fallos > 1 else "acusación"] if E.fallos else ", sin acusar a nadie en falso",
 		". Pediste %d %s (%d puntos)" % [E.consejos, "consejos" if E.consejos > 1 else "consejo", E.consejos * -5] if E.consejos else "", ". El trato te costó 10 puntos" if E.trato == 1 else ""]
 	var c := "[b]+%d para tu carrera.[/b] %s%s" % [f.xp, "¡Asciendes a %s!" % f.sube.to_lower() if f.sube else "Rango: %s." % Partida.rango().to_lower(), " Logros nuevos: %s." % ", ".join(f.logros) if f.logros else ""]
+	var cuenta := []
+	var otros := [Estilo.boton("Otro caso", func(): empieza(randi_range(1, 99999)), true)]
+	if E.get("dia", 0):
+		cuenta = [hoja.cuenta_atras("Siguiente caso diario en")]
+		otros.append(Estilo.boton("Días anteriores", func(): _abre(hoja.diario)))
 	informe.add_child(Estilo.columna([Estilo.titulo("Leyenda del cuerpo" if f.n >= 95 else "Inspección de primera" if f.n >= 80 else "Buen olfato" if f.n >= 55 else "Por los pelos" if f.ok else "El tren se lleva a quien no debía", 46),
-		Estilo.texto("[color=#a92f3a]%s[/color]%s" % [Estilo.negrita(str(f.n), 92), Estilo.negrita(" de 100", 24)]), g, Estilo.texto(Estilo.esc(t)), Estilo.texto(c),
-		Estilo.fila([Estilo.boton("Otro caso", func(): empieza(randi_range(1, 99999)), true), Estilo.boton("Ver otra vez qué pasó", reconstruye), Estilo.boton("Volver al inicio", inicio)])], 10))
+		Estilo.texto("[color=#a92f3a]%s[/color]%s" % [Estilo.negrita(str(f.n), 92), Estilo.negrita(" de 100", 24)]), g, Estilo.texto(Estilo.esc(t)), Estilo.texto(c)] + cuenta + [
+		Estilo.fila(otros + [Estilo.boton("Ver otra vez qué pasó", reconstruye), Estilo.boton("Volver al inicio", inicio)])], 10))
 	informe.show()
+	_reloj_diario(true)
 	informe.size = Vector2(600, 0)
 	await get_tree().process_frame
 	informe.size = Vector2(600, 0)
@@ -597,6 +676,7 @@ func _libre() -> bool: return modo == JUEGO and dlg.is_empty() and not hoja.visi
 
 func _process(dt: float) -> void:
 	dt = minf(dt, .05)
+	_reloj_diario()
 	var m := mundo
 	m.t += dt
 	m.fundido = maxf(0, m.fundido - dt * 2.4)
@@ -749,6 +829,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 			if ajustes.visible: ajustes.hide()
 			elif hoja.visible and not hoja.fija: cierra()
 			elif modo == JUEGO and dlg.is_empty(): ajustes.show()
+			elif modo == TITULO and opciones: _pon_opciones(false)
 			return
 	var usa := k in [KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]
 	if not dlg.is_empty() and not hoja.visible:
@@ -756,6 +837,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 			if not _salta() and dlg.ops.size() == 1: dlg.ops[0][1].call()
 		elif k >= KEY_1 and k <= KEY_9 and dlg.puestas and k - KEY_1 < dlg.ops.size(): dlg.ops[k - KEY_1][1].call()
 		return
+	if modo == TITULO and not opciones and not hoja.visible and k in [KEY_UP, KEY_DOWN]: _mueve_menu(1 if k == KEY_DOWN else -1)
 	if modo != JUEGO: return
 	match k:
 		KEY_L: _abre_libreta()

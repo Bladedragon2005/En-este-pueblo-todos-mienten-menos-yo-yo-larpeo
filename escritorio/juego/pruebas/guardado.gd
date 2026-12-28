@@ -22,4 +22,20 @@ func _ready() -> void:
 	print([Partida.C.huella() == h, Partida.E.min, Partida.testigos().size(), Partida.E.pos, otra.ajustes.dificultad, otra.album])
 	print("guardado ", "BIEN" if Partida.C.huella() == h and Partida.E.min == 10 and Partida.testigos().size() == 1 and Partida.E.pos.g1 == Vector2(.2, .3) and otra.ajustes.dificultad == "experto" and otra.album.size() > 0 else "MAL")
 	otra.free()
+	# un caso diario a medias se sigue donde estaba, y su nota se guarda
+	Diario.fijo = {utc = float(Time.get_unix_time_from_datetime_string("2027-01-05T12:00:00")), bias = 60}
+	j.juega_dia(20270105)
+	Partida.gasta(10)
+	j.inicio()
+	var victima: String = Partida.C.victima.nombre
+	var seguir: String = j.p.menu[0].get_child(0).text
+	var tema_bien: bool = Datos.clave == Partida.ajustes.tema
+	var nota: String = j.p.nota_diario.text
+	j.juega_dia(20270105)
+	var sigue: bool = Partida.E.min == 10
+	j.juega_dia(20270104)
+	Partida.acusa(0, 0, 0, "", {})
+	otra = load("res://guiones/partida.gd").new()
+	print("diario ", "BIEN" if sigue and tema_bien and seguir == "¿Quién mató a %s?" % victima and nota.begins_with("A medias. Siguiente en 11:00:00") and otra.dias.has(20270104) and Partida.E.min == 0 else "MAL", " ", nota, " ", seguir)
+	otra.free()
 	get_tree().quit()
