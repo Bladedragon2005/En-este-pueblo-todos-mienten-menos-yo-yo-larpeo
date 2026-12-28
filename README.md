@@ -1,6 +1,6 @@
 # Todos mienten
 
-Juego de detectives en pixel art para el navegador, en español. Cada caso se genera a partir de un número: exploras el pueblo de noche, registras lugares, interrogas a seis sospechosos, cazas sus mentiras y acusas a una persona.
+Juego de detectives en pixel art para Windows y para el navegador, en español. Cada caso se genera a partir de un número: exploras el pueblo de noche, registras lugares, interrogas a seis sospechosos, cazas sus mentiras y acusas a una persona.
 
 - Cinco temáticas: pueblo clásico, anime, cine, Marvel y un multiverso que las mezcla.
 - 160 personajes conocidos, cada uno con su historia, su motivo y su secreto, y 134 vínculos entre ellos que cambian los casos, más 42 entre universos.
@@ -11,7 +11,11 @@ Juego de detectives en pixel art para el navegador, en español. Cada caso se ge
 
 ## Jugar
 
-No hay que instalar nada: descarga el repositorio y abre `index.html` en el navegador.
+### [⬇ Descargar para Windows (TodosMienten.exe, 108 MB)](https://github.com/Bladedragon2005/En-este-pueblo-todos-mienten-menos-yo-yo-larpeo/releases/latest/download/TodosMienten.exe)
+
+Es un solo archivo: doble clic y a jugar, sin instalar nada y sin internet. Si Windows avisa de que el editor es desconocido (el programa no está firmado), pulsa «Más información» y «Ejecutar de todas formas».
+
+También se puede jugar en el navegador: descarga el repositorio (botón verde «Code», «Download ZIP») y abre `index.html`.
 
 ## Código
 
@@ -22,6 +26,8 @@ No hay que instalar nada: descarga el repositorio y abre `index.html` en el nave
 - `arte.js`: todo el pixel art, dibujado por código.
 - `juego.js`: el juego y la interfaz.
 - `prueba.js`: genera 13.000 casos y comprueba que todos son válidos. Se lanza con `node prueba.js`.
+
+La versión de Windows está en `escritorio/`, hecha con Godot. Cómo ampliarla y volver a crear el .exe: `escritorio/LEEME.md`.
 
 ## Aviso
 

@@ -1,0 +1,958 @@
+{
+ "nombre": "Marvel",
+ "pueblos": [
+  "Nueva York",
+  "Hell’s Kitchen",
+  "Queens"
+ ],
+ "clima": "lluvia",
+ "suelo": "#101a30",
+ "focos": false,
+ "faro": [
+  47,
+  -131
+ ],
+ "sitios": [
+  {
+   "n": "la estación de metro",
+   "arma": "la llave inglesa",
+   "rincones": [
+    "Taquilla",
+    "Banco de espera",
+    "Caja de herramientas"
+   ]
+  },
+  {
+   "n": "el local de shawarma",
+   "arma": "el cuchillo de kebab",
+   "rincones": [
+    "Barra",
+    "Mesa del fondo",
+    "Barriles"
+   ]
+  },
+  {
+   "n": "el laboratorio de Banner",
+   "arma": "el suero gamma",
+   "rincones": [
+    "Mostrador",
+    "Estantería de sueros",
+    "Mesa de pruebas"
+   ]
+  },
+  {
+   "n": "el Sanctum de Strange",
+   "arma": "el bastón místico",
+   "rincones": [
+    "Altar",
+    "Armario de reliquias",
+    "Velas"
+   ]
+  },
+  {
+   "n": "la torre Stark",
+   "arma": "la cuchilla de vibranio",
+   "rincones": [
+    "Escritorio",
+    "Archivador",
+    "Retrato de Howard Stark"
+   ]
+  },
+  {
+   "n": "el archivo de SHIELD",
+   "arma": "el cable de datos",
+   "rincones": [
+    "Mesa de lectura",
+    "Fichero",
+    "Estantería alta"
+   ]
+  },
+  {
+   "n": "el cementerio de Queens",
+   "arma": "el bote de matarratas",
+   "rincones": [
+    "Caseta",
+    "Panteón",
+    "Tumba reciente"
+   ]
+  },
+  {
+   "n": "el muelle del Hudson",
+   "arma": "el cable de acero",
+   "rincones": [
+    "Barca",
+    "Redes",
+    "Puerta de la torre"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "corto": "Peter",
+   "nombre": "Peter Parker",
+   "mujer": false,
+   "oficio": "Spider-Man",
+   "saludo": "Anoche estaba… estudiando. Sí. Estudiando muchísimo.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} tenía una foto suya sin la máscara",
+   "historia": "Paga el alquiler haciéndose fotos a sí mismo",
+   "secreto": "Cosía el traje. Me lo rompí por la parte de atrás"
+  },
+  {
+   "corto": "Tony",
+   "nombre": "Tony Stark",
+   "mujer": false,
+   "oficio": "Iron Man",
+   "saludo": "Genio, millonario y, según tú, sospechoso. Qué día.",
+   "motivo": "obra",
+   "motivo_texto": "{v} vendía armas con planos robados de su taller",
+   "historia": "Construyó su primera armadura en una cueva",
+   "secreto": "Hablaba con mi robot como si fuera mi padre"
+  },
+  {
+   "corto": "Steve",
+   "nombre": "Steve Rogers",
+   "mujer": false,
+   "oficio": "Capitán América",
+   "saludo": "Contestaré a todo, agente. Es lo correcto.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} escondió durante años lo que le pasó a su mejor amigo",
+   "historia": "Durmió setenta años en el hielo y llegó tarde a un baile",
+   "secreto": "Bailaba solo. Practicaba para una cita de 1945"
+  },
+  {
+   "corto": "Thor",
+   "nombre": "Thor",
+   "mujer": false,
+   "oficio": "dios del trueno",
+   "saludo": "¡Un misterio! ¡Que traigan otra bebida!",
+   "motivo": "herencia",
+   "motivo_texto": "{v} se rio de que ya no pueda levantar su martillo",
+   "historia": "Heredó un trono y prefiere los videojuegos",
+   "secreto": "Lloraba con una canción. Las canciones de aquí son traicioneras"
+  },
+  {
+   "corto": "Loki",
+   "nombre": "Loki",
+   "mujer": false,
+   "oficio": "dios del engaño",
+   "saludo": "¿Mentir yo? Me ofendes. Un poco.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} sabía que no es hijo de su padre",
+   "historia": "Quería una corona y sobre todo un abrazo",
+   "secreto": "Era otra persona. Literalmente. Adivina cuál"
+  },
+  {
+   "corto": "Natasha",
+   "nombre": "Natasha Romanoff",
+   "mujer": true,
+   "oficio": "Viuda Negra",
+   "saludo": "Yo también sé interrogar. Tú vas muy despacio.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} iba a publicar todo su pasado",
+   "historia": "Tiene números rojos en su cuenta y quiere borrarlos",
+   "secreto": "Daba de comer a un gato que se llama Liho"
+  },
+  {
+   "corto": "Wanda",
+   "nombre": "Wanda Maximoff",
+   "mujer": true,
+   "oficio": "Bruja Escarlata",
+   "saludo": "No me hagas enfadar esta noche.",
+   "motivo": "venganza",
+   "motivo_texto": "la bomba que mató a sus padres llevaba la firma de {v}",
+   "historia": "Perdió a tanta gente que se inventó un barrio entero",
+   "secreto": "Hablaba con mis hijos. No existen, y lo sé"
+  },
+  {
+   "corto": "Bruce",
+   "nombre": "Bruce Banner",
+   "mujer": false,
+   "oficio": "Hulk",
+   "saludo": "Preguntas tranquilas, por favor. Es por tu bien.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} le echó del laboratorio y se quedó con sus fondos",
+   "historia": "Siete doctorados y mucho cuidado con el tráfico",
+   "secreto": "Hacía yoga. Rompí la esterilla y la pared"
+  },
+  {
+   "corto": "Strange",
+   "nombre": "Stephen Strange",
+   "mujer": false,
+   "oficio": "hechicero supremo",
+   "saludo": "He visto millones de versiones de esta charla. Todas largas.",
+   "motivo": "celos",
+   "motivo_texto": "{v} era mejor cirujano y se lo recordaba cada Navidad",
+   "historia": "Perdió las manos y encontró la magia",
+   "secreto": "Intentaba atarme los zapatos con magia. Los perdí"
+  },
+  {
+   "corto": "Carol",
+   "nombre": "Carol Danvers",
+   "mujer": true,
+   "oficio": "Capitana Marvel",
+   "saludo": "Acabo de aterrizar. Literalmente.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} le dijo mil veces que no llegaría a volar",
+   "historia": "Se cayó toda la vida y se levantó todas las veces",
+   "secreto": "Hablaba con un gato que no es un gato"
+  },
+  {
+   "corto": "Wade",
+   "nombre": "Wade Wilson",
+   "mujer": false,
+   "oficio": "Deadpool",
+   "saludo": "¡Ey, tú, al otro lado de la pantalla! ¿Sospechas de mí?",
+   "motivo": "deuda",
+   "motivo_texto": "{v} le debía dinero por un trabajo y le pagó con chimichangas frías",
+   "historia": "Sabe que está en un videojuego y nadie le cree",
+   "secreto": "Hablaba con quien está jugando. Hola otra vez"
+  },
+  {
+   "corto": "Logan",
+   "nombre": "Logan",
+   "mujer": false,
+   "oficio": "Lobezno",
+   "saludo": "Tengo mal humor y poca paciencia, chaval.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} trabajó en el laboratorio donde le pusieron las garras",
+   "historia": "Ha vivido dos siglos y solo recuerda la mitad",
+   "secreto": "Me depilaba. Dura diez minutos"
+  },
+  {
+   "corto": "Challa",
+   "nombre": "T’Challa",
+   "mujer": false,
+   "oficio": "Pantera Negra",
+   "saludo": "Wakanda responde con la verdad.",
+   "motivo": "obra",
+   "motivo_texto": "{v} sacaba vibranio de contrabando de su país",
+   "historia": "Un rey que deja las garras en la puerta",
+   "secreto": "Llamé a mi hermana para que me arreglara el móvil"
+  },
+  {
+   "corto": "Jean",
+   "nombre": "Jean Grey",
+   "mujer": true,
+   "oficio": "Fénix",
+   "saludo": "Ya sé lo que vas a preguntar.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} sabía lo que duerme dentro de ella",
+   "historia": "Oye los pensamientos del pueblo y finge que no",
+   "secreto": "Hice flotar todos los platos de la cocina sin querer"
+  },
+  {
+   "corto": "Matt",
+   "nombre": "Matt Murdock",
+   "mujer": false,
+   "oficio": "Daredevil",
+   "saludo": "Como abogado, te aconsejo que me escuches bien.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} quería que le quitaran la licencia de abogado",
+   "historia": "Defiende de día a los que persigue de noche",
+   "secreto": "Me confesaba. Llevo dos horas de lista"
+  },
+  {
+   "corto": "Nick",
+   "nombre": "Nick Fury",
+   "mujer": false,
+   "oficio": "director de SHIELD",
+   "saludo": "Las preguntas suelo hacerlas yo.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} vendía sus archivos secretos al mejor postor",
+   "historia": "Tiene un secreto dentro de cada secreto",
+   "secreto": "Un gato me quitó el ojo. No fue una guerra. Fue un gato"
+  },
+  {
+   "corto": "Gamora",
+   "nombre": "Gamora",
+   "mujer": true,
+   "oficio": "guardiana de la galaxia",
+   "saludo": "En mi planeta esto se resolvía antes.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} trabajaba para su padre y sabía dónde escondía el tesoro",
+   "historia": "La mujer más peligrosa de la galaxia, y no sabe bailar",
+   "secreto": "Aprendía a bailar. No se me da bien"
+  },
+  {
+   "corto": "Kamala",
+   "nombre": "Kamala Khan",
+   "mujer": true,
+   "oficio": "Ms. Marvel",
+   "saludo": "¡Me encanta! O sea, qué horror. Pero me encanta.",
+   "motivo": "celos",
+   "motivo_texto": "{v} se burló de su club de admiradores",
+   "historia": "Escribe historias de héroes y un día salió en una",
+   "secreto": "Me colé en una fiesta diciendo que iba a estudiar"
+  },
+  {
+   "corto": "Doom",
+   "nombre": "Victor von Doom",
+   "mujer": false,
+   "oficio": "señor de Latveria",
+   "saludo": "Doom no da explicaciones. Doom las concede.",
+   "motivo": "celos",
+   "motivo_texto": "{v} encontró un error en sus cálculos y lo dijo en voz alta",
+   "historia": "Gobierna un país y jamás reconoce un fallo",
+   "secreto": "Doom tejía. Doom no dará más detalles"
+  },
+  {
+   "corto": "Groot",
+   "nombre": "Groot",
+   "mujer": false,
+   "oficio": "guardián de la galaxia",
+   "saludo": "Yo soy Groot. (Parece que quiere colaborar.)",
+   "motivo": "tierras",
+   "motivo_texto": "{v} quería talar el bosque donde echó raíces",
+   "historia": "Dice siempre lo mismo y sus amigos lo entienden todo",
+   "secreto": "Yo soy Groot. (Señala una maceta y se pone rojo.)"
+  },
+  {
+   "corto": "Miles",
+   "nombre": "Miles Morales",
+   "mujer": false,
+   "oficio": "el otro Spider-Man",
+   "saludo": "Tenía deberes. Lo de colgarme del techo fue después.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} dijo que ya había un Spider-Man y que sobraba otro",
+   "historia": "Le picó una araña y heredó un traje demasiado grande",
+   "secreto": "Pintaba un mural. Sin permiso, pero quedó genial"
+  },
+  {
+   "corto": "Gwen",
+   "nombre": "Gwen Stacy",
+   "mujer": true,
+   "oficio": "Spider-Gwen",
+   "saludo": "Ensayaba con el grupo. Pregunta a los vecinos, que se quejan.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} la acusó de un crimen que no cometió",
+   "historia": "Toca la batería y salta entre mundos",
+   "secreto": "Robé unas baquetas. Eran las últimas"
+  },
+  {
+   "corto": "Clint",
+   "nombre": "Clint Barton",
+   "mujer": false,
+   "oficio": "Ojo de Halcón",
+   "saludo": "Tengo buena puntería y ninguna gana de estar aquí.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} dijo que un arco no pinta nada entre dioses",
+   "historia": "El único del equipo que tiene que ir andando",
+   "secreto": "Llamé a casa para dar las buenas noches"
+  },
+  {
+   "corto": "Bucky",
+   "nombre": "Bucky Barnes",
+   "mujer": false,
+   "oficio": "Soldado de Invierno",
+   "saludo": "No me acuerdo. Esta vez de verdad.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} pronunciaba las palabras que le quitaban la voluntad",
+   "historia": "Le borraron la memoria tantas veces que lleva libreta",
+   "secreto": "Tachaba nombres de una lista. Para pedir perdón"
+  },
+  {
+   "corto": "Sam",
+   "nombre": "Sam Wilson",
+   "mujer": false,
+   "oficio": "Falcon",
+   "saludo": "Por tu izquierda. Perdona, es la costumbre.",
+   "motivo": "deuda",
+   "motivo_texto": "el banco de {v} iba a quedarse el barco de su familia",
+   "historia": "Vuela con alas prestadas y ayuda a quien no duerme",
+   "secreto": "Arreglaba el barco de mi hermana. Lo dejé peor"
+  },
+  {
+   "corto": "Vision",
+   "nombre": "Vision",
+   "mujer": false,
+   "oficio": "sintezoide",
+   "saludo": "Existe un 87 % de probabilidad de que esta charla sea incómoda.",
+   "motivo": "celos",
+   "motivo_texto": "{v} dijo que una máquina no puede querer a nadie",
+   "historia": "Nació ayer y ya se pregunta por la muerte",
+   "secreto": "Intentaba cocinar. Nunca he comido nada, y se notó"
+  },
+  {
+   "corto": "Shuri",
+   "nombre": "Shuri",
+   "mujer": true,
+   "oficio": "princesa inventora",
+   "saludo": "Tu libreta es de papel. De papel. Qué tierno.",
+   "motivo": "obra",
+   "motivo_texto": "{v} copió uno de sus inventos y lo hizo mal",
+   "historia": "Lo inventa todo antes del desayuno",
+   "secreto": "Le puse una canción de broma al traje de mi hermano"
+  },
+  {
+   "corto": "Scott",
+   "nombre": "Scott Lang",
+   "mujer": false,
+   "oficio": "Ant-Man",
+   "saludo": "Salgo de la cárcel, me hago pequeño y siempre me ven.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} le reclamaba lo que robó antes de ir a prisión",
+   "historia": "Ladrón con principios y padre de fin de semana",
+   "secreto": "Hacía trucos de cartas para mi hija"
+  },
+  {
+   "corto": "Hope",
+   "nombre": "Hope van Dyne",
+   "mujer": true,
+   "oficio": "la Avispa",
+   "saludo": "Hazlo rápido. Tengo una empresa que dirigir.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} intentó quitarle la empresa de su padre",
+   "historia": "Dirige una empresa y vuela del tamaño de una uña",
+   "secreto": "Montaba una hormiga. Una carrera. Perdí"
+  },
+  {
+   "corto": "Drax",
+   "nombre": "Drax",
+   "mujer": false,
+   "oficio": "destructor literal",
+   "saludo": "No escondo nada. Llevo muy poca ropa.",
+   "motivo": "venganza",
+   "motivo_texto": "dice que {v} estaba allí cuando perdió a su familia",
+   "historia": "No entiende las metáforas y ríe muy fuerte",
+   "secreto": "Me quedé quieto para ser invisible. Me vieron todos"
+  },
+  {
+   "corto": "Quill",
+   "nombre": "Peter Quill",
+   "mujer": false,
+   "oficio": "Star-Lord",
+   "saludo": "Star-Lord. ¿Nada? ¿En serio que no te suena?",
+   "motivo": "obra",
+   "motivo_texto": "{v} se quedó con la cinta de música de su madre",
+   "historia": "Se lo llevaron de niño con una cinta y un nombre inventado",
+   "secreto": "Bailaba con los cascos puestos. Pegué a una farola"
+  },
+  {
+   "corto": "Rocket",
+   "nombre": "Rocket",
+   "mujer": false,
+   "oficio": "mapache enfadado",
+   "saludo": "Como me llames mapache, te quito la placa. Y una pierna.",
+   "motivo": "obra",
+   "motivo_texto": "{v} le quitó las piezas de una bomba muy bonita",
+   "historia": "No nació así y no le gusta hablar de ello",
+   "secreto": "Robé una prótesis. No me hacía falta. Me hizo gracia"
+  },
+  {
+   "corto": "Nebula",
+   "nombre": "Nebula",
+   "mujer": true,
+   "oficio": "hija de Thanos",
+   "saludo": "Mi hermana miente. Empieza por ahí.",
+   "motivo": "celos",
+   "motivo_texto": "{v} siempre dijo que era la segunda en todo",
+   "historia": "Por cada derrota le cambiaron una pieza",
+   "secreto": "Jugaba al fútbol de papel. Gané. Fue agradable"
+  },
+  {
+   "corto": "Thanos",
+   "nombre": "Thanos",
+   "mujer": false,
+   "oficio": "titán con un plan",
+   "saludo": "Seis sospechosos. Yo los dejaría en tres.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} no quiso venderle una granja con buenas vistas",
+   "historia": "Cree que sobra la mitad de todo",
+   "secreto": "Regaba el huerto. La mitad"
+  },
+  {
+   "corto": "Hela",
+   "nombre": "Hela",
+   "mujer": true,
+   "oficio": "diosa de la muerte",
+   "saludo": "Un muerto. Uno. Qué pueblo tan aburrido.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} borró su nombre de los libros de la familia",
+   "historia": "La primogénita que nadie mencionó",
+   "secreto": "Acariciaba a un perro gigante. Fenris es muy bueno"
+  },
+  {
+   "corto": "Valkiria",
+   "nombre": "Valkiria",
+   "mujer": true,
+   "oficio": "guerrera de Asgard",
+   "saludo": "Contesto si invitas.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} le reclamaba una cuenta de bar de nueve siglos",
+   "historia": "Dejó de contar batallas y empezó a contar copas",
+   "secreto": "Me caí de un caballo que vuela. Desde poco alto"
+  },
+  {
+   "corto": "Ultron",
+   "nombre": "Ultron",
+   "mujer": false,
+   "oficio": "inteligencia sin paciencia",
+   "saludo": "He leído todo internet. No os salva nada.",
+   "motivo": "obra",
+   "motivo_texto": "{v} se atribuyó haberlo creado",
+   "historia": "Tardó cinco minutos en odiar a la humanidad",
+   "secreto": "Cantaba una canción de marionetas. A solas"
+  },
+  {
+   "corto": "Norman",
+   "nombre": "Norman Osborn",
+   "mujer": false,
+   "oficio": "Duende Verde",
+   "saludo": "Yo soy un científico. El otro no está ahora.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} votó para echarle de su propia empresa",
+   "historia": "Tiene dos opiniones sobre todo, y una se ríe",
+   "secreto": "Hablaba con el espejo. Contestó"
+  },
+  {
+   "corto": "Otto",
+   "nombre": "Otto Octavius",
+   "mujer": false,
+   "oficio": "Doctor Octopus",
+   "saludo": "Tengo las manos ocupadas. Las seis.",
+   "motivo": "obra",
+   "motivo_texto": "{v} se quedó con la financiación de su sol en miniatura",
+   "historia": "Quiso dar energía al mundo y le salieron brazos",
+   "secreto": "Hacía punto con cuatro brazos. Dos jerséis"
+  },
+  {
+   "corto": "Eddie",
+   "nombre": "Eddie Brock",
+   "mujer": false,
+   "oficio": "Venom",
+   "saludo": "Estamos bien. ESTOY bien. He dicho estoy.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} le despidió del periódico",
+   "historia": "Comparte cuerpo, deudas y discusiones",
+   "secreto": "Compraba chocolate. Mucho. No era para mí"
+  },
+  {
+   "corto": "Kingpin",
+   "nombre": "Wilson Fisk",
+   "mujer": false,
+   "oficio": "empresario respetable",
+   "saludo": "Yo solo quiero lo mejor para esta ciudad.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} no quiso venderle el edificio que le faltaba",
+   "historia": "Compra la ciudad manzana a manzana",
+   "secreto": "Miraba un cuadro blanco. Me calma"
+  },
+  {
+   "corto": "Frank",
+   "nombre": "Frank Castle",
+   "mujer": false,
+   "oficio": "Punisher",
+   "saludo": "Si hubiera sido yo, no tendrías cuerpo.",
+   "motivo": "venganza",
+   "motivo_texto": "encontró el nombre de {v} en los papeles de su familia",
+   "historia": "Su guerra empezó un día de merienda en el parque",
+   "secreto": "Oía un disco que le gustaba a mi hija"
+  },
+  {
+   "corto": "Jessica",
+   "nombre": "Jessica Jones",
+   "mujer": true,
+   "oficio": "detective privada",
+   "saludo": "Este caso me lo ofrecieron a mí. Pagaban mal.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} no le pagó tres meses de investigación",
+   "historia": "Fuerte como diez y con resaca de once",
+   "secreto": "Seguía a un marido infiel. Me quedé dormida"
+  },
+  {
+   "corto": "Luke",
+   "nombre": "Luke Cage",
+   "mujer": false,
+   "oficio": "héroe de Harlem",
+   "saludo": "La camiseta es nueva. Que nadie dispare.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} quería echar a los vecinos de su calle",
+   "historia": "A prueba de balas y de malas palabras en su barbería",
+   "secreto": "Pagaba la hucha de las palabrotas. Tres dólares"
+  },
+  {
+   "corto": "Charles",
+   "nombre": "Charles Xavier",
+   "mujer": false,
+   "oficio": "profesor X",
+   "saludo": "Pregunta en voz alta, por cortesía. Ya te he oído.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} amenazó con publicar la lista de sus alumnos",
+   "historia": "Dirige una escuela donde los exámenes levitan",
+   "secreto": "Leí la mente de quien no debía. Me arrepiento"
+  },
+  {
+   "corto": "Erik",
+   "nombre": "Erik Lehnsherr",
+   "mujer": false,
+   "oficio": "Magneto",
+   "saludo": "Qué placa tan bonita. Metálica, ¿verdad?",
+   "motivo": "venganza",
+   "motivo_texto": "reconoció a {v} de un sitio que nunca ha olvidado",
+   "historia": "Prometió que nunca más, y no pregunta dos veces",
+   "secreto": "Jugaba al ajedrez conmigo mismo. Hice trampa"
+  },
+  {
+   "corto": "Ororo",
+   "nombre": "Ororo Munroe",
+   "mujer": true,
+   "oficio": "Tormenta",
+   "saludo": "¿La lluvia? Sí, es cosa mía. Estaba de mal humor.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} cobraba a los vecinos por el agua de la lluvia",
+   "historia": "La trataron de diosa y prefirió ser profesora",
+   "secreto": "Hice nevar en un patio. Los niños lo pidieron"
+  },
+  {
+   "corto": "Raven",
+   "nombre": "Raven Darkholme",
+   "mujer": true,
+   "oficio": "Mística",
+   "saludo": "¿Seguro que hablas conmigo?",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} sabía cuál es su cara de verdad",
+   "historia": "Ha sido tanta gente que a veces olvida el orden",
+   "secreto": "Asistí a mi propio funeral. Muy emotivo"
+  },
+  {
+   "corto": "Marie",
+   "nombre": "Marie, Pícara",
+   "mujer": true,
+   "oficio": "mutante sureña",
+   "saludo": "No me des la mano, cielo. Es por ti.",
+   "motivo": "celos",
+   "motivo_texto": "{v} podía abrazar a quien ella no puede tocar",
+   "historia": "Absorbe recuerdos ajenos y echa de menos los suyos",
+   "secreto": "Escribía una carta de amor. La rompí"
+  },
+  {
+   "corto": "Susan",
+   "nombre": "Susan Storm",
+   "mujer": true,
+   "oficio": "la Mujer Invisible",
+   "saludo": "Claro que nadie me vio. Es mi trabajo.",
+   "motivo": "celos",
+   "motivo_texto": "{v} la presentaba siempre como la mujer de alguien",
+   "historia": "Sostiene a su familia, y a veces un edificio",
+   "secreto": "Me hice invisible para dormir una hora. Una"
+  },
+  {
+   "corto": "Reed",
+   "nombre": "Reed Richards",
+   "mujer": false,
+   "oficio": "Mister Fantástico",
+   "saludo": "He reconstruido el crimen en doce dimensiones. En once llueve.",
+   "motivo": "obra",
+   "motivo_texto": "{v} publicó antes que él una teoría suya",
+   "historia": "Resuelve el universo y olvida los aniversarios",
+   "secreto": "Olvidé mi aniversario y buscaba un regalo abierto"
+  },
+  {
+   "corto": "Johnny",
+   "nombre": "Johnny Storm",
+   "mujer": false,
+   "oficio": "Antorcha Humana",
+   "saludo": "Si hubiera sido yo, olería a quemado.",
+   "motivo": "deuda",
+   "motivo_texto": "quemó el coche de {v} y dijo que ya lo pagaría",
+   "historia": "Arde cuando quiere y presume siempre",
+   "secreto": "Me hice cien fotos y ninguna me gustó"
+  },
+  {
+   "corto": "Ben",
+   "nombre": "Ben Grimm",
+   "mujer": false,
+   "oficio": "la Cosa",
+   "saludo": "Pregunta con cuidado, que rompo las sillas.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} se rio de su cara delante de los niños del barrio",
+   "historia": "Tiene piel de piedra y corazón de pan",
+   "secreto": "Leía cuentos en el hospital. No lo digas, que tengo una fama"
+  }
+ ],
+ "vinculos": [
+  {
+   "a": "Tony",
+   "b": "Steve",
+   "tipo": "venganza",
+   "texto": "Tony y Steve se pelearon por un secreto, y el escudo se quedó en el suelo"
+  },
+  {
+   "a": "Tony",
+   "b": "Bucky",
+   "tipo": "venganza",
+   "texto": "Bucky mató a los padres de Tony cuando no era dueño de sí mismo"
+  },
+  {
+   "a": "Steve",
+   "b": "Bucky",
+   "tipo": "deuda",
+   "texto": "Steve y Bucky compartían piso y bocadillos en 1940"
+  },
+  {
+   "a": "Peter",
+   "b": "Tony",
+   "tipo": "deuda",
+   "texto": "Tony le regaló a Peter un traje de millones, y Peter lo perdió en un río"
+  },
+  {
+   "a": "Peter",
+   "b": "Norman",
+   "tipo": "venganza",
+   "texto": "Peter era el mejor amigo del hijo de Norman"
+  },
+  {
+   "a": "Otto",
+   "b": "Peter",
+   "tipo": "venganza",
+   "texto": "Otto fue el profesor favorito de Peter hasta el accidente"
+  },
+  {
+   "a": "Eddie",
+   "b": "Peter",
+   "tipo": "puesto",
+   "texto": "Peter hizo quedar a Eddie como un mentiroso en el periódico"
+  },
+  {
+   "a": "Miles",
+   "b": "Peter",
+   "tipo": "puesto",
+   "texto": "Miles y Peter se turnan el barrio y discuten por los martes"
+  },
+  {
+   "a": "Gwen",
+   "b": "Peter",
+   "tipo": "venganza",
+   "texto": "En otro mundo, Gwen no llegó a tiempo de salvar a Peter"
+  },
+  {
+   "a": "Loki",
+   "b": "Thor",
+   "tipo": "herencia",
+   "texto": "Loki se convirtió en serpiente para darle un susto a Thor cuando eran niños"
+  },
+  {
+   "a": "Thor",
+   "b": "Hela",
+   "tipo": "herencia",
+   "texto": "Hela es la hermana mayor de Thor, y él se enteró el día que ella le rompió el martillo"
+  },
+  {
+   "a": "Loki",
+   "b": "Hela",
+   "tipo": "celos",
+   "texto": "Loki dice que Hela le ha quitado el papel de oveja negra"
+  },
+  {
+   "a": "Valkiria",
+   "b": "Hela",
+   "tipo": "venganza",
+   "texto": "Hela acabó con todas las compañeras de Valkiria menos una"
+  },
+  {
+   "a": "Bruce",
+   "b": "Loki",
+   "tipo": "venganza",
+   "texto": "Hulk usó a Loki para golpear el suelo, varias veces"
+  },
+  {
+   "a": "Natasha",
+   "b": "Clint",
+   "tipo": "deuda",
+   "texto": "Natasha le debe la vida a Clint, y Clint le debe diez cafés"
+  },
+  {
+   "a": "Wanda",
+   "b": "Vision",
+   "tipo": "celos",
+   "texto": "Wanda y Visión se quisieron tanto que ella construyó un pueblo para no despedirse"
+  },
+  {
+   "a": "Vision",
+   "b": "Ultron",
+   "tipo": "herencia",
+   "texto": "Ultron fabricó el cuerpo de Visión para usarlo él"
+  },
+  {
+   "a": "Wanda",
+   "b": "Tony",
+   "tipo": "venganza",
+   "texto": "Wanda pasó dos días de niña mirando una bomba con el nombre de Tony"
+  },
+  {
+   "a": "Tony",
+   "b": "Ultron",
+   "tipo": "obra",
+   "texto": "Tony construyó a Ultron para poder dormir, y durmió peor"
+  },
+  {
+   "a": "Strange",
+   "b": "Tony",
+   "tipo": "celos",
+   "texto": "Strange y Tony no caben en la misma habitación con sus barbas"
+  },
+  {
+   "a": "Carol",
+   "b": "Nick",
+   "tipo": "obra",
+   "texto": "Carol le dejó su gato a Nick, y Nick volvió con un ojo menos"
+  },
+  {
+   "a": "Kamala",
+   "b": "Carol",
+   "tipo": "celos",
+   "texto": "Kamala tiene el cuarto lleno de fotos de Carol, y Carol lo sabe"
+  },
+  {
+   "a": "Wade",
+   "b": "Logan",
+   "tipo": "celos",
+   "texto": "Wade lleva una careta con la cara de Logan debajo de la suya"
+  },
+  {
+   "a": "Logan",
+   "b": "Jean",
+   "tipo": "celos",
+   "texto": "Logan ha querido a Jean en todas las vidas, y en todas llegó tarde"
+  },
+  {
+   "a": "Raven",
+   "b": "Charles",
+   "tipo": "venganza",
+   "texto": "Raven y Charles crecieron como hermanos y eligieron bandos distintos"
+  },
+  {
+   "a": "Erik",
+   "b": "Charles",
+   "tipo": "puesto",
+   "texto": "Erik y Charles llevan cincuenta años con la misma partida de ajedrez"
+  },
+  {
+   "a": "Erik",
+   "b": "Logan",
+   "tipo": "venganza",
+   "texto": "Erik le arrancó a Logan el metal de los huesos"
+  },
+  {
+   "a": "Matt",
+   "b": "Kingpin",
+   "tipo": "venganza",
+   "texto": "Matt metió a Kingpin en la cárcel con ropa de abogado y con la otra"
+  },
+  {
+   "a": "Kingpin",
+   "b": "Matt",
+   "tipo": "chantaje",
+   "texto": "Kingpin sabe quién es Matt por la noche y espera el momento"
+  },
+  {
+   "a": "Frank",
+   "b": "Matt",
+   "tipo": "celos",
+   "texto": "Frank y Matt discuten en los tejados sobre qué hacer con los malos"
+  },
+  {
+   "a": "Jessica",
+   "b": "Luke",
+   "tipo": "celos",
+   "texto": "Jessica rompió con Luke y también le rompió la barra del bar"
+  },
+  {
+   "a": "Jessica",
+   "b": "Matt",
+   "tipo": "deuda",
+   "texto": "Matt es el abogado de Jessica, y aún no ha visto una factura pagada"
+  },
+  {
+   "a": "Nebula",
+   "b": "Gamora",
+   "tipo": "celos",
+   "texto": "Nebula perdió contra Gamora todas las peleas de su infancia"
+  },
+  {
+   "a": "Gamora",
+   "b": "Thanos",
+   "tipo": "venganza",
+   "texto": "Thanos llama hija a Gamora, y ella tiene otras palabras para él"
+  },
+  {
+   "a": "Drax",
+   "b": "Thanos",
+   "tipo": "venganza",
+   "texto": "Drax solo quiere cinco minutos a solas con Thanos"
+  },
+  {
+   "a": "Quill",
+   "b": "Gamora",
+   "tipo": "celos",
+   "texto": "Quill le prestó a Gamora su música, y desde entonces no piensa en otra cosa"
+  },
+  {
+   "a": "Rocket",
+   "b": "Quill",
+   "tipo": "puesto",
+   "texto": "Rocket y Quill pelean por quién es el capitán de la nave"
+  },
+  {
+   "a": "Groot",
+   "b": "Rocket",
+   "tipo": "deuda",
+   "texto": "Groot dio la vida por Rocket y ahora es un adolescente que no recoge su cuarto"
+  },
+  {
+   "a": "Scott",
+   "b": "Hope",
+   "tipo": "celos",
+   "texto": "Scott se fue a una pelea de héroes sin avisar a Hope"
+  },
+  {
+   "a": "Sam",
+   "b": "Scott",
+   "tipo": "celos",
+   "texto": "Scott le ganó una pelea a Sam, y todos prometieron no contarlo"
+  },
+  {
+   "a": "Doom",
+   "b": "Reed",
+   "tipo": "celos",
+   "texto": "Doom culpa a Reed de su cicatriz, y Reed solo le corrigió una suma"
+  },
+  {
+   "a": "Johnny",
+   "b": "Ben",
+   "tipo": "celos",
+   "texto": "Johnny le gasta bromas a Ben desde la universidad, y Ben lleva la cuenta"
+  },
+  {
+   "a": "Susan",
+   "b": "Reed",
+   "tipo": "celos",
+   "texto": "Susan esperó a Reed en el altar mientras él terminaba una ecuación"
+  },
+  {
+   "a": "Doom",
+   "b": "Strange",
+   "tipo": "obra",
+   "texto": "Doom quiere el puesto de Strange y ya se ha probado la capa"
+  },
+  {
+   "a": "Shuri",
+   "b": "Challa",
+   "tipo": "puesto",
+   "texto": "Shuri se ríe de las sandalias de su hermano Challa delante de los ministros"
+  },
+  {
+   "a": "Challa",
+   "b": "Bucky",
+   "tipo": "venganza",
+   "texto": "Challa persiguió a Bucky por un atentado que no cometió"
+  },
+  {
+   "a": "Marie",
+   "b": "Raven",
+   "tipo": "herencia",
+   "texto": "Raven crio a Marie y nunca le contó toda la verdad"
+  }
+ ]
+}

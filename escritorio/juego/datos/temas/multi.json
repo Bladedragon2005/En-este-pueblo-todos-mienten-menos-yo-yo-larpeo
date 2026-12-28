@@ -1,0 +1,346 @@
+{
+ "nombre": "Multiverso",
+ "pueblos": [
+  "El Cruce",
+  "Villa Infinita",
+  "Puerto Paradoja"
+ ],
+ "cruces": [
+  {
+   "de": "anime",
+   "a": "Goku",
+   "con": "marvel",
+   "b": "Thor",
+   "tipo": "celos",
+   "texto": "Goku y Thor se pelearon por diversión y dejaron sin luna a un planeta"
+  },
+  {
+   "de": "anime",
+   "a": "Vegeta",
+   "con": "marvel",
+   "b": "Tony",
+   "tipo": "celos",
+   "texto": "Vegeta dice que la armadura de Tony es trampa, y Tony dice que el pelo de Vegeta también"
+  },
+  {
+   "de": "anime",
+   "a": "Saitama",
+   "con": "marvel",
+   "b": "Thanos",
+   "tipo": "tierras",
+   "texto": "Saitama ganó a Thanos de un golpe porque le tapaba el sol del balcón"
+  },
+  {
+   "de": "anime",
+   "a": "Luffy",
+   "con": "cine",
+   "b": "Jack",
+   "tipo": "obra",
+   "texto": "Luffy se comió el mapa del tesoro de Jack pensando que era una galleta"
+  },
+  {
+   "de": "anime",
+   "a": "Nami",
+   "con": "cine",
+   "b": "Jack",
+   "tipo": "deuda",
+   "texto": "Jack le debe a Nami tres barcos, y ella ya cobra intereses de los intereses"
+  },
+  {
+   "de": "anime",
+   "a": "Zoro",
+   "con": "cine",
+   "b": "Beatrix",
+   "tipo": "celos",
+   "texto": "Zoro y Beatrix comparan espadas y ninguno quiere contar cuántas veces ha perdido"
+  },
+  {
+   "de": "anime",
+   "a": "Light",
+   "con": "cine",
+   "b": "Hannibal",
+   "tipo": "chantaje",
+   "texto": "Hannibal invitó a cenar a Light y supo su secreto antes del postre"
+  },
+  {
+   "de": "anime",
+   "a": "Ryuzaki",
+   "con": "cine",
+   "b": "Clarice",
+   "tipo": "puesto",
+   "texto": "Ryuzaki y Clarice llevaron el mismo caso, y él se comió las pruebas"
+  },
+  {
+   "de": "anime",
+   "a": "Dio",
+   "con": "marvel",
+   "b": "Loki",
+   "tipo": "celos",
+   "texto": "Dio y Loki ensayan juntos entradas triunfales y se odian en secreto"
+  },
+  {
+   "de": "anime",
+   "a": "Satoru",
+   "con": "marvel",
+   "b": "Strange",
+   "tipo": "celos",
+   "texto": "Satoru y Strange discuten quién dobla mejor el espacio, y el pueblo acaba torcido"
+  },
+  {
+   "de": "anime",
+   "a": "Edward",
+   "con": "marvel",
+   "b": "Reed",
+   "tipo": "obra",
+   "texto": "Reed corrigió la tesis de Edward y se le olvidó devolvérsela"
+  },
+  {
+   "de": "anime",
+   "a": "Bulma",
+   "con": "marvel",
+   "b": "Tony",
+   "tipo": "obra",
+   "texto": "Bulma y Tony se acusan de haberse copiado el taller entero"
+  },
+  {
+   "de": "anime",
+   "a": "Conan",
+   "con": "marvel",
+   "b": "Jessica",
+   "tipo": "puesto",
+   "texto": "Conan resuelve gratis los casos por los que Jessica pensaba cobrar"
+  },
+  {
+   "de": "anime",
+   "a": "Deku",
+   "con": "marvel",
+   "b": "Steve",
+   "tipo": "celos",
+   "texto": "Deku tiene un cuaderno entero sobre Steve, con medidas del escudo"
+  },
+  {
+   "de": "anime",
+   "a": "Lelouch",
+   "con": "cine",
+   "b": "Darth",
+   "tipo": "puesto",
+   "texto": "Lelouch y Darth llevan máscara, capa y muy mal lo de la familia"
+  },
+  {
+   "de": "anime",
+   "a": "Usagi",
+   "con": "cine",
+   "b": "Leia",
+   "tipo": "celos",
+   "texto": "Usagi y Leia se copian el peinado desde hace siglos"
+  },
+  {
+   "de": "anime",
+   "a": "Asta",
+   "con": "cine",
+   "b": "Harry",
+   "tipo": "celos",
+   "texto": "Asta no entiende que Harry tenga magia y encima se queje"
+  },
+  {
+   "de": "anime",
+   "a": "Yuno",
+   "con": "cine",
+   "b": "Hermione",
+   "tipo": "celos",
+   "texto": "Yuno y Hermione empataron en el examen y pidieron otro para desempatar"
+  },
+  {
+   "de": "anime",
+   "a": "Shinji",
+   "con": "marvel",
+   "b": "Peter",
+   "tipo": "deuda",
+   "texto": "Peter le prestó a Shinji unos cascos y no ha vuelto a ver a ninguno de los dos"
+  },
+  {
+   "de": "anime",
+   "a": "Anya",
+   "con": "marvel",
+   "b": "Charles",
+   "tipo": "chantaje",
+   "texto": "Anya y Charles se leen la mente a la vez, y los dos piensan en la merienda"
+  },
+  {
+   "de": "anime",
+   "a": "Killua",
+   "con": "marvel",
+   "b": "Natasha",
+   "tipo": "puesto",
+   "texto": "Killua y Natasha aprendieron el oficio de pequeños y nunca hablan de ello"
+  },
+  {
+   "de": "anime",
+   "a": "Jotaro",
+   "con": "marvel",
+   "b": "Wade",
+   "tipo": "chantaje",
+   "texto": "Wade le cuenta a Jotaro el final de su propia historia, y Jotaro se baja la gorra"
+  },
+  {
+   "de": "anime",
+   "a": "Yor",
+   "con": "cine",
+   "b": "Bond",
+   "tipo": "puesto",
+   "texto": "Yor y Bond coincidieron en una azotea con el mismo encargo"
+  },
+  {
+   "de": "anime",
+   "a": "Denji",
+   "con": "cine",
+   "b": "Rocky",
+   "tipo": "deuda",
+   "texto": "Rocky invitó a Denji a comer huevos crudos y Denji pidió repetir"
+  },
+  {
+   "de": "anime",
+   "a": "Sanji",
+   "con": "cine",
+   "b": "Hannibal",
+   "tipo": "venganza",
+   "texto": "Sanji descubrió lo que Hannibal echa al guiso y tiró la olla por la ventana"
+  },
+  {
+   "de": "anime",
+   "a": "Kakashi",
+   "con": "marvel",
+   "b": "Nick",
+   "tipo": "celos",
+   "texto": "Kakashi y Nick solo enseñan un ojo, y cada uno cree que copia el otro"
+  },
+  {
+   "de": "anime",
+   "a": "Itachi",
+   "con": "cine",
+   "b": "Severus",
+   "tipo": "chantaje",
+   "texto": "Itachi y Severus guardan secretos parecidos y se saludan sin decir nada"
+  },
+  {
+   "de": "cine",
+   "a": "Harry",
+   "con": "marvel",
+   "b": "Strange",
+   "tipo": "obra",
+   "texto": "Harry le pidió a Strange la capa prestada, y la capa no quiso volver"
+  },
+  {
+   "de": "cine",
+   "a": "Gandalf",
+   "con": "marvel",
+   "b": "Charles",
+   "tipo": "puesto",
+   "texto": "Gandalf y Charles discuten a quién le queda mejor el papel de anciano sabio"
+  },
+  {
+   "de": "cine",
+   "a": "Joker",
+   "con": "marvel",
+   "b": "Wade",
+   "tipo": "celos",
+   "texto": "El Joker no soporta que Wade haga mejores chistes con peor cara"
+  },
+  {
+   "de": "cine",
+   "a": "Bruno",
+   "con": "marvel",
+   "b": "Tony",
+   "tipo": "celos",
+   "texto": "Bruno y Tony pujan por los mismos edificios para no mirarse a la cara"
+  },
+  {
+   "de": "cine",
+   "a": "Darth",
+   "con": "marvel",
+   "b": "Doom",
+   "tipo": "puesto",
+   "texto": "Darth y Doom reclaman el mismo sastre para sus capas"
+  },
+  {
+   "de": "cine",
+   "a": "Yoda",
+   "con": "marvel",
+   "b": "Groot",
+   "tipo": "tierras",
+   "texto": "Yoda plantó a Groot en su pantano y tuvo que pedirle perdón"
+  },
+  {
+   "de": "cine",
+   "a": "Han",
+   "con": "marvel",
+   "b": "Quill",
+   "tipo": "obra",
+   "texto": "Quill le copió a Han la chaqueta, la sonrisa y las deudas"
+  },
+  {
+   "de": "cine",
+   "a": "Legolas",
+   "con": "marvel",
+   "b": "Clint",
+   "tipo": "celos",
+   "texto": "Legolas y Clint apostaron a ver quién fallaba antes, y siguen en ello"
+  },
+  {
+   "de": "cine",
+   "a": "Indiana",
+   "con": "marvel",
+   "b": "Challa",
+   "tipo": "obra",
+   "texto": "Challa pidió a Indiana que devolviera una máscara que no debía estar en un museo"
+  },
+  {
+   "de": "cine",
+   "a": "Doc",
+   "con": "marvel",
+   "b": "Bruce",
+   "tipo": "obra",
+   "texto": "Doc y Bruce discuten si se puede cambiar el pasado, y uno de los dos ya lo ha hecho"
+  },
+  {
+   "de": "cine",
+   "a": "Forrest",
+   "con": "marvel",
+   "b": "Steve",
+   "tipo": "celos",
+   "texto": "Forrest adelantó a Steve corriendo y ni se dio cuenta"
+  },
+  {
+   "de": "cine",
+   "a": "Ripley",
+   "con": "marvel",
+   "b": "Eddie",
+   "tipo": "venganza",
+   "texto": "Ripley oyó hablar solo a Eddie y fue a por el lanzallamas"
+  },
+  {
+   "de": "cine",
+   "a": "Elsa",
+   "con": "marvel",
+   "b": "Johnny",
+   "tipo": "venganza",
+   "texto": "Elsa apagó a Johnny en una fiesta, y él le derritió la pista de hielo"
+  },
+  {
+   "de": "cine",
+   "a": "Barbie",
+   "con": "marvel",
+   "b": "Wanda",
+   "tipo": "tierras",
+   "texto": "Barbie y Wanda se construyeron un pueblo perfecto en la misma parcela"
+  },
+  {
+   "de": "cine",
+   "a": "Arnold",
+   "con": "marvel",
+   "b": "Ultron",
+   "tipo": "herencia",
+   "texto": "Arnold considera a Ultron un primo del que no se habla en la familia"
+  }
+ ]
+}

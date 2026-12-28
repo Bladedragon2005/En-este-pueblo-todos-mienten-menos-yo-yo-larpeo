@@ -1,0 +1,1002 @@
+{
+ "nombre": "Anime",
+ "pueblos": [
+  "Villa Shonen",
+  "Konohama",
+  "Puerto Grimorio"
+ ],
+ "clima": "petalos",
+ "suelo": "#2a1840",
+ "focos": false,
+ "faro": [
+  34,
+  -138
+ ],
+ "sitios": [
+  {
+   "n": "la estación",
+   "arma": "el martillo de hierro",
+   "rincones": [
+    "Taquilla",
+    "Banco de espera",
+    "Caja de herramientas"
+   ]
+  },
+  {
+   "n": "el puesto de ramen",
+   "arma": "el cuchillo de sushi",
+   "rincones": [
+    "Barra",
+    "Mesa baja",
+    "Barriles de sake"
+   ]
+  },
+  {
+   "n": "la tienda de pociones",
+   "arma": "la poción violeta",
+   "rincones": [
+    "Mostrador",
+    "Estantería de frascos",
+    "Rebotica"
+   ]
+  },
+  {
+   "n": "el santuario",
+   "arma": "el bastón sagrado",
+   "rincones": [
+    "Altar",
+    "Armario sagrado",
+    "Velas"
+   ]
+  },
+  {
+   "n": "la academia ninja",
+   "arma": "la katana de entrenamiento",
+   "rincones": [
+    "Escritorio",
+    "Archivador",
+    "Retrato del maestro"
+   ]
+  },
+  {
+   "n": "la biblioteca de grimorios",
+   "arma": "la cinta ninja",
+   "rincones": [
+    "Mesa de lectura",
+    "Fichero",
+    "Estantería alta"
+   ]
+  },
+  {
+   "n": "el cementerio de espadas",
+   "arma": "el té de flores",
+   "rincones": [
+    "Caseta",
+    "Mausoleo",
+    "Tumba reciente"
+   ]
+  },
+  {
+   "n": "el puerto pirata",
+   "arma": "la cuerda de amarre",
+   "rincones": [
+    "Barca",
+    "Redes",
+    "Puerta del faro"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "corto": "Naruto",
+   "nombre": "Naruto Uzumaki",
+   "mujer": false,
+   "oficio": "ninja de la Hoja",
+   "saludo": "¿Un crimen? ¡Yo lo resuelvo antes que nadie, de veras!",
+   "motivo": "puesto",
+   "motivo_texto": "quería ser jefe de la aldea, y {v} era la persona favorita para el cargo",
+   "historia": "Creció sin familia y ahora saluda a todo el pueblo por su nombre",
+   "secreto": "Repetía ramen por séptima vez. Prometí que serían dos"
+  },
+  {
+   "corto": "Sasuke",
+   "nombre": "Sasuke Uchiha",
+   "mujer": false,
+   "oficio": "ninja renegado",
+   "saludo": "No tengo nada que decirte. Date prisa.",
+   "motivo": "venganza",
+   "motivo_texto": "juró que {v} pagaría por lo que le pasó a su clan",
+   "historia": "El último de una familia de la que nadie habla en voz alta",
+   "secreto": "Entrenaba a escondidas. No quiero que sepan que aún me cuesta"
+  },
+  {
+   "corto": "Goku",
+   "nombre": "Goku",
+   "mujer": false,
+   "oficio": "guerrero saiyan",
+   "saludo": "¡Hola! ¿Tienes algo de comer? Es que pensar me da hambre.",
+   "motivo": "deuda",
+   "motivo_texto": "vació la despensa de {v} en una sola noche y no ha pagado ni un grano de arroz",
+   "historia": "Ha salvado el mundo varias veces y nunca ha tenido trabajo",
+   "secreto": "Me puse a buscar comida y me quedé dormido"
+  },
+  {
+   "corto": "Vegeta",
+   "nombre": "Vegeta",
+   "mujer": false,
+   "oficio": "príncipe de los saiyans",
+   "saludo": "¿Cómo te atreves a interrogar al príncipe de los saiyans?",
+   "motivo": "celos",
+   "motivo_texto": "no soporta que {v} le ganara delante de todo el mundo",
+   "historia": "Un príncipe sin reino que friega los platos cuando nadie mira",
+   "secreto": "Practicaba un baile para el cumpleaños de mi hija. Si lo cuentas, te destruyo"
+  },
+  {
+   "corto": "Luffy",
+   "nombre": "Monkey D. Luffy",
+   "mujer": false,
+   "oficio": "capitán pirata",
+   "saludo": "¡Anda! ¿Quieres unirte a mi tripulación?",
+   "motivo": "obra",
+   "motivo_texto": "dice que {v} le escondió el sombrero, y eso no lo perdona",
+   "historia": "Quiere ser el rey de los piratas y no sabe leer un mapa",
+   "secreto": "Me colé en la despensa. Había carne"
+  },
+  {
+   "corto": "Zoro",
+   "nombre": "Roronoa Zoro",
+   "mujer": false,
+   "oficio": "espadachín pirata",
+   "saludo": "Iba a la taberna. Creo. Este pueblo cambia de sitio.",
+   "motivo": "deuda",
+   "motivo_texto": "debe a {v} cien botellas y los intereses",
+   "historia": "Usa tres espadas y se pierde en una calle recta",
+   "secreto": "Me perdí. Llevaba dos horas buscando la puerta"
+  },
+  {
+   "corto": "Nami",
+   "nombre": "Nami",
+   "mujer": true,
+   "oficio": "navegante pirata",
+   "saludo": "Contestar preguntas se cobra aparte.",
+   "motivo": "obra",
+   "motivo_texto": "descubrió que {v} vendía como suyos los mapas que dibuja ella",
+   "historia": "Dibuja el mapa del mundo y cobra por cada consejo",
+   "secreto": "Contaba mi dinero. Dos veces. Y otra más por gusto"
+  },
+  {
+   "corto": "Asta",
+   "nombre": "Asta",
+   "mujer": false,
+   "oficio": "caballero mágico sin magia",
+   "saludo": "¡No me rindo nunca! ¡Pregunta lo que quieras!",
+   "motivo": "puesto",
+   "motivo_texto": "sueña con ser el Rey Mago, y {v} se reía de él en público",
+   "historia": "No tiene ni gota de magia y grita por diez",
+   "secreto": "Hacía flexiones. Mil. Me da vergüenza no llegar a dos mil"
+  },
+  {
+   "corto": "Yuno",
+   "nombre": "Yuno",
+   "mujer": false,
+   "oficio": "caballero mágico del viento",
+   "saludo": "Que sea breve.",
+   "motivo": "herencia",
+   "motivo_texto": "supo tarde que era de familia noble, y que {v} lo había ocultado",
+   "historia": "Un genio callado que lo aprendió todo compitiendo",
+   "secreto": "Practicaba cómo dar las gracias en voz alta"
+  },
+  {
+   "corto": "Noelle",
+   "nombre": "Noelle Silva",
+   "mujer": true,
+   "oficio": "maga de agua",
+   "saludo": "No es que quiera ayudarte ni nada de eso.",
+   "motivo": "venganza",
+   "motivo_texto": "oyó a {v} llamarla fracaso delante de su familia",
+   "historia": "La noble que falla el tiro y nunca falla a los suyos",
+   "secreto": "Practicaba puntería. Le di a una farola. A dos"
+  },
+  {
+   "corto": "Jotaro",
+   "nombre": "Jotaro Kujo",
+   "mujer": false,
+   "oficio": "estudiante de pocas palabras",
+   "saludo": "Menudo fastidio.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} tenía una foto suya abrazando a un delfín",
+   "historia": "Parece un matón y es biólogo marino",
+   "secreto": "Miraba estrellas de mar. Son interesantes, ¿vale?"
+  },
+  {
+   "corto": "Dio",
+   "nombre": "Dio Brando",
+   "mujer": false,
+   "oficio": "vampiro",
+   "saludo": "¿Esperabas a otra persona? Pues soy yo.",
+   "motivo": "herencia",
+   "motivo_texto": "entró en la familia de {v} solo para quedarse con la mansión",
+   "historia": "Lleva un siglo quejándose de que nadie está a su altura",
+   "secreto": "Ensayaba mi entrada triunfal. La puerta chirría y lo estropea"
+  },
+  {
+   "corto": "Mikasa",
+   "nombre": "Mikasa Ackerman",
+   "mujer": true,
+   "oficio": "exploradora",
+   "saludo": "Si vienes a por mis amigos, date la vuelta.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} le quitó la bufanda y la tiró al barro",
+   "historia": "Protege a los suyos aunque no se lo pidan",
+   "secreto": "Remendaba mi bufanda. No quiero que nadie la vea rota"
+  },
+  {
+   "corto": "Levi",
+   "nombre": "Levi Ackerman",
+   "mujer": false,
+   "oficio": "capitán de exploradores",
+   "saludo": "Límpiate los zapatos antes de entrar.",
+   "motivo": "tierras",
+   "motivo_texto": "limpió la casa del bosque durante años, y {v} quería derribarla",
+   "historia": "El soldado más fuerte y el más maniático de la limpieza",
+   "secreto": "Fregaba suelos ajenos. No podía dormir sabiendo cómo estaban"
+  },
+  {
+   "corto": "Tanjiro",
+   "nombre": "Tanjiro Kamado",
+   "mujer": false,
+   "oficio": "cazador de demonios",
+   "saludo": "Hueles a buena persona. Te ayudaré.",
+   "motivo": "venganza",
+   "motivo_texto": "su olfato le decía que {v} estuvo la noche en que perdió a su familia",
+   "historia": "Vendía carbón y pide perdón hasta a quien persigue",
+   "secreto": "Rezaba por alguien que no se lo merecía"
+  },
+  {
+   "corto": "Light",
+   "nombre": "Light Yagami",
+   "mujer": false,
+   "oficio": "estudiante modelo",
+   "saludo": "Qué casualidad, a mí también se me da bien resolver crímenes.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} encontró un cuaderno suyo lleno de nombres",
+   "historia": "Sacaba dieces y se aburría de ser perfecto",
+   "secreto": "Compraba patatas fritas. Las como de una manera especial"
+  },
+  {
+   "corto": "Saitama",
+   "nombre": "Saitama",
+   "mujer": false,
+   "oficio": "héroe por afición",
+   "saludo": "¿Vas a tardar mucho? Hoy hay rebajas en el súper.",
+   "motivo": "celos",
+   "motivo_texto": "él hace el trabajo y {v} se lleva los aplausos",
+   "historia": "Vence a cualquiera de un golpe y vive pendiente de las ofertas",
+   "secreto": "Se me pasaron las rebajas y lloré un poco"
+  },
+  {
+   "corto": "Usagi",
+   "nombre": "Usagi Tsukino",
+   "mujer": true,
+   "oficio": "guerrera de la luna",
+   "saludo": "¡Me he quedado dormida! ¿Qué ha pasado?",
+   "motivo": "celos",
+   "motivo_texto": "vio a {v} paseando de la mano con su novio",
+   "historia": "Llega tarde a todo, incluso a salvar el mundo",
+   "secreto": "Me comí la tarta que era para la fiesta"
+  },
+  {
+   "corto": "Bulma",
+   "nombre": "Bulma",
+   "mujer": true,
+   "oficio": "inventora",
+   "saludo": "Tengo un radar para casi todo. Para asesinos, todavía no.",
+   "motivo": "obra",
+   "motivo_texto": "{v} patentó el invento que ella dibujó en una servilleta",
+   "historia": "Inventa máquinas imposibles y las guarda en cápsulas",
+   "secreto": "Probaba una máquina del tiempo. Solo se movió el reloj"
+  },
+  {
+   "corto": "Hinata",
+   "nombre": "Hinata Hyuga",
+   "mujer": true,
+   "oficio": "ninja de la Hoja",
+   "saludo": "Yo… yo no quería molestar a nadie.",
+   "motivo": "herencia",
+   "motivo_texto": "su familia iba a entregar su lugar a {v}",
+   "historia": "Habla bajito y ve a través de las paredes",
+   "secreto": "Tejía una bufanda para alguien. No, no diré para quién"
+  },
+  {
+   "corto": "Satoru",
+   "nombre": "Satoru Gojo",
+   "mujer": false,
+   "oficio": "hechicero",
+   "saludo": "Tranquilo, que ya estoy aquí yo.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} movía hilos para echarle de la escuela",
+   "historia": "El más fuerte, y lo dice antes que tú",
+   "secreto": "Compraba dulces en la otra punta del pueblo. No pienso compartirlos"
+  },
+  {
+   "corto": "Edward",
+   "nombre": "Edward Elric",
+   "mujer": false,
+   "oficio": "alquimista de acero",
+   "saludo": "¿A quién llamas bajito?",
+   "motivo": "obra",
+   "motivo_texto": "{v} se llevó el libro de alquimia que busca desde niño",
+   "historia": "Perdió un brazo por no aceptar un adiós",
+   "secreto": "Bebía leche para crecer. No se lo digas a nadie"
+  },
+  {
+   "corto": "Itachi",
+   "nombre": "Itachi Uchiha",
+   "mujer": false,
+   "oficio": "ninja en la sombra",
+   "saludo": "Todo lo que ves aquí podría ser una ilusión.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} sabía la verdad sobre su clan y le ponía precio",
+   "historia": "Todos le creen un traidor, y él prefiere que siga así",
+   "secreto": "Vigilaba a mi hermano pequeño desde lejos"
+  },
+  {
+   "corto": "Sakura",
+   "nombre": "Sakura Haruno",
+   "mujer": true,
+   "oficio": "ninja médica",
+   "saludo": "Examiné el cuerpo por encima. No te va a gustar.",
+   "motivo": "celos",
+   "motivo_texto": "lleva años oyendo que {v} es mejor que ella",
+   "historia": "Cura a la gente y rompe paredes con la misma mano",
+   "secreto": "Rompí una pared. Fue sin querer. Casi"
+  },
+  {
+   "corto": "Kakashi",
+   "nombre": "Kakashi Hatake",
+   "mujer": false,
+   "oficio": "maestro ninja",
+   "saludo": "Perdona el retraso. Me crucé con un gato negro.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} le prestó dinero para novelas y nunca lo recuperó",
+   "historia": "Llega tarde a todo con una excusa distinta",
+   "secreto": "Leía una novela romántica. El capítulo doce me pudo"
+  },
+  {
+   "corto": "Piccolo",
+   "nombre": "Piccolo",
+   "mujer": false,
+   "oficio": "maestro de Namek",
+   "saludo": "Medito. O meditaba.",
+   "motivo": "tierras",
+   "motivo_texto": "meditaba en una cascada que {v} acaba de comprar",
+   "historia": "Fue el malo del cuento y acabó de canguro",
+   "secreto": "Aprendía a conducir. Suspendí otra vez"
+  },
+  {
+   "corto": "Freezer",
+   "nombre": "Freezer",
+   "mujer": false,
+   "oficio": "emperador del espacio",
+   "saludo": "Qué pueblo tan encantador. Sería una pena que le pasara algo.",
+   "motivo": "tierras",
+   "motivo_texto": "le quiso comprar el planeta a {v} y recibió una carcajada",
+   "historia": "Vende planetas y nunca da garantía",
+   "secreto": "Practicaba cómo parecer amable. Es agotador"
+  },
+  {
+   "corto": "Trunks",
+   "nombre": "Trunks",
+   "mujer": false,
+   "oficio": "viajero del futuro",
+   "saludo": "En mi época, esta noche sale en los libros.",
+   "motivo": "venganza",
+   "motivo_texto": "en su futuro, {v} es quien lo estropea todo",
+   "historia": "Vino del futuro con una espada y malas noticias",
+   "secreto": "Quería ver a mis padres de jóvenes. Discutían"
+  },
+  {
+   "corto": "Sanji",
+   "nombre": "Sanji",
+   "mujer": false,
+   "oficio": "cocinero pirata",
+   "saludo": "Si tienes hambre, primero come. Luego hablamos.",
+   "motivo": "celos",
+   "motivo_texto": "{v} dijo en público que su sopa estaba sosa",
+   "historia": "Nunca deja a nadie con hambre, ni a sus enemigos",
+   "secreto": "Cocinaba para quien no puede pagar. Que no se entere nadie"
+  },
+  {
+   "corto": "Robin",
+   "nombre": "Nico Robin",
+   "mujer": true,
+   "oficio": "arqueóloga pirata",
+   "saludo": "Qué bonito cementerio. Lo digo de verdad.",
+   "motivo": "obra",
+   "motivo_texto": "{v} vendió unas piedras antiguas que ella había descifrado",
+   "historia": "Lee lenguas muertas y hace chistes siniestros",
+   "secreto": "Copiaba la inscripción de una tumba. Es un pasatiempo como otro"
+  },
+  {
+   "corto": "Yami",
+   "nombre": "Yami Sukehiro",
+   "mujer": false,
+   "oficio": "capitán de los Toros Negros",
+   "saludo": "Supera tus límites, inspector. Ahora mismo.",
+   "motivo": "deuda",
+   "motivo_texto": "apostó con {v} el sueldo de todo su equipo",
+   "historia": "Vino en barco desde muy lejos y se quedó por cabezota",
+   "secreto": "Perdí a las cartas hasta la camisa. Literalmente"
+  },
+  {
+   "corto": "Vanessa",
+   "nombre": "Vanessa Enoteca",
+   "mujer": true,
+   "oficio": "bruja del hilo",
+   "saludo": "El destino es un hilo. El tuyo está enredado.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} sabía de qué bosque se escapó",
+   "historia": "Cambió una jaula por un vaso de vino",
+   "secreto": "Leía el destino de un gato. Le va mejor que a mí"
+  },
+  {
+   "corto": "Joseph",
+   "nombre": "Joseph Joestar",
+   "mujer": false,
+   "oficio": "timador profesional",
+   "saludo": "Lo siguiente que vas a decir es «no me lo creo».",
+   "motivo": "deuda",
+   "motivo_texto": "vendió a {v} un puente que no era suyo",
+   "historia": "Gana todas las peleas huyendo a tiempo",
+   "secreto": "Preparaba una broma con cuerda. Salió regular"
+  },
+  {
+   "corto": "Giorno",
+   "nombre": "Giorno Giovanna",
+   "mujer": false,
+   "oficio": "joven capo",
+   "saludo": "Yo también tengo un sueño: irme a dormir.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} se interponía entre él y el mando de la ciudad",
+   "historia": "Quiere limpiar los bajos fondos desde dentro",
+   "secreto": "Plantaba flores donde había basura"
+  },
+  {
+   "corto": "Eren",
+   "nombre": "Eren Jaeger",
+   "mujer": false,
+   "oficio": "soldado de los muros",
+   "saludo": "Este pueblo también tiene muros. Solo que no se ven.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} mandaba cerrar la puerta por la que quería salir",
+   "historia": "Solo quería ver el mar",
+   "secreto": "Miraba el mar. Pensé que me sentiría mejor"
+  },
+  {
+   "corto": "Armin",
+   "nombre": "Armin Arlert",
+   "mujer": false,
+   "oficio": "estratega",
+   "saludo": "He calculado tres teorías. Ninguna me deja dormir.",
+   "motivo": "obra",
+   "motivo_texto": "{v} se llevó el libro de su abuelo sobre el mundo exterior",
+   "historia": "Lee mapas de sitios que nadie ha visto",
+   "secreto": "Lloraba por un amigo. No sé si lo sigue siendo"
+  },
+  {
+   "corto": "Nezuko",
+   "nombre": "Nezuko Kamado",
+   "mujer": true,
+   "oficio": "demonio de buen corazón",
+   "saludo": "¡Mmm! (Señala la puerta y asiente muy seria.)",
+   "motivo": "venganza",
+   "motivo_texto": "se pone a gruñir cada vez que oye el nombre de {v}",
+   "historia": "Duerme en una caja y protege a su hermano",
+   "secreto": "(Dibuja una luna, un paseo y un helado.) Mmm"
+  },
+  {
+   "corto": "Zenitsu",
+   "nombre": "Zenitsu Agatsuma",
+   "mujer": false,
+   "oficio": "cazador del trueno",
+   "saludo": "¡No me mates! Ah, que eres de los buenos.",
+   "motivo": "celos",
+   "motivo_texto": "{v} se casó con la persona a la que él pidió matrimonio nueve veces",
+   "historia": "Tiembla despierto y es temible dormido",
+   "secreto": "Me escondí debajo de un banco. Toda la hora"
+  },
+  {
+   "corto": "Ryuzaki",
+   "nombre": "Ryuzaki",
+   "mujer": false,
+   "oficio": "detective sin dormir",
+   "saludo": "Hay un cinco por ciento de posibilidades de que seas tú.",
+   "motivo": "celos",
+   "motivo_texto": "{v} resolvió un caso antes que él",
+   "historia": "Resuelve crímenes imposibles a base de azúcar",
+   "secreto": "Robé una tarta entera. Mi rendimiento baja sin glucosa"
+  },
+  {
+   "corto": "Gon",
+   "nombre": "Gon Freecss",
+   "mujer": false,
+   "oficio": "aprendiz de cazador",
+   "saludo": "¿Puedo ayudarte a investigar? ¡Porfa!",
+   "motivo": "venganza",
+   "motivo_texto": "{v} sabía dónde estaba su padre y no se lo dijo",
+   "historia": "Busca a su padre por medio mundo y hace amigos por el camino",
+   "secreto": "Pescaba. Quería ganar una apuesta"
+  },
+  {
+   "corto": "Killua",
+   "nombre": "Killua Zoldyck",
+   "mujer": false,
+   "oficio": "heredero de asesinos",
+   "saludo": "En mi familia esto se habría hecho más limpio.",
+   "motivo": "herencia",
+   "motivo_texto": "su familia quiere que vuelva, y {v} iba a entregarle",
+   "historia": "Dejó el negocio familiar, que era matar gente",
+   "secreto": "Me gasté la paga de un año en chocolate"
+  },
+  {
+   "corto": "Hisoka",
+   "nombre": "Hisoka",
+   "mujer": false,
+   "oficio": "mago tramposo",
+   "saludo": "Elige una carta. Cualquiera. Ya sé cuál es.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} descubrió todas las cartas que guarda en la manga",
+   "historia": "Solo se divierte cuando puede perder",
+   "secreto": "Construía castillos de naipes. Es mi momento de paz"
+  },
+  {
+   "corto": "Ichigo",
+   "nombre": "Ichigo Kurosaki",
+   "mujer": false,
+   "oficio": "segador sustituto",
+   "saludo": "Veo fantasmas. El de anoche no paraba de hablar.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} quería cerrar la clínica de su familia",
+   "historia": "Estudia de día y despide almas de noche",
+   "secreto": "Perseguía a un fantasma. No, no puedo demostrarlo"
+  },
+  {
+   "corto": "Rukia",
+   "nombre": "Rukia Kuchiki",
+   "mujer": true,
+   "oficio": "segadora de almas",
+   "saludo": "Te he hecho un dibujo del crimen. Es un conejo.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} convenció a su clan de que no era digna del apellido",
+   "historia": "Dibuja fatal y se ofende si te ríes",
+   "secreto": "Dibujaba conejos en una pared. Los borraré"
+  },
+  {
+   "corto": "Spike",
+   "nombre": "Spike Spiegel",
+   "mujer": false,
+   "oficio": "cazarrecompensas",
+   "saludo": "Lo que tenga que pasar, pasará.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} se quedó con la recompensa de su mejor captura",
+   "historia": "Huye de un pasado que le sigue silbando",
+   "secreto": "Perdí la recompensa y la cena. Un martes cualquiera"
+  },
+  {
+   "corto": "Shinji",
+   "nombre": "Shinji Ikari",
+   "mujer": false,
+   "oficio": "piloto a la fuerza",
+   "saludo": "Yo no quería venir. Nunca quiero.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} dijo que cualquiera pilotaría mejor que él",
+   "historia": "Obedece para que alguien le diga que lo hizo bien",
+   "secreto": "Escuchaba la misma canción una y otra vez"
+  },
+  {
+   "corto": "Asuka",
+   "nombre": "Asuka Langley",
+   "mujer": true,
+   "oficio": "piloto estrella",
+   "saludo": "¿Eres tonto? Si fui la mejor también anoche.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} iba a ocupar su asiento de piloto",
+   "historia": "Necesita ser la primera hasta en la cola del pan",
+   "secreto": "Lloré. Dilo por ahí y te arrepentirás"
+  },
+  {
+   "corto": "Lelouch",
+   "nombre": "Lelouch Lamperouge",
+   "mujer": false,
+   "oficio": "príncipe exiliado",
+   "saludo": "Te ordeno que… nada, déjalo. Ya no funciona.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} ayudó a quitarle el trono",
+   "historia": "Planea revoluciones entre clase y clase",
+   "secreto": "Subí unas escaleras y tuve que descansar una hora"
+  },
+  {
+   "corto": "Roy",
+   "nombre": "Roy Mustang",
+   "mujer": false,
+   "oficio": "alquimista de fuego",
+   "saludo": "No me hagas salir. Con lluvia no sirvo para nada.",
+   "motivo": "puesto",
+   "motivo_texto": "quiere llegar a lo más alto, y {v} bloqueaba su ascenso",
+   "historia": "Chasquea los dedos y arde lo que mire",
+   "secreto": "Tenía una cita. No se presentó. Ha sido la lluvia"
+  },
+  {
+   "corto": "Deku",
+   "nombre": "Izuku Midoriya",
+   "mujer": false,
+   "oficio": "aspirante a héroe",
+   "saludo": "Tengo trece cuadernos de notas sobre sospechosos.",
+   "motivo": "obra",
+   "motivo_texto": "{v} le robó el cuaderno donde apunta a todos los héroes",
+   "historia": "Llora mucho y no se rinde nunca",
+   "secreto": "Seguía a mi héroe favorito para pedirle otra firma"
+  },
+  {
+   "corto": "Bakugo",
+   "nombre": "Katsuki Bakugo",
+   "mujer": false,
+   "oficio": "héroe explosivo",
+   "saludo": "¡¿Y a ti quién te ha dado permiso para preguntar?!",
+   "motivo": "celos",
+   "motivo_texto": "{v} quedó por delante de él en el examen",
+   "historia": "Habla a gritos incluso cuando está de acuerdo",
+   "secreto": "Ayudé a una señora con la compra. Ni una palabra"
+  },
+  {
+   "corto": "Anya",
+   "nombre": "Anya Forger",
+   "mujer": true,
+   "oficio": "estudiante telépata",
+   "saludo": "Anya sabe lo que piensas. Piensas en cacahuetes.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} sabía que lee la mente y quería llevarla a un laboratorio",
+   "historia": "Suspende todo y sabe lo que piensa el profesor",
+   "secreto": "Anya buscaba cacahuetes. Anya no se arrepiente"
+  },
+  {
+   "corto": "Loid",
+   "nombre": "Loid Forger",
+   "mujer": false,
+   "oficio": "psiquiatra y nada más",
+   "saludo": "Soy un psiquiatra corriente. Muy corriente.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} había averiguado su verdadero trabajo",
+   "historia": "Padre modelo, marido modelo y otras mentiras",
+   "secreto": "Atendía a un paciente. A esa hora. Con una peluca"
+  },
+  {
+   "corto": "Yor",
+   "nombre": "Yor Forger",
+   "mujer": true,
+   "oficio": "funcionaria discreta",
+   "saludo": "¿Sangre? ¡Es salsa de tomate! Creo.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} vio lo que lleva en el bolso",
+   "historia": "Cocina mal y entra por la ventana muy bien",
+   "secreto": "Practicaba una receta. Ya no queda cocina"
+  },
+  {
+   "corto": "Power",
+   "nombre": "Power",
+   "mujer": true,
+   "oficio": "demonio de sangre",
+   "saludo": "¡Yo resolví el caso! ¡Fui yo! No, espera.",
+   "motivo": "deuda",
+   "motivo_texto": "apostó con {v} un gato que no era suyo",
+   "historia": "Miente siempre y quiere mucho a su gato",
+   "secreto": "Buscaba a mi gato. ¡Estaba en mi cabeza!"
+  },
+  {
+   "corto": "Denji",
+   "nombre": "Denji",
+   "mujer": false,
+   "oficio": "cazador motosierra",
+   "saludo": "¿Dan de cenar en la comisaría?",
+   "motivo": "deuda",
+   "motivo_texto": "heredó una deuda enorme, y {v} se la reclamaba",
+   "historia": "Solo pide pan con mermelada y que le quieran",
+   "secreto": "Rebuscaba en la basura. Costumbre"
+  },
+  {
+   "corto": "Conan",
+   "nombre": "Conan Edogawa",
+   "mujer": false,
+   "oficio": "niño demasiado listo",
+   "saludo": "Anda, qué raro. ¿No te has fijado en ese detalle?",
+   "motivo": "venganza",
+   "motivo_texto": "{v} trataba con unos hombres de negro",
+   "historia": "Resuelve lo que los adultos no ven, porque no es un niño",
+   "secreto": "Ponía la voz de otra persona por teléfono. Es largo de explicar"
+  }
+ ],
+ "vinculos": [
+  {
+   "a": "Vegeta",
+   "b": "Goku",
+   "tipo": "celos",
+   "texto": "Vegeta lleva la cuenta de cada combate que ha perdido contra Goku, y son todos"
+  },
+  {
+   "a": "Goku",
+   "b": "Vegeta",
+   "tipo": "deuda",
+   "texto": "Goku rompió la nave de Vegeta y prometió pagarla con trabajo que nunca encontró"
+  },
+  {
+   "a": "Piccolo",
+   "b": "Goku",
+   "tipo": "venganza",
+   "texto": "Piccolo juró acabar con Goku antes de terminar cuidando de su hijo"
+  },
+  {
+   "a": "Freezer",
+   "b": "Goku",
+   "tipo": "venganza",
+   "texto": "Goku partió en dos el orgullo de Freezer, y no solo el orgullo"
+  },
+  {
+   "a": "Trunks",
+   "b": "Freezer",
+   "tipo": "venganza",
+   "texto": "Trunks cortó a Freezer en pedazos una vez, y aun así no se fía"
+  },
+  {
+   "a": "Freezer",
+   "b": "Vegeta",
+   "tipo": "tierras",
+   "texto": "Freezer se quedó con el planeta de Vegeta y luego le puso a trabajar para él"
+  },
+  {
+   "a": "Bulma",
+   "b": "Vegeta",
+   "tipo": "deuda",
+   "texto": "Bulma le paga el alquiler, la comida y las paredes rotas a Vegeta"
+  },
+  {
+   "a": "Sasuke",
+   "b": "Itachi",
+   "tipo": "venganza",
+   "texto": "Sasuke lleva toda la vida persiguiendo a su hermano Itachi por algo que entendió mal"
+  },
+  {
+   "a": "Naruto",
+   "b": "Sasuke",
+   "tipo": "celos",
+   "texto": "Naruto pasó años corriendo detrás de Sasuke para traerlo a casa"
+  },
+  {
+   "a": "Sakura",
+   "b": "Sasuke",
+   "tipo": "celos",
+   "texto": "Sakura esperó a Sasuke en un banco toda una noche, y él se fue sin despedirse"
+  },
+  {
+   "a": "Hinata",
+   "b": "Sakura",
+   "tipo": "celos",
+   "texto": "Hinata veía a Naruto mirar a Sakura y se le caía el alma a los pies"
+  },
+  {
+   "a": "Kakashi",
+   "b": "Naruto",
+   "tipo": "deuda",
+   "texto": "Kakashi invitó a ramen a Naruto y tuvo que hipotecar la casa"
+  },
+  {
+   "a": "Luffy",
+   "b": "Sanji",
+   "tipo": "deuda",
+   "texto": "Luffy entra de noche en la cocina de Sanji, y Sanji ya pone cepos"
+  },
+  {
+   "a": "Zoro",
+   "b": "Sanji",
+   "tipo": "celos",
+   "texto": "Zoro y Sanji llevan años discutiendo quién de los dos es más fuerte"
+  },
+  {
+   "a": "Nami",
+   "b": "Zoro",
+   "tipo": "deuda",
+   "texto": "Zoro le debe tanto dinero a Nami que ya ni lo calculan"
+  },
+  {
+   "a": "Luffy",
+   "b": "Goku",
+   "tipo": "deuda",
+   "texto": "Luffy y Goku apostaron quién comía más, y arruinaron tres restaurantes"
+  },
+  {
+   "a": "Robin",
+   "b": "Conan",
+   "tipo": "chantaje",
+   "texto": "Conan sabe que Robin firmó con otro nombre en veinte bibliotecas"
+  },
+  {
+   "a": "Asta",
+   "b": "Yuno",
+   "tipo": "puesto",
+   "texto": "Asta y Yuno crecieron en la misma iglesia y quieren el mismo trono"
+  },
+  {
+   "a": "Noelle",
+   "b": "Asta",
+   "tipo": "celos",
+   "texto": "Noelle dice que no piensa en Asta, y lo dice doce veces al día"
+  },
+  {
+   "a": "Yuno",
+   "b": "Yami",
+   "tipo": "puesto",
+   "texto": "Yuno pidió plaza en el equipo de Yami y él le mandó a por tabaco"
+  },
+  {
+   "a": "Vanessa",
+   "b": "Yami",
+   "tipo": "celos",
+   "texto": "Vanessa espera a que Yami se dé cuenta de algo desde hace años"
+  },
+  {
+   "a": "Asta",
+   "b": "Deku",
+   "tipo": "celos",
+   "texto": "Asta y Deku empezaron sin poderes, y cada uno cree que el otro lo tuvo más fácil"
+  },
+  {
+   "a": "Jotaro",
+   "b": "Dio",
+   "tipo": "venganza",
+   "texto": "La familia de Jotaro y la de Dio se odian desde hace cien años"
+  },
+  {
+   "a": "Dio",
+   "b": "Joseph",
+   "tipo": "tierras",
+   "texto": "Dio lleva el cuerpo de un pariente de Joseph, y a Joseph le parece fatal"
+  },
+  {
+   "a": "Giorno",
+   "b": "Dio",
+   "tipo": "herencia",
+   "texto": "Giorno es hijo de Dio, aunque en las comidas familiares nadie saca el tema"
+  },
+  {
+   "a": "Joseph",
+   "b": "Jotaro",
+   "tipo": "deuda",
+   "texto": "Joseph estrelló otro avión y Jotaro puso el dinero"
+  },
+  {
+   "a": "Mikasa",
+   "b": "Levi",
+   "tipo": "venganza",
+   "texto": "Levi golpeó a Eren en un juicio, y Mikasa lo apuntó"
+  },
+  {
+   "a": "Eren",
+   "b": "Armin",
+   "tipo": "venganza",
+   "texto": "Eren le dijo a Armin algo imperdonable en una mesa, y nunca lo hablaron"
+  },
+  {
+   "a": "Levi",
+   "b": "Eren",
+   "tipo": "deuda",
+   "texto": "Eren ensució la casa de Levi y todavía la está limpiando"
+  },
+  {
+   "a": "Tanjiro",
+   "b": "Nezuko",
+   "tipo": "venganza",
+   "texto": "Tanjiro lleva a su hermana Nezuko a la espalda y no deja que nadie se acerque"
+  },
+  {
+   "a": "Zenitsu",
+   "b": "Nezuko",
+   "tipo": "celos",
+   "texto": "Zenitsu le ha pedido matrimonio a Nezuko en cada festival"
+  },
+  {
+   "a": "Light",
+   "b": "Ryuzaki",
+   "tipo": "chantaje",
+   "texto": "Light y Ryuzaki juegan al tenis para averiguar cuál de los dos miente"
+  },
+  {
+   "a": "Ryuzaki",
+   "b": "Conan",
+   "tipo": "celos",
+   "texto": "Ryuzaki y Conan compiten por resolver los casos antes que el otro"
+  },
+  {
+   "a": "Gon",
+   "b": "Hisoka",
+   "tipo": "venganza",
+   "texto": "Gon guarda la chapa que Hisoka le regaló para humillarle"
+  },
+  {
+   "a": "Killua",
+   "b": "Gon",
+   "tipo": "celos",
+   "texto": "Killua dejó a su familia por ser amigo de Gon, y teme que Gon tenga otros"
+  },
+  {
+   "a": "Yor",
+   "b": "Killua",
+   "tipo": "puesto",
+   "texto": "La familia de Killua y la jefa de Yor se disputan los mismos encargos"
+  },
+  {
+   "a": "Loid",
+   "b": "Yor",
+   "tipo": "chantaje",
+   "texto": "Loid y Yor están casados, y ninguno sabe a qué se dedica el otro"
+  },
+  {
+   "a": "Anya",
+   "b": "Loid",
+   "tipo": "chantaje",
+   "texto": "Anya sabe que Loid es espía y guarda silencio a cambio de dibujos animados"
+  },
+  {
+   "a": "Bakugo",
+   "b": "Deku",
+   "tipo": "celos",
+   "texto": "Bakugo conoce a Deku desde pequeño y no soporta que le haya alcanzado"
+  },
+  {
+   "a": "Asuka",
+   "b": "Shinji",
+   "tipo": "puesto",
+   "texto": "Asuka no perdona que Shinji pilote mejor sin querer pilotar"
+  },
+  {
+   "a": "Rukia",
+   "b": "Ichigo",
+   "tipo": "obra",
+   "texto": "Rukia le prestó sus poderes a Ichigo una noche y él se los quedó meses"
+  },
+  {
+   "a": "Power",
+   "b": "Denji",
+   "tipo": "obra",
+   "texto": "Power le roba el desayuno a Denji y luego jura que fue el gato"
+  },
+  {
+   "a": "Roy",
+   "b": "Edward",
+   "tipo": "chantaje",
+   "texto": "Roy hace bromas sobre la altura de Edward, y Edward guarda pruebas de sus citas"
+  },
+  {
+   "a": "Saitama",
+   "b": "Deku",
+   "tipo": "celos",
+   "texto": "Deku le pidió su secreto a Saitama, y no se cree que sean flexiones"
+  },
+  {
+   "a": "Usagi",
+   "b": "Bulma",
+   "tipo": "deuda",
+   "texto": "Usagi rompió un radar de Bulma pensando que era una polvera"
+  },
+  {
+   "a": "Satoru",
+   "b": "Kakashi",
+   "tipo": "celos",
+   "texto": "Satoru y Kakashi se tapan los ojos, y discuten quién lo hizo primero"
+  },
+  {
+   "a": "Lelouch",
+   "b": "Light",
+   "tipo": "celos",
+   "texto": "Lelouch y Light se saludan con educación y ninguno se bebe el té"
+  }
+ ]
+}

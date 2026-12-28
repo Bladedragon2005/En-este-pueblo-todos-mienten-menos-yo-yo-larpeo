@@ -1,0 +1,883 @@
+{
+ "nombre": "Cine",
+ "pueblos": [
+  "Ciudad Celuloide",
+  "Colinas de Plata",
+  "Villa Estreno"
+ ],
+ "clima": "polvo",
+ "suelo": "#1c1624",
+ "focos": true,
+ "faro": [
+  34,
+  -138
+ ],
+ "sitios": [
+  {
+   "n": "el andén nueve y tres cuartos",
+   "arma": "el bate de aluminio",
+   "rincones": [
+    "Taquilla",
+    "Banco de espera",
+    "Caja de herramientas"
+   ]
+  },
+  {
+   "n": "la cantina galáctica",
+   "arma": "el sable de luz",
+   "rincones": [
+    "Barra",
+    "Mesa del contrabandista",
+    "Barriles"
+   ]
+  },
+  {
+   "n": "el laboratorio del DeLorean",
+   "arma": "el frasco de plutonio",
+   "rincones": [
+    "Mostrador",
+    "Estantería de frascos",
+    "Mesa de inventos"
+   ]
+  },
+  {
+   "n": "la catedral de Gotham",
+   "arma": "el candelabro gótico",
+   "rincones": [
+    "Altar",
+    "Confesionario",
+    "Cepillo de las velas"
+   ]
+  },
+  {
+   "n": "el despacho del Padrino",
+   "arma": "el abrecartas de don Vito",
+   "rincones": [
+    "Escritorio",
+    "Archivador",
+    "Retrato de familia"
+   ]
+  },
+  {
+   "n": "la biblioteca de Hogwarts",
+   "arma": "la bufanda roja",
+   "rincones": [
+    "Mesa de lectura",
+    "Fichero",
+    "Estantería alta"
+   ]
+  },
+  {
+   "n": "el cementerio maldito",
+   "arma": "la manzana envenenada",
+   "rincones": [
+    "Caseta",
+    "Panteón",
+    "Tumba reciente"
+   ]
+  },
+  {
+   "n": "el muelle del Titanic",
+   "arma": "el cabo de amarre",
+   "rincones": [
+    "Barca",
+    "Redes",
+    "Puerta del faro"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "corto": "Harry",
+   "nombre": "Harry Potter",
+   "mujer": false,
+   "oficio": "joven mago",
+   "saludo": "Prometo que esta vez no he sido yo.",
+   "motivo": "venganza",
+   "motivo_texto": "cree que {v} ayudó a quien le dejó huérfano",
+   "historia": "Vivió bajo una escalera hasta que llegó una carta",
+   "secreto": "Me puse la capa invisible y me perdí yo solo"
+  },
+  {
+   "corto": "Hermione",
+   "nombre": "Hermione Granger",
+   "mujer": true,
+   "oficio": "bruja aplicada",
+   "saludo": "Lo he leído todo sobre venenos. Por afición.",
+   "motivo": "obra",
+   "motivo_texto": "{v} firmó un trabajo que escribió ella entero",
+   "historia": "Ha leído la biblioteca dos veces y sigue nerviosa",
+   "secreto": "Devolvía un libro con un día de retraso. Qué vergüenza"
+  },
+  {
+   "corto": "Indiana",
+   "nombre": "Indiana Jones",
+   "mujer": false,
+   "oficio": "arqueólogo",
+   "saludo": "Mientras no haya serpientes, pregunta.",
+   "motivo": "obra",
+   "motivo_texto": "{v} vendió una reliquia que debía estar en un museo",
+   "historia": "Da clases por la mañana y huye de rocas por la tarde",
+   "secreto": "Vi una serpiente y no salí de encima de una mesa"
+  },
+  {
+   "corto": "Jack",
+   "nombre": "Jack Sparrow",
+   "mujer": false,
+   "oficio": "capitán pirata",
+   "saludo": "Capitán. Se dice capitán Jack, si no te importa.",
+   "motivo": "obra",
+   "motivo_texto": "{v} se quedó con su barco y le cambió el nombre",
+   "historia": "Capitán de un barco que casi nunca tiene",
+   "secreto": "Buscaba ron. Siempre se acaba. ¿Por qué se acaba?"
+  },
+  {
+   "corto": "Vito",
+   "nombre": "Vito Corleone",
+   "mujer": false,
+   "oficio": "padrino de la familia",
+   "saludo": "Vienes a mi casa, de noche, y ni siquiera me saludas.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} quería mandar en su barrio sin pedir permiso",
+   "historia": "Hace favores y nunca olvida quién los pidió",
+   "secreto": "Compraba naranjas y daba de comer a un gato"
+  },
+  {
+   "corto": "Marty",
+   "nombre": "Marty McFly",
+   "mujer": false,
+   "oficio": "viajero del tiempo",
+   "saludo": "¿Anoche? Depende de a qué anoche te refieras.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} le reclamaba el arreglo de un coche muy raro",
+   "historia": "Toca la guitarra demasiado alto para su época",
+   "secreto": "Casi borro a mi familia sin querer. Ya está arreglado"
+  },
+  {
+   "corto": "Rocky",
+   "nombre": "Rocky Balboa",
+   "mujer": false,
+   "oficio": "boxeador",
+   "saludo": "Yo solo pego dentro del ring, ¿sabes?",
+   "motivo": "puesto",
+   "motivo_texto": "{v} amañó el combate de su vida",
+   "historia": "Empezó pegando a filetes y acabó en lo alto de una escalera",
+   "secreto": "Hablaba con mis tortugas. Me entienden"
+  },
+  {
+   "corto": "Forrest",
+   "nombre": "Forrest Gump",
+   "mujer": false,
+   "oficio": "corredor",
+   "saludo": "Mi madre decía que la verdad siempre alcanza a quien corre.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} dijo que la herencia de su madre no era para alguien como él",
+   "historia": "Estuvo en todas partes sin proponérselo",
+   "secreto": "Corría. Empecé y ya no supe parar"
+  },
+  {
+   "corto": "Neo",
+   "nombre": "Neo",
+   "mujer": false,
+   "oficio": "programador",
+   "saludo": "¿Y si este pueblo no fuera real?",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} conocía su otro nombre y lo que hacía de noche",
+   "historia": "Dejó la oficina cuando descubrió que no existía",
+   "secreto": "Intentaba doblar una cuchara. Doblé tres. A mano"
+  },
+  {
+   "corto": "Trinity",
+   "nombre": "Trinity",
+   "mujer": true,
+   "oficio": "pirata informática",
+   "saludo": "Tienes poco tiempo. Aprovéchalo.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} vendió su rastro a unos hombres de traje",
+   "historia": "Entra en cualquier sistema y sale por la ventana",
+   "secreto": "Robé una moto. La devolví con el depósito lleno"
+  },
+  {
+   "corto": "Leia",
+   "nombre": "Leia Organa",
+   "mujer": true,
+   "oficio": "princesa rebelde",
+   "saludo": "He resistido interrogatorios peores que este.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} firmó la orden que borró su hogar del mapa",
+   "historia": "Princesa, senadora y la única que trae un plan",
+   "secreto": "Me rehacía los moños. Llevan una hora. Cada uno"
+  },
+  {
+   "corto": "Darth",
+   "nombre": "Darth Vader",
+   "mujer": false,
+   "oficio": "señor oscuro",
+   "saludo": "Tu falta de pruebas resulta molesta.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} se rio de su respiración delante de sus soldados",
+   "historia": "Fue un niño que quería salvar a su madre",
+   "secreto": "Buscaba a mis hijos para hablar. No sé empezar"
+  },
+  {
+   "corto": "Bond",
+   "nombre": "James Bond",
+   "mujer": false,
+   "oficio": "agente secreto",
+   "saludo": "Bond. Lo demás, si traes una orden.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} pidió que le retiraran la licencia",
+   "historia": "Sirve a su país y destroza todos sus coches",
+   "secreto": "Perdí al póker. Mucho. No se lo cuentes a la oficina"
+  },
+  {
+   "corto": "Katniss",
+   "nombre": "Katniss Everdeen",
+   "mujer": true,
+   "oficio": "arquera",
+   "saludo": "No me gustan los juegos. Este tampoco.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} metió el nombre de su hermana en un sorteo",
+   "historia": "Aprendió a cazar para que su familia cenara",
+   "secreto": "Cazaba en el bosque prohibido. Hay costumbres que no se van"
+  },
+  {
+   "corto": "Ripley",
+   "nombre": "Ellen Ripley",
+   "mujer": true,
+   "oficio": "teniente de vuelo",
+   "saludo": "Si algo se mueve en los conductos, me avisas.",
+   "motivo": "puesto",
+   "motivo_texto": "avisó del peligro, y {v} hizo que la despidieran",
+   "historia": "La única que hizo caso al protocolo y la única que volvió",
+   "secreto": "Buscaba a mi gato por los conductos"
+  },
+  {
+   "corto": "Gandalf",
+   "nombre": "Gandalf",
+   "mujer": false,
+   "oficio": "mago gris",
+   "saludo": "Un mago nunca miente. Omite con precisión.",
+   "motivo": "obra",
+   "motivo_texto": "{v} guardaba un anillo que no le pertenecía",
+   "historia": "Llega cuando se lo propone, y siempre con fuegos artificiales",
+   "secreto": "Preparaba fuegos artificiales sin permiso"
+  },
+  {
+   "corto": "Dorothy",
+   "nombre": "Dorothy Gale",
+   "mujer": true,
+   "oficio": "chica de Kansas",
+   "saludo": "Tengo la impresión de que esto ya no es Kansas.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} quería quedarse con la granja de su tía",
+   "historia": "Un tornado la llevó lejos y solo quería volver",
+   "secreto": "Buscaba a mi perro. Estaba con el espantapájaros"
+  },
+  {
+   "corto": "Rose",
+   "nombre": "Rose DeWitt",
+   "mujer": true,
+   "oficio": "pasajera de primera",
+   "saludo": "Anoche hacía un frío terrible junto al agua.",
+   "motivo": "herencia",
+   "motivo_texto": "su familia lo perdió todo, y {v} compró hasta el apellido",
+   "historia": "Eligió una puerta flotando en vez de una vida de porcelana",
+   "secreto": "Tiré al agua una joya carísima. Creo que me arrepiento"
+  },
+  {
+   "corto": "Willy",
+   "nombre": "Willy Wonka",
+   "mujer": false,
+   "oficio": "chocolatero",
+   "saludo": "Pasa, pasa. Pero no lamas las paredes.",
+   "motivo": "obra",
+   "motivo_texto": "{v} vendía chocolate con su receta secreta",
+   "historia": "Cerró la fábrica al mundo porque le copiaban los caramelos",
+   "secreto": "Probaba un chicle nuevo. Aún floto un poco"
+  },
+  {
+   "corto": "Obi-Wan",
+   "nombre": "Obi-Wan Kenobi",
+   "mujer": false,
+   "oficio": "maestro jedi",
+   "saludo": "No soy yo la persona que buscas.",
+   "motivo": "venganza",
+   "motivo_texto": "perdió a su mejor alumno por culpa de {v}",
+   "historia": "Vive en el desierto vigilando a un niño desde lejos",
+   "secreto": "Hablaba con mi maestro. Lleva muerto unos años"
+  },
+  {
+   "corto": "Ethan",
+   "nombre": "Ethan Hunt",
+   "mujer": false,
+   "oficio": "agente imposible",
+   "saludo": "Esta conversación se destruirá en cinco segundos.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} tenía la lista con su verdadero nombre",
+   "historia": "Salta de sitios altos aunque haya ascensor",
+   "secreto": "Colgaba de un techo. Practicaba, nada más"
+  },
+  {
+   "corto": "Ron",
+   "nombre": "Ron Weasley",
+   "mujer": false,
+   "oficio": "mago pelirrojo",
+   "saludo": "Yo no he visto nada. Y si había arañas, menos.",
+   "motivo": "celos",
+   "motivo_texto": "está harto de que {v} se lleve siempre la gloria",
+   "historia": "El sexto de siete hermanos y el primero en tener hambre",
+   "secreto": "Huía de una araña. Era enorme. Como un botón"
+  },
+  {
+   "corto": "Severus",
+   "nombre": "Severus Snape",
+   "mujer": false,
+   "oficio": "profesor de pociones",
+   "saludo": "Evidentemente, el talento no lo es todo en su oficio.",
+   "motivo": "celos",
+   "motivo_texto": "quiso toda la vida a quien eligió a {v}",
+   "historia": "El profesor más temido y el que más calla",
+   "secreto": "Miraba una foto antigua. No haré más comentarios"
+  },
+  {
+   "corto": "Voldemort",
+   "nombre": "Lord Voldemort",
+   "mujer": false,
+   "oficio": "mago tenebroso",
+   "saludo": "Puedes decir mi nombre. Nadie se atreve.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} se negó a llamarle señor",
+   "historia": "Repartió su alma en objetos y perdió la lista",
+   "secreto": "Practicaba mi risa. No me sale natural"
+  },
+  {
+   "corto": "Luke",
+   "nombre": "Luke Skywalker",
+   "mujer": false,
+   "oficio": "granjero de Tatooine",
+   "saludo": "Yo iba a recoger unos convertidores.",
+   "motivo": "herencia",
+   "motivo_texto": "supo por {v} quién era su padre de verdad",
+   "historia": "Miraba dos soles soñando con irse",
+   "secreto": "Besé a alguien que no debía. No preguntes"
+  },
+  {
+   "corto": "Han",
+   "nombre": "Han Solo",
+   "mujer": false,
+   "oficio": "contrabandista",
+   "saludo": "Tranquilo. Sé lo que hago. Casi siempre.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} le reclamaba un cargamento que tiró al espacio",
+   "historia": "Dice que solo le importa el dinero, y siempre vuelve",
+   "secreto": "Empujaba mi nave. Otra vez no arrancaba"
+  },
+  {
+   "corto": "Yoda",
+   "nombre": "Yoda",
+   "mujer": false,
+   "oficio": "maestro muy anciano",
+   "saludo": "Preguntas tienes. Respuestas, quizá.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} quería secar el pantano donde vive",
+   "historia": "Enseñó a todos durante ochocientos años",
+   "secreto": "Ranas comía. Mis favoritas son"
+  },
+  {
+   "corto": "Aragorn",
+   "nombre": "Aragorn",
+   "mujer": false,
+   "oficio": "montaraz del norte",
+   "saludo": "He dormido en sitios peores que este pueblo.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} quería sentarse en el trono que le toca por sangre",
+   "historia": "Un rey que prefiere que le tomen por vagabundo",
+   "secreto": "Me lavaba el pelo. Que conste"
+  },
+  {
+   "corto": "Frodo",
+   "nombre": "Frodo Bolsón",
+   "mujer": false,
+   "oficio": "hobbit muy lejos de casa",
+   "saludo": "No llevo nada en el bolsillo. ¿Por qué lo preguntas?",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} sabía lo que lleva colgado del cuello",
+   "historia": "El más pequeño cargó con lo más pesado",
+   "secreto": "Segundo desayuno. A medianoche. Lo sé"
+  },
+  {
+   "corto": "Gollum",
+   "nombre": "Gollum",
+   "mujer": false,
+   "oficio": "criatura de las cuevas",
+   "saludo": "¡No lo cogimos! ¡No, no lo cogimos, tesoro!",
+   "motivo": "obra",
+   "motivo_texto": "jura que {v} le quitó su regalo de cumpleaños",
+   "historia": "Vivió quinientos años con un anillo y consigo mismo",
+   "secreto": "Hablábamos los dos solos, tesoro. Él y yo"
+  },
+  {
+   "corto": "Legolas",
+   "nombre": "Legolas",
+   "mujer": false,
+   "oficio": "elfo arquero",
+   "saludo": "Una sombra se mueve en este lugar. Bueno, varias.",
+   "motivo": "celos",
+   "motivo_texto": "{v} presumía de haber acertado más flechas que él",
+   "historia": "Camina sobre la nieve sin despeinarse",
+   "secreto": "Conté mal mis flechas y volví a contarlas"
+  },
+  {
+   "corto": "Joker",
+   "nombre": "Joker",
+   "mujer": false,
+   "oficio": "payaso del crimen",
+   "saludo": "¿Por qué tan serio? Si solo es un cadáver.",
+   "motivo": "celos",
+   "motivo_texto": "{v} contó su mejor chiste y se rieron más",
+   "historia": "Cambia la historia de sus cicatrices según quién pregunte",
+   "secreto": "Lloraba en el tocador. Es broma. ¿O no?"
+  },
+  {
+   "corto": "Bruno",
+   "nombre": "Bruno Díaz",
+   "mujer": false,
+   "oficio": "millonario noctámbulo",
+   "saludo": "Anoche estaba en una fiesta. Pregunte. Había mucha gente.",
+   "motivo": "venganza",
+   "motivo_texto": "vio a {v} en el callejón donde perdió a sus padres",
+   "historia": "Dona hospitales de día y no duerme de noche",
+   "secreto": "Estaba en una cueva. Con murciélagos. Es una afición"
+  },
+  {
+   "corto": "Selina",
+   "nombre": "Selina Kyle",
+   "mujer": true,
+   "oficio": "ladrona de guante blanco",
+   "saludo": "¿Joyas? ¿Qué joyas? Miau.",
+   "motivo": "deuda",
+   "motivo_texto": "{v} le encargó un robo y no lo pagó",
+   "historia": "Roba a los ricos y da de comer a los gatos",
+   "secreto": "Abría una caja fuerte. Estaba vacía, así que no cuenta"
+  },
+  {
+   "corto": "Sarah",
+   "nombre": "Sarah Connor",
+   "mujer": true,
+   "oficio": "superviviente",
+   "saludo": "No confíes en ninguna máquina. Ni en la del café.",
+   "motivo": "venganza",
+   "motivo_texto": "asegura que {v} fabricará las máquinas del fin del mundo",
+   "historia": "Era camarera hasta que alguien vino del futuro",
+   "secreto": "Enterraba latas de comida. Ya me lo agradeceréis"
+  },
+  {
+   "corto": "Arnold",
+   "nombre": "T-800",
+   "mujer": false,
+   "oficio": "máquina del futuro",
+   "saludo": "Volveré. A contestar, digo.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} aparecía en su lista de objetivos",
+   "historia": "Vino a destruir y aprendió a chocar los cinco",
+   "secreto": "Practicaba la sonrisa. Resultado: insuficiente"
+  },
+  {
+   "corto": "Doc",
+   "nombre": "Emmett Brown",
+   "mujer": false,
+   "oficio": "inventor del tiempo",
+   "saludo": "¡Gran Scott! ¿Qué año es este?",
+   "motivo": "obra",
+   "motivo_texto": "{v} se atribuyó el invento que le costó treinta años",
+   "historia": "Se cayó del váter y así inventó el viaje en el tiempo",
+   "secreto": "Esperaba un rayo. Cayó en otro sitio"
+  },
+  {
+   "corto": "Tony",
+   "nombre": "Tony Montana",
+   "mujer": false,
+   "oficio": "empresario de Miami",
+   "saludo": "Yo siempre digo la verdad. Hasta cuando miento.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} mandaba antes que él, y a Tony no le gustan las colas",
+   "historia": "Llegó sin nada y lo quiso todo antes del viernes",
+   "secreto": "Me quedé dormido en la bañera"
+  },
+  {
+   "corto": "Beatrix",
+   "nombre": "Beatrix Kiddo",
+   "mujer": true,
+   "oficio": "novia con katana",
+   "saludo": "Tengo una lista. Tú no sales. De momento.",
+   "motivo": "venganza",
+   "motivo_texto": "{v} estaba en su boda, y no como invitado",
+   "historia": "Despertó tras cuatro años con una lista de nombres",
+   "secreto": "Ensayaba a mover el dedo gordo del pie"
+  },
+  {
+   "corto": "Vincent",
+   "nombre": "Vincent Vega",
+   "mujer": false,
+   "oficio": "cobrador a domicilio",
+   "saludo": "¿Sabes cómo llaman a la hamburguesa en este pueblo?",
+   "motivo": "deuda",
+   "motivo_texto": "venía a cobrar una deuda, y {v} no pensaba pagar",
+   "historia": "Discute de comida camino del trabajo",
+   "secreto": "Bailaba. Descalzo. Gané un trofeo que no era mío"
+  },
+  {
+   "corto": "Hannibal",
+   "nombre": "Hannibal Lecter",
+   "mujer": false,
+   "oficio": "psiquiatra y gourmet",
+   "saludo": "Tienes hambre. Quédate a cenar.",
+   "motivo": "celos",
+   "motivo_texto": "{v} criticó una de sus cenas en el periódico",
+   "historia": "Aprecia la música, el arte y los buenos modales",
+   "secreto": "Preparaba una cena. No preguntes el menú"
+  },
+  {
+   "corto": "Clarice",
+   "nombre": "Clarice Starling",
+   "mujer": true,
+   "oficio": "aprendiz de agente",
+   "saludo": "Yo iba a hacer esas mismas preguntas.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} no quería mujeres en su unidad",
+   "historia": "Aún oye corderos cuando cierra los ojos",
+   "secreto": "Lloraba en el coche. Se me pasa enseguida"
+  },
+  {
+   "corto": "Maximo",
+   "nombre": "Máximo Décimo",
+   "mujer": false,
+   "oficio": "gladiador",
+   "saludo": "En esta vida o en la otra, pero terminemos pronto.",
+   "motivo": "venganza",
+   "motivo_texto": "perdió su casa y a los suyos por una orden de {v}",
+   "historia": "Fue general, luego esclavo y luego leyenda",
+   "secreto": "Tocaba el trigo con la mano. Me recuerda a casa"
+  },
+  {
+   "corto": "William",
+   "nombre": "William Wallace",
+   "mujer": false,
+   "oficio": "rebelde escocés",
+   "saludo": "Podrás quitarme el tiempo, pero no la libertad.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} mandó soldados a quedarse con su valle",
+   "historia": "Quería una granja y acabó con un ejército",
+   "secreto": "Me quitaba la pintura azul. No sale"
+  },
+  {
+   "corto": "Elsa",
+   "nombre": "Elsa",
+   "mujer": true,
+   "oficio": "reina del hielo",
+   "saludo": "No, no he bajado yo la temperatura. Bueno, un poco.",
+   "motivo": "herencia",
+   "motivo_texto": "{v} quería la corona de su hermana y la suya",
+   "historia": "Se encerró años por miedo a congelar a quien quería",
+   "secreto": "Cantaba sola en lo alto de una torre. Muy alto"
+  },
+  {
+   "corto": "Mary",
+   "nombre": "Mary Poppins",
+   "mujer": true,
+   "oficio": "niñera voladora",
+   "saludo": "Los interrogatorios, con azúcar, pasan mejor.",
+   "motivo": "puesto",
+   "motivo_texto": "{v} la despidió por hacer volar a los niños",
+   "historia": "Llega con el viento y se va sin despedirse",
+   "secreto": "Hablaba con el mango de mi paraguas. Tiene opiniones"
+  },
+  {
+   "corto": "Norman",
+   "nombre": "Norman Bates",
+   "mujer": false,
+   "oficio": "dueño de un motel",
+   "saludo": "Mi madre dice que no debería hablar contigo.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} pasó una noche en su motel y vio demasiado",
+   "historia": "Cuida del negocio y de su madre, dice",
+   "secreto": "Discutía con mi madre. Ella ganó"
+  },
+  {
+   "corto": "Jackie",
+   "nombre": "Jack Torrance",
+   "mujer": false,
+   "oficio": "guarda de hotel",
+   "saludo": "Todo trabajo y nada de juego. Eso me pasa.",
+   "motivo": "obra",
+   "motivo_texto": "{v} se rio del libro que lleva meses escribiendo",
+   "historia": "Aceptó cuidar un hotel vacío para poder escribir",
+   "secreto": "Escribí la misma frase quinientas veces"
+  },
+  {
+   "corto": "Amelie",
+   "nombre": "Amélie Poulain",
+   "mujer": true,
+   "oficio": "camarera soñadora",
+   "saludo": "Me gusta romper el caramelo de la crema con la cuchara.",
+   "motivo": "chantaje",
+   "motivo_texto": "{v} descubrió quién cambia las cosas de sitio en el barrio",
+   "historia": "Arregla vidas ajenas para no mirar la suya",
+   "secreto": "Le cambié las zapatillas a un vecino por otras más pequeñas"
+  },
+  {
+   "corto": "Barbie",
+   "nombre": "Barbie",
+   "mujer": true,
+   "oficio": "muñeca con de todo",
+   "saludo": "¡Hola! En mi mundo los crímenes acaban a las cinco.",
+   "motivo": "tierras",
+   "motivo_texto": "{v} quería derribar su casa de ensueño",
+   "historia": "Ha tenido doscientos trabajos y ningún ascensor",
+   "secreto": "Pensaba en la muerte. En plena fiesta. No me lo explico"
+  }
+ ],
+ "vinculos": [
+  {
+   "a": "Harry",
+   "b": "Voldemort",
+   "tipo": "venganza",
+   "texto": "Voldemort le dejó a Harry una cicatriz y ningún padre"
+  },
+  {
+   "a": "Severus",
+   "b": "Harry",
+   "tipo": "celos",
+   "texto": "Severus ve en Harry al hombre que se casó con la mujer que quería"
+  },
+  {
+   "a": "Ron",
+   "b": "Harry",
+   "tipo": "celos",
+   "texto": "Ron quiere a Harry como a un hermano y odia ser siempre el amigo de"
+  },
+  {
+   "a": "Ron",
+   "b": "Hermione",
+   "tipo": "celos",
+   "texto": "Ron tardó siete años en decirle a Hermione lo que todos sabían"
+  },
+  {
+   "a": "Voldemort",
+   "b": "Severus",
+   "tipo": "chantaje",
+   "texto": "Voldemort empieza a sospechar para quién trabaja Severus"
+  },
+  {
+   "a": "Luke",
+   "b": "Darth",
+   "tipo": "herencia",
+   "texto": "Darth es el padre de Luke, y se lo dijo en el peor momento posible"
+  },
+  {
+   "a": "Leia",
+   "b": "Darth",
+   "tipo": "tierras",
+   "texto": "Darth estaba delante cuando desapareció el planeta de Leia"
+  },
+  {
+   "a": "Obi-Wan",
+   "b": "Darth",
+   "tipo": "venganza",
+   "texto": "Obi-Wan entrenó a Darth y le dejó atrás en un río de lava"
+  },
+  {
+   "a": "Han",
+   "b": "Leia",
+   "tipo": "celos",
+   "texto": "Leia le dijo a Han que le quería, y él contestó «lo sé»"
+  },
+  {
+   "a": "Han",
+   "b": "Luke",
+   "tipo": "celos",
+   "texto": "Han vio a Luke besar a Leia y estuvo una semana sin hablar"
+  },
+  {
+   "a": "Yoda",
+   "b": "Luke",
+   "tipo": "puesto",
+   "texto": "Yoda dijo que Luke era demasiado mayor para el puesto"
+  },
+  {
+   "a": "Gollum",
+   "b": "Frodo",
+   "tipo": "obra",
+   "texto": "Gollum dice que Frodo lleva algo suyo colgado del cuello"
+  },
+  {
+   "a": "Frodo",
+   "b": "Gandalf",
+   "tipo": "venganza",
+   "texto": "Gandalf invitó a Frodo a un paseo y le tuvo un año fuera"
+  },
+  {
+   "a": "Gandalf",
+   "b": "Voldemort",
+   "tipo": "puesto",
+   "texto": "Gandalf y Voldemort se presentaron al mismo congreso de magia y solo salió uno"
+  },
+  {
+   "a": "Harry",
+   "b": "Gandalf",
+   "tipo": "celos",
+   "texto": "A Harry siempre le preguntan si Gandalf es su director"
+  },
+  {
+   "a": "Legolas",
+   "b": "Katniss",
+   "tipo": "celos",
+   "texto": "Legolas y Katniss compitieron con el arco y ninguno acepta el empate"
+  },
+  {
+   "a": "Aragorn",
+   "b": "Legolas",
+   "tipo": "deuda",
+   "texto": "Aragorn le debe a Legolas un caballo y dos peines"
+  },
+  {
+   "a": "Bruno",
+   "b": "Joker",
+   "tipo": "venganza",
+   "texto": "Bruno y el Joker no saben vivir el uno sin el otro"
+  },
+  {
+   "a": "Joker",
+   "b": "Bruno",
+   "tipo": "celos",
+   "texto": "El Joker dice que Bruno le completa, y Bruno pide otra mesa"
+  },
+  {
+   "a": "Selina",
+   "b": "Bruno",
+   "tipo": "obra",
+   "texto": "Selina robó un collar a Bruno, y él se lo dejó robar"
+  },
+  {
+   "a": "Neo",
+   "b": "Trinity",
+   "tipo": "celos",
+   "texto": "Trinity supo que quería a Neo porque se lo dijo una adivina"
+  },
+  {
+   "a": "Marty",
+   "b": "Doc",
+   "tipo": "deuda",
+   "texto": "Marty destrozó el coche de Doc en 1955 y lo devolvió en 1985"
+  },
+  {
+   "a": "Sarah",
+   "b": "Arnold",
+   "tipo": "venganza",
+   "texto": "Arnold quiso matar a Sarah, y años después se ofreció a cuidar de su hijo"
+  },
+  {
+   "a": "Arnold",
+   "b": "Neo",
+   "tipo": "puesto",
+   "texto": "Arnold considera a Neo un error del sistema pendiente de corregir"
+  },
+  {
+   "a": "Indiana",
+   "b": "Jack",
+   "tipo": "obra",
+   "texto": "Jack robó a Indiana un ídolo que Indiana acababa de robar"
+  },
+  {
+   "a": "Bond",
+   "b": "Ethan",
+   "tipo": "puesto",
+   "texto": "Bond y Ethan se presentaron a la misma misión y se sabotearon el paracaídas"
+  },
+  {
+   "a": "Vito",
+   "b": "Tony",
+   "tipo": "puesto",
+   "texto": "Vito dice que Tony grita demasiado para llegar a viejo"
+  },
+  {
+   "a": "Tony",
+   "b": "Vincent",
+   "tipo": "deuda",
+   "texto": "Vincent perdió un maletín de Tony, y dice que brillaba"
+  },
+  {
+   "a": "Beatrix",
+   "b": "Vincent",
+   "tipo": "venganza",
+   "texto": "Beatrix y Vincent trabajaron para jefes que se conocen demasiado"
+  },
+  {
+   "a": "Clarice",
+   "b": "Hannibal",
+   "tipo": "chantaje",
+   "texto": "Hannibal ayuda a Clarice a cambio de recuerdos de su infancia"
+  },
+  {
+   "a": "Hannibal",
+   "b": "Willy",
+   "tipo": "celos",
+   "texto": "Hannibal considera que Willy no respeta la alta cocina"
+  },
+  {
+   "a": "Norman",
+   "b": "Jackie",
+   "tipo": "puesto",
+   "texto": "Norman y Jackie comparan sus hoteles, y ninguno tiene clientes que repitan"
+  },
+  {
+   "a": "Rose",
+   "b": "Jack",
+   "tipo": "celos",
+   "texto": "Rose conoció a otro Jack en un barco, y este finge que era él"
+  },
+  {
+   "a": "Dorothy",
+   "b": "Mary",
+   "tipo": "obra",
+   "texto": "Dorothy cree que Mary le robó la idea de viajar por el aire"
+  },
+  {
+   "a": "Elsa",
+   "b": "Barbie",
+   "tipo": "tierras",
+   "texto": "Elsa congeló por accidente la piscina de Barbie"
+  },
+  {
+   "a": "Rocky",
+   "b": "Maximo",
+   "tipo": "celos",
+   "texto": "Rocky y Máximo discuten quién ha recibido más golpes"
+  },
+  {
+   "a": "Forrest",
+   "b": "Rocky",
+   "tipo": "celos",
+   "texto": "Rocky quiso salir a correr con Forrest y le perdió de vista en Kansas"
+  },
+  {
+   "a": "Maximo",
+   "b": "William",
+   "tipo": "celos",
+   "texto": "Máximo y William se roban frases para arengar a las tropas"
+  },
+  {
+   "a": "Amelie",
+   "b": "Norman",
+   "tipo": "chantaje",
+   "texto": "Amélie le devolvió a Norman una caja de recuerdos que él creía bien escondida"
+  },
+  {
+   "a": "Ripley",
+   "b": "Arnold",
+   "tipo": "venganza",
+   "texto": "Ripley no se fía de Arnold desde que otra máquina la traicionó"
+  }
+ ]
+}

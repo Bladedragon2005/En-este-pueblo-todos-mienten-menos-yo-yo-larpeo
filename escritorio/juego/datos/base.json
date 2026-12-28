@@ -1,0 +1,344 @@
+{
+ "horas": [
+  "20:00",
+  "21:00",
+  "22:00",
+  "23:00",
+  "00:00"
+ ],
+ "sitios": [
+  {
+   "id": "estacion",
+   "n": "la estación",
+   "oficio": [
+    "jefe de estación",
+    "jefa de estación"
+   ],
+   "arma": "la llave inglesa",
+   "herida": "golpe",
+   "rincones": [
+    "Taquilla",
+    "Banco de espera",
+    "Caja de herramientas"
+   ],
+   "registro": "El libro de la cantina apunta un café a las {h}, firmado por {p}."
+  },
+  {
+   "id": "taberna",
+   "n": "la taberna",
+   "oficio": [
+    "tabernero",
+    "tabernera"
+   ],
+   "arma": "el cuchillo de trinchar",
+   "herida": "corte",
+   "rincones": [
+    "Barra",
+    "Mesa del rincón",
+    "Barriles"
+   ],
+   "registro": "La pizarra de deudas dice: «{p}, dos vinos, {h}»."
+  },
+  {
+   "id": "botica",
+   "n": "la botica",
+   "oficio": [
+    "boticario",
+    "boticaria"
+   ],
+   "arma": "el frasco de láudano",
+   "herida": "veneno",
+   "rincones": [
+    "Mostrador",
+    "Estantería de frascos",
+    "Rebotica"
+   ],
+   "registro": "El cuaderno de recetas tiene una entrega a las {h}, recogida por {p}."
+  },
+  {
+   "id": "iglesia",
+   "n": "la iglesia",
+   "oficio": [
+    "sacristán",
+    "sacristana"
+   ],
+   "arma": "el candelabro de bronce",
+   "herida": "golpe",
+   "rincones": [
+    "Altar",
+    "Confesionario",
+    "Cepillo de las velas"
+   ],
+   "registro": "En el cuaderno de limosnas pone: «{h}, una vela, {p}»."
+  },
+  {
+   "id": "ayuntamiento",
+   "n": "el ayuntamiento",
+   "oficio": [
+    "alcalde",
+    "alcaldesa"
+   ],
+   "arma": "el abrecartas de plata",
+   "herida": "corte",
+   "rincones": [
+    "Escritorio",
+    "Archivador",
+    "Retrato del fundador"
+   ],
+   "registro": "El registro de visitas recoge la firma de {p} a las {h}."
+  },
+  {
+   "id": "biblioteca",
+   "n": "la biblioteca",
+   "oficio": [
+    "bibliotecario",
+    "bibliotecaria"
+   ],
+   "arma": "el cordón de la cortina",
+   "herida": "asfixia",
+   "rincones": [
+    "Mesa de lectura",
+    "Fichero",
+    "Estantería alta"
+   ],
+   "registro": "Una ficha de préstamo lleva el sello de las {h} y el nombre de {p}."
+  },
+  {
+   "id": "cementerio",
+   "n": "el cementerio",
+   "oficio": [
+    "enterrador",
+    "enterradora"
+   ],
+   "arma": "el bote de matarratas",
+   "herida": "veneno",
+   "rincones": [
+    "Caseta",
+    "Panteón",
+    "Tumba reciente"
+   ],
+   "registro": "El candado de la verja guarda un registro: {p} pidió la llave a las {h}."
+  },
+  {
+   "id": "muelle",
+   "n": "el muelle",
+   "oficio": [
+    "farero",
+    "farera"
+   ],
+   "arma": "la cuerda de amarre",
+   "herida": "asfixia",
+   "rincones": [
+    "Barca",
+    "Redes",
+    "Puerta del faro"
+   ],
+   "registro": "El cuaderno de mareas anota: «{h}, {p} pregunta por el tiempo»."
+  }
+ ],
+ "heridas": {
+  "golpe": "Un solo golpe en la nuca, con algo pesado y de metal.",
+  "corte": "Una herida limpia y estrecha: una hoja afilada.",
+  "veneno": "Ni una marca. Los labios azulados y olor amargo en la copa: veneno.",
+  "asfixia": "Marcas finas alrededor del cuello: algo largo y trenzado."
+ },
+ "motivos": {
+  "deuda": {
+   "n": "Una deuda",
+   "f": "«…y si el viernes no tengo hasta la última moneda, embargaré…»",
+   "c": "{p} debía a {v} más dinero del que gana en tres años",
+   "r": "{v} iba a cobrarse la deuda quitándole todo"
+  },
+  "herencia": {
+   "n": "Una herencia",
+   "f": "«…he cambiado el testamento. No verás ni una cucharilla…»",
+   "c": "{p} es familia lejana de {v} y salía en su testamento",
+   "r": "{v} acababa de borrar su nombre del testamento"
+  },
+  "chantaje": {
+   "n": "Un chantaje",
+   "f": "«…otro sobre el lunes, o todo el pueblo verá las fotografías…»",
+   "c": "{p} dejaba cada lunes un sobre bajo la puerta de {v}",
+   "r": "{v} llevaba meses cobrándole por callar"
+  },
+  "celos": {
+   "n": "Los celos",
+   "f": "«…deja de esperarme bajo la ventana. Quiero a otra persona…»",
+   "c": "{p} bebía los vientos por {v}, y no le correspondía",
+   "r": "{v} le había roto el corazón por última vez"
+  },
+  "venganza": {
+   "n": "Una vieja venganza",
+   "f": "«…lo del incendio fue hace veinte años. Olvídalo…»",
+   "c": "{p} perdió su casa en un incendio, y siempre culpó a {v}",
+   "r": "{v} provocó el incendio que le dejó sin nada"
+  },
+  "puesto": {
+   "n": "Perder su puesto",
+   "f": "«…mañana firmo tu destitución. Recoge tus cosas…»",
+   "c": "{v} quería que echaran a {p} de su trabajo",
+   "r": "{v} iba a conseguir que perdiera su trabajo"
+  },
+  "obra": {
+   "n": "Una obra robada",
+   "f": "«…nadie creerá que esas páginas las escribiste tú…»",
+   "c": "dicen que el libro famoso de {v} lo escribió en realidad {p}",
+   "r": "{v} se hizo famoso con el libro que le robó"
+  },
+  "tierras": {
+   "n": "Unas tierras",
+   "f": "«…las lindes son las que dice mi plano, no el tuyo…»",
+   "c": "{p} pleiteaba con {v} por el prado del río",
+   "r": "{v} había falsificado el plano para quedarse el prado"
+  }
+ },
+ "motivos_tema": {
+  "deuda": {
+   "n": "Una deuda",
+   "f": "«…y si el viernes no tengo hasta la última moneda, me quedaré con todo…»",
+   "r": "{v} iba a cobrarse la deuda quitándole todo"
+  },
+  "herencia": {
+   "n": "Una herencia",
+   "f": "«…he cambiado el testamento. No verás ni una cucharilla…»",
+   "r": "{v} acababa de borrar su nombre del testamento"
+  },
+  "chantaje": {
+   "n": "Un chantaje",
+   "f": "«…otro sobre el lunes, o todos sabrán lo que escondes…»",
+   "r": "{v} amenazaba con contar su secreto"
+  },
+  "celos": {
+   "n": "Los celos",
+   "f": "«…a ti nunca te mirarán como me miran a mí. Acéptalo…»",
+   "r": "{v} siempre brillaba más, y se lo restregaba"
+  },
+  "venganza": {
+   "n": "Una vieja venganza",
+   "f": "«…aquello fue hace años. Olvídalo de una vez…»",
+   "r": "{v} le había hecho un daño que nunca quiso reconocer"
+  },
+  "puesto": {
+   "n": "Un puesto en juego",
+   "f": "«…mañana ese puesto será mío. Recoge tus cosas…»",
+   "r": "{v} estaba a punto de dejarle sin su puesto"
+  },
+  "obra": {
+   "n": "Algo robado",
+   "f": "«…nadie creerá que era tuyo. Ahora es mío…»",
+   "r": "{v} le había robado lo que más quería, y presumía de ello"
+  },
+  "tierras": {
+   "n": "Un territorio",
+   "f": "«…este sitio me pertenece. Vete antes del lunes…»",
+   "r": "{v} pensaba echarle del único sitio que sentía suyo"
+  }
+ },
+ "secretos": [
+  "Esperaba a alguien con quien no debería verme, y no apareció",
+  "Jugaba a las cartas por dinero, y solo, para practicar trampas",
+  "Escondía una caja de tabaco de contrabando",
+  "Escribía las cartas anónimas que recibe medio pueblo. Son poemas, no amenazas",
+  "Fui a beber donde nadie me viera. Prometí dejarlo",
+  "Daba de comer a los gatos que prohibí en público",
+  "Buscaba el tesoro del que hablaba mi abuelo. Ríase",
+  "Ensayaba un discurso para marcharme de este pueblo",
+  "Lloraba. ¿Contento? Hay días en que hace falta"
+ ],
+ "nombres": [
+  [
+   "Rosa",
+   "Elvira",
+   "Carmen",
+   "Inés",
+   "Matilde",
+   "Petra",
+   "Úrsula",
+   "Leonor"
+  ],
+  [
+   "Bruno",
+   "Tomás",
+   "Fermín",
+   "Jacinto",
+   "Gaspar",
+   "Nicolás",
+   "Horacio",
+   "Sebastián"
+  ]
+ ],
+ "apellidos": [
+  "Marín",
+  "Olmedo",
+  "Vidal",
+  "Cuervo",
+  "Salas",
+  "Quiroga",
+  "Ferrer",
+  "Luna",
+  "Bravo",
+  "Peñalver",
+  "Robles",
+  "Zamora"
+ ],
+ "victimas": [
+  [
+   "el notario",
+   "la notaria"
+  ],
+  [
+   "el doctor",
+   "la doctora"
+  ],
+  [
+   "el prestamista",
+   "la prestamista"
+  ],
+  [
+   "el periodista",
+   "la periodista"
+  ],
+  [
+   "el anticuario",
+   "la anticuaria"
+  ],
+  [
+   "el escritor",
+   "la escritora"
+  ]
+ ],
+ "pueblos": [
+  "Valdeniebla",
+  "Puerto Cendal",
+  "Aguasnegras",
+  "Robledal del Mar",
+  "Santa Bruma",
+  "Villasombra"
+ ],
+ "pies": [
+  "pequeño (37)",
+  "mediano (41)",
+  "grande (45)"
+ ],
+ "olores": [
+  "tabaco de pipa",
+  "lavanda",
+  "aceite de máquina",
+  "incienso",
+  "menta"
+ ],
+ "temples": [
+  "Contesta deprisa, demasiado deprisa.",
+  "No aparta la vista de la puerta.",
+  "Sonríe sin que venga a cuento.",
+  "Habla bajo, como si alguien escuchara.",
+  "Cruza los brazos antes de empezar.",
+  "Parece llevar días sin dormir."
+ ],
+ "suelo": "#161b38",
+ "clima": "lluvia",
+ "faro": [
+  34,
+  -138
+ ]
+}
