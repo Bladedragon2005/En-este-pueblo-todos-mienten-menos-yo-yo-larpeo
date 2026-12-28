@@ -3,7 +3,7 @@
    1) las pruebas físicas no mienten; 2) cada cual solo miente sobre dónde estuvo, nunca sobre a quién vio;
    3) hay una sola persona culpable y todo inocente tiene coartada comprobable a la hora del crimen. */
 const HORAS=['20:00','21:00','22:00','23:00','00:00'];
-if(typeof require==='function'&&typeof TEMAS==='undefined'){Object.assign(globalThis,require('./temas.js'));Object.assign(globalThis,require('./lore.js'))}
+if(typeof require==='function'&&typeof TEMAS==='undefined'){Object.assign(globalThis,require('./temas.js'));Object.assign(globalThis,require('./lore.js'));require('./multi.js')}
 let TEMA=null,VIEJO=false;const BASE=[
  {id:'estacion',n:'la estación',oficio:['jefe de estación','jefa de estación'],arma:{n:'la llave inglesa',t:'golpe'},m:['Taquilla','Banco de espera','Caja de herramientas'],reg:'El libro de la cantina apunta un café a las {h}, firmado por {p}.'},
  {id:'taberna',n:'la taberna',oficio:['tabernero','tabernera'],arma:{n:'el cuchillo de trinchar',t:'corte'},m:['Barra','Mesa del rincón','Barriles'],reg:'La pizarra de deudas dice: «{p}, dos vinos, {h}».'},
@@ -15,7 +15,7 @@ let TEMA=null,VIEJO=false;const BASE=[
  {id:'muelle',n:'el muelle',oficio:['farero','farera'],arma:{n:'la cuerda de amarre',t:'asfixia'},m:['Barca','Redes','Puerta del faro'],reg:'El cuaderno de mareas anota: «{h}, {p} pregunta por el tiempo».'}];
 let SITIOS=BASE;
 /* Cambia los nombres, no la estructura: las parejas de armas del mismo tipo se conservan */
-function ponTema(k,viejo=false){VIEJO=viejo;/* viejo: partidas guardadas antes de que hubiera historias */TEMA=TEMAS[k]||null;SITIOS=TEMA?BASE.map((b,i)=>{const[n,a,m]=TEMA.sitios[i];return{...b,n,arma:{n:a,t:b.arma.t},m:m||b.m}}):BASE}
+function ponTema(k,viejo=false,sem=0){VIEJO=viejo;/* viejo: partidas guardadas antes de que hubiera historias */TEMA=TEMAS[k]||null;/* el multiverso toma prestado el pueblo de otra temática */if(k==='multi'){const o=TEMAS[['anime','cine','marvel'][sem%3]];TEMA={...o,...TEMA,es:o.n}}SITIOS=TEMA?BASE.map((b,i)=>{const[n,a,m]=TEMA.sitios[i];return{...b,n,arma:{n:a,t:b.arma.t},m:m||b.m}}):BASE}
 const en=i=>'en '+SITIOS[i].n,a_=i=>('a '+SITIOS[i].n).replace('a el ','al '),de=i=>('de '+SITIOS[i].n).replace('de el ','del ');
 const HERIDA={golpe:'Un solo golpe en la nuca, con algo pesado y de metal.',corte:'Una herida limpia y estrecha: una hoja afilada.',veneno:'Ni una marca. Los labios azulados y olor amargo en la copa: veneno.',asfixia:'Marcas finas alrededor del cuello: algo largo y trenzado.'};
 const MOTIVOS={
@@ -40,8 +40,8 @@ function creaCaso(semilla){for(let k=0;k<400;k++){const c=intento(semilla,k);if(
 /* Siete personajes con iniciales distintas; el último es la víctima */
 function reparto(n){const l=[],u=new Set();for(const p of rng(n+9).m(TEMA.viejos)){if(u.has(p.corto[0]))continue;u.add(p.corto[0]);l.push(p);if(l.length===7)break}return l}
 /* Reparto con historia: primero la víctima; después, gente con iniciales y motivos distintos, buscando que se conozcan */
-function elenco(n){const q=rng(n+17),v=q.e(TEMA.gente),l=[],ini=new Set([v.corto[0]]),tip=new Set(),pool=q.m(TEMA.gente),con=(a,b)=>TEMA.rel.some(r=>r.a===a&&r.b===b||r.a===b&&r.b===a);
- while(l.length<6){const op=pool.filter(p=>!ini.has(p.corto[0])).map(p=>{const r=TEMA.rel.find(r=>r.a===p.corto&&r.b===v.corto);return{...p,tipo:r?r.tipo:p.tipo,mrel:r?r.a+'|'+r.b:null,mtxt:r?r.txt:p.nombre+(/^(\{v\}|el |la |él |su |en su )/.test(p.txt)?' tiene cuentas pendientes: ':' ')+rell(p.txt,{v:v.corto})}}).filter(p=>!tip.has(p.tipo));if(!op.length)return null;
+function elenco(n){const q=rng(n+17),v=q.e(TEMA.gente),l=[],ini=new Set([v.corto[0]]),tip=new Set(),pool=q.m(TEMA.gente);
+ while(l.length<6){const ex=l.length<3&&TEMA.cruces?TEMA.cruces:TEMA.rel,con=(a,b)=>ex.some(r=>r.a===a&&r.b===b||r.a===b&&r.b===a),op=pool.filter(p=>!ini.has(p.corto[0])).map(p=>{const r=TEMA.rel.find(r=>r.a===p.corto&&r.b===v.corto);return{...p,tipo:r?r.tipo:p.tipo,mrel:r||null,mtxt:r?r.txt:p.nombre+(/^(\{v\}|el |la |él |su |en su )/.test(p.txt)?' tiene cuentas pendientes: ':' ')+rell(p.txt,{v:v.corto})}}).filter(p=>!tip.has(p.tipo));if(!op.length)return null;
   const a=l.length<2?op.filter(p=>p.mrel):op.filter(p=>l.some(x=>con(x.corto,p.corto))),p=a.length&&q()<.7?q.e(a):q.e(op);l.push(p);ini.add(p.corto[0]);tip.add(p.tipo)}
  return[...q.m(l),v]}
 const mots=()=>TEMA&&!VIEJO?MOT_T:MOTIVOS;
@@ -53,7 +53,7 @@ function intento(semilla,k){
   const q=rng(semilla*1000+k),C={semilla,pueblo:q.e(TEMA?TEMA.pueblos:PUEBLOS)},ape=q.m(APE),noms=[q.m(NOM[0]),q.m(NOM[1])],nombre=g=>noms[g?0:1].pop()+' '+ape.pop();
   const el_=TEMA?(VIEJO?reparto:elenco)(semilla*1000+k):null;if(TEMA&&!el_)return null;const vg=q.i(2),vic=C.victima=el_?{...el_[6],oficio:el_[6].of,cara:1}:{g:vg,nombre:nombre(vg),oficio:q.e(VICTIMAS)[vg]};vic.corto??=vic.nombre.split(' ')[0];
   const casas=q.m([0,1,2,3,4,5,6,7]).slice(0,6),mot=q.m(Object.keys(MOTIVOS)),sec=q.m(SECRETOS),tem=q.m(TEMPER);
-  const G=C.gente=casas.map((casa,i)=>{const g=q.i(2),n=nombre(g);return{i,g,nombre:n,corto:n.split(' ')[0],casa,oficio:SITIOS[casa].oficio[g?1:0],motivo:mot[i],secreto:sec[i],temple:tem[i],zurdo:q()<.4,pie:q.i(3),olor:q.i(5),cara:q.i(1e9),ruta:[],dice:[],...(el_?{nombre:el_[i].nombre,corto:el_[i].corto,g:el_[i].g,oficio:el_[i].of,temple:el_[i].sal,look:el_[i].look,...(VIEJO?{}:{motivo:el_[i].tipo,mtxt:el_[i].mtxt,mrel:el_[i].mrel,secreto:el_[i].sec,lore:el_[i].lore})}:{})}});
+  const G=C.gente=casas.map((casa,i)=>{const g=q.i(2),n=nombre(g);return{i,g,nombre:n,corto:n.split(' ')[0],casa,oficio:SITIOS[casa].oficio[g?1:0],motivo:mot[i],secreto:sec[i],temple:tem[i],zurdo:q()<.4,pie:q.i(3),olor:q.i(5),cara:q.i(1e9),ruta:[],dice:[],...(el_?{nombre:el_[i].nombre,corto:el_[i].corto,g:el_[i].g,oficio:el_[i].of,temple:el_[i].sal,look:el_[i].look,...(VIEJO?{}:{motivo:el_[i].tipo,mtxt:el_[i].mtxt,mrel:el_[i].mrel,secreto:el_[i].sec,lore:el_[i].lore,org:el_[i].org,cor0:el_[i].cor0})}:{})}});
   const cu=C.culpable=q.i(6),T=C.hora=1+q.i(3),[P,O,Hd]=q.m([0,1,2,3,4,5,6,7]);C.lugar=P;C.arma=O;C.escondite=Hd;
   const ino=q.m([0,1,2,3,4,5].filter(i=>i!==cu)),pat=q.e([[2,2,1],[3,1,1],[2,1,1,1]]),libres=q.m([0,1,2,3,4,5,6,7].filter(p=>p!==P));
   /* hora del crimen */
