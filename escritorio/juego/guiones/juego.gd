@@ -594,12 +594,19 @@ func desmonta(x: Dictionary, s: int, prueba: Dictionary) -> void:
 		else "Está bien, mentí. A las %s estaba %s. %s. Si buscas bien allí, verás que es verdad." % [Datos.base.horas[s], Caso.en(x.ruta[s]), x.secreto],
 		[["Apuntarlo", func(): habla(x, "¿Contento?")]], {nervio = true})
 
-func registra(k: int) -> void:
+## Antes de anotar una prueba hay que encontrarla con la lupa
+func registra(k: int, vista := false) -> void:
 	var E: Dictionary = Partida.E
 	var l: int = E.lugar
 	var id := "%d-%d" % [l, k]
 	var ya: bool = E.visto.has(id)
 	var ps := Partida.C.pruebas.filter(func(q): return q.sitio == l and q.rincon == k)
+	if ps and not ya and not vista:
+		_calla(false)
+		_abre(hoja.lupa.bind(ps, Datos.sitios[l].rincones[k], func():
+			cierra()
+			registra(k, true)))
+		return
 	if not ya:
 		E.visto[id] = 1
 		Partida.gasta(10)

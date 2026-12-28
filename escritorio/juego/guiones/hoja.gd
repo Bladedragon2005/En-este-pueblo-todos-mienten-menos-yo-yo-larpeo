@@ -78,6 +78,21 @@ func _process(_d: float) -> void:
 func _t(s: String, tam := 21) -> RichTextLabel: return Estilo.texto(s, tam)
 func _cierra(t: String) -> Control: return Estilo.fila([Estilo.boton(t, func(): juego.cierra(), true)])
 
+# ---------- lupa ----------
+## Las pruebas de un rincón, una detrás de otra. Dejarlo no gasta tiempo; verlas ya las salta todas.
+func lupa(ps: Array, sitio: String, al_ver: Callable) -> void:
+	var l := Lupa.new(ps[0])
+	var v := get_viewport_rect().size
+	l.custom_minimum_size.y = floorf(minf(minf(960, v.x - 86), (v.y - 210) * 16 / 9) * 9 / 16)
+	l.vista.connect(func(con_lente: bool):
+		if con_lente: Partida.E.lupa += 1
+		Sonido.toca("pista"))
+	l.fin.connect(func(con_lente: bool):
+		if ps.size() > 1 and con_lente: lupa(ps.slice(1), sitio, al_ver)
+		else: al_ver.call())
+	abre([Estilo.titulo(sitio)], [_t("Mueve la lupa y déjala quieta donde veas algo raro."), l,
+		Estilo.fila([Estilo.boton("Dejarlo", func(): juego.cierra()), Estilo.boton("Ver la pista ya", func(): l.halla(true))])], int(l.custom_minimum_size.y * 16 / 9) + 62)
+
 # ---------- el caso ----------
 func parte() -> void:
 	var C: Caso = Partida.C
@@ -98,7 +113,7 @@ func parte() -> void:
 		_t(li.call(["Las pruebas físicas nunca mienten.", "La gente miente sobre dónde estuvo, pero nunca sobre a quién vio.", "Solo una persona es culpable. Las demás que mienten esconden otra cosa."])),
 		Estilo.titulo("Cómo se resuelve", 27),
 		_t("Averigua la hora del crimen, pregunta a todos dónde estaban y descarta a quien alguien viera en otro sitio a esa hora."),
-		] + ([] if his > 0 else [_t(Estilo.gris("Camina con las flechas o haciendo clic. Con E o clic entras, registras y hablas; con Mayúsculas corres. Quien se pone nervioso al verte esconde algo, pero no siempre es el crimen. L abre la libreta, M el mapa (viajas al momento) y C pide un consejo. Un clic adelanta el texto. Registrar o preguntar cuesta 10 minutos; caminar y pensar, nada."))]) + [
+		] + ([] if his > 0 else [_t(Estilo.gris("Camina con las flechas o haciendo clic. Con E o clic entras, registras y hablas; con Mayúsculas corres. Quien se pone nervioso al verte esconde algo, pero no siempre es el crimen. L abre la libreta, M el mapa (viajas al momento) y C pide un consejo. Un clic adelanta el texto. Con la lupa, busca el detalle y no la muevas. Registrar o preguntar cuesta 10 minutos; caminar y pensar, nada."))]) + [
 		_cierra("Bajar del tren" if E.acc == 0 else "Seguir")], MEDIA)
 
 func consejo() -> void:

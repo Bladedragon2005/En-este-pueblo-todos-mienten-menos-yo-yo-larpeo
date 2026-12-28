@@ -13,7 +13,7 @@ const LOGROS := [["Primer caso", "Resuelve un caso"], ["Pleno", "Consigue 100 pu
 	["Madrugador", "Resuelve antes de la una"], ["Por los pelos", "Acierta cuando ya se ha acabado el tiempo"], ["Mano dura", "Acierta en experto"], ["Cazamentiras", "Desmonta tres mentiras en un caso"],
 	["Incorruptible", "Rechaza un trato y acierta"], ["Vendido", "Acepta un trato"], ["Corazonada", "Acierta sin haber hablado con todos"], ["Racha", "Resuelve tres casos seguidos"],
 	["Turista", "Resuelve un caso en cada temática"], ["Salto de universo", "Resuelve un caso del Multiverso"], ["Vida social", "Conoce a 50 personajes"], ["Veterano", "Cierra 20 casos"],
-	["Contra las cuerdas", "Derrumba a la persona culpable sin fallar una respuesta"], ["Fue Nadie", "Atrapa a Nadie en el modo historia"], ["Expediente completo", "Atrapa a Nadie con sus cuatro rastros"]]
+	["Contra las cuerdas", "Derrumba a la persona culpable sin fallar una respuesta"], ["Vista de lince", "Encuentra ocho pruebas de un caso con la lupa"], ["Fue Nadie", "Atrapa a Nadie en el modo historia"], ["Expediente completo", "Atrapa a Nadie con sus cuatro rastros"]]
 
 var C: Caso
 var E := {}        ## lo que ha hecho quien juega en este caso; se guarda entero
@@ -72,7 +72,7 @@ func capitulo_pendiente() -> Dictionary:
 func empieza(semilla: int, antes := {}, dia := 0, his := -1) -> void:
 	E = antes if not antes.is_empty() else {semilla = semilla, dia = dia, his = his, tema = "multi" if dia else Datos.historia.capitulos[his].tema if his >= 0 else ajustes.tema, dif = "normal" if dia else ajustes.dificultad, acc = 0, sucesos = 0, extra = [], min = 0,
 		lugar = -1, x = 60.0, visto = {}, habl = {}, rotas = {}, marca = {}, pos = {}, hilos = [], desc = {}, notas = "", fallos = 0, consejos = 0, ultimo = "", trato = 0, fin = {}}
-	E.merge({dia = 0, his = -1, duelo = {}, nadie = false, corrillo = false}) # lo que no tenían las partidas viejas
+	E.merge({dia = 0, his = -1, duelo = {}, nadie = false, corrillo = false, lupa = 0}) # lo que no tenían las partidas viejas
 	if E.dia: E.dif = "normal" # el diario es igual para todo el mundo
 	Datos.pon_tema(E.tema, semilla)
 	C = Caso.crea(semilla)
@@ -252,6 +252,7 @@ func _logro(n: String, f: Dictionary) -> bool:
 		"Vida social": return conocidos() >= 50
 		"Veterano": return carrera.casos >= 20
 		"Contra las cuerdas": return f.todo
+		"Vista de lince": return E.lupa >= 8
 		"Fue Nadie": return f.ok and E.his == 4
 		"Expediente completo": return f.ok and E.his == 4 and historia.res.slice(0, 4).all(func(r): return r.ok)
 	return false

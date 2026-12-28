@@ -124,6 +124,28 @@ func camina(x: float) -> void:
 	for z in j._puntos():
 		if z.x == x: z.f.call()
 	await _w(1)
+	await busca()
+
+## Si se ha abierto la lupa, lleva la lente hasta cada detalle y espera a que se vea
+func busca() -> void:
+	var antes: Node = null
+	while true:
+		var l: Array = j.hoja.find_children("*", "Lupa", true, false).filter(func(x): return x.is_visible_in_tree() and x != antes)
+		if l.is_empty(): return
+		antes = l[0]
+		await _w(6)
+		antes.lente = antes.d.m + Vector2(6, 4)
+		await _w(20)
+		if fotos_lupa: await foto("lupa_encima")
+		while is_instance_valid(antes) and antes.is_processing():
+			if fotos_lupa and antes.abierta > .9:
+				await foto("lupa_hallada")
+				break
+			await _w(1)
+		while is_instance_valid(antes) and antes.is_processing(): await _w(1)
+		await _w(2)
+
+var fotos_lupa := false
 
 func pulsa(texto: String, donde: Node = null) -> void:
 	j._salta()
