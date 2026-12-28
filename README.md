@@ -1,10 +1,11 @@
-# Todos mienten
+# Liar's Town
 
 Juego de detectives en pixel art para Windows y para el navegador, en español. Cada caso se genera a partir de un número: exploras el pueblo de noche, registras lugares, interrogas a seis sospechosos, cazas sus mentiras y acusas a una persona.
 
 - Cinco temáticas: pueblo clásico, anime, cine, Marvel y un multiverso que las mezcla.
 - 160 personajes conocidos, cada uno con su historia, su motivo y su secreto, y 134 vínculos entre ellos que cambian los casos, más 42 entre universos.
 - Sucesos inesperados durante la noche, tres dificultades y una carrera de detective con rangos y logros.
+- En la versión web, un caso diario del multiverso, con calendario para jugar los de otros días desde el 1 de enero de 2027.
 - Un álbum guarda a quién has conocido y qué vínculos has descubierto.
 - El mismo número y la misma temática dan siempre el mismo caso.
 - Las pruebas físicas no mienten. La gente miente sobre dónde estuvo, nunca sobre a quién vio.
